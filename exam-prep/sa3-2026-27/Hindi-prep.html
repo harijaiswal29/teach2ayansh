@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh Hindi Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Baloo+2:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a 7-year-old and a parent sitting beside him; Hindi content, English guidance for the parent
+   IDEA the poem and the story first, then one small tool per grammar topic from the papers
+   COLOUR white ground, navy ink; teal poem, purple story, pink synonyms, blue numbers, amber grammar, lime picture writing; green for right answers
+   TYPE Fredoka + Baloo 2 display, Nunito + Noto Sans Devanagari text
+   LAYOUT laptop: tool left, rules right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);--story:light-dark(#7c3aed,#a78bfa);--gen:light-dark(#db2777,#f472b6);--tense:light-dark(#0e7490,#22d3ee);--punc:light-dark(#c2410c,#fb923c);--pos:light-dark(#2563eb,#6b9bff);--prep:light-dark(#4d7c0f,#a3e635);--conj:light-dark(#b45309,#fbbf24);--warn:light-dark(#c2410c,#fb923c);--ok:light-dark(#047857,#34d399);--red:light-dark(#dc2626,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,'Baloo 2',Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:600}
+p{margin:.4em 0}
+.sub{color:var(--mute);margin:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}
+.pill b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:26px;display:block;line-height:1.1;white-space:nowrap}
+.pill span{font-size:13.5px;color:var(--mute)}
+.shape{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.shape div{border-radius:14px;padding:10px 14px;background:var(--panel);border-left:6px solid var(--c)}
+.shape b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:17px;display:block}
+.shape span{font-size:14px;color:var(--mute)}
+.chap{border-top:10px solid var(--c)}
+.chap h2{color:var(--c)}
+.kicker{font-family:Fredoka,'Baloo 2',sans-serif;font-size:15px;color:var(--mute);margin-bottom:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:18px}
+.tool{border:2px solid var(--c);border-radius:22px;padding:18px 20px;background:var(--bg)}
+.tool h3{color:var(--c)}
+.rules{display:grid;gap:10px}
+.rule{border-radius:16px;padding:12px 16px;background:var(--panel)}
+.rule b{color:var(--c)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg);border-top:8px solid var(--c)}
+.tile h3{color:var(--c)}
+.tile ul,.tile ol{margin:8px 0 0;padding-left:20px}
+.tile li{margin:3px 0}
+.src{font-size:13.5px;color:var(--mute);margin-top:8px}
+.tinted{background:var(--panel)}
+.tinted .tile,.tinted .tool{background:var(--bg)}
+.tinted .rule{background:var(--bg)}
+button{font:700 15px Nunito,'Noto Sans Devanagari',sans-serif;border-radius:12px;padding:9px 14px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+button:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:14px;font-weight:700;color:var(--mute)}
+.note{min-height:3em;border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--c) 10%,var(--bg));margin-top:10px}
+.note.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok);font-weight:700}
+.note.no{background:color-mix(in srgb,var(--red) 12%,var(--bg));color:var(--red);font-weight:700}
+.big{font-family:Fredoka,'Baloo 2',sans-serif;font-size:clamp(22px,3vw,28px);line-height:1.3;margin-top:12px}
+.big mark{background:color-mix(in srgb,var(--c) 22%,transparent);color:inherit;border-radius:6px;padding:0 4px}
+/* story trail */
+.trail{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.trail li{border-radius:16px;padding:12px 14px 12px 14px;background:var(--bg);border:1.5px solid var(--line);position:relative;counter-increment:s}
+.trail li::before{content:counter(s);position:absolute;top:-10px;left:12px;width:26px;height:26px;border-radius:50%;background:var(--story);color:#fff;font:600 15px Fredoka,'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center}
+.trail h3{font-size:17px;margin:8px 0 4px;color:var(--story)}
+.trail p{margin:0;font-size:15px}
+.trail.hide p{visibility:hidden}
+.words{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.word{border-radius:14px;padding:10px 12px;background:var(--bg);border:1.5px solid var(--line)}
+.word b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:19px;color:var(--story);display:block}
+.word span{font-size:14.5px}
+.match{display:grid;gap:10px;margin-top:10px}
+.mrow{border-radius:14px;padding:10px 12px;background:var(--panel)}
+.mrow p{margin:0 0 6px;font-weight:700}
+.mrow .row button{padding:6px 12px;min-height:40px;font-size:14px}
+.mrow.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.mrow .fb{font-size:14px;font-weight:700;margin-top:4px}
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:14px 16px;min-height:110px;border:2px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.card:focus-visible{outline:3px solid var(--story);outline-offset:2px}
+.card .qq{font-weight:700}
+.card .aa{font-family:Fredoka,'Baloo 2',sans-serif;font-size:18px;color:var(--ok);display:none;line-height:1.3}
+.card.open{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+.card.open .aa{display:block}
+.card .hint{font-size:13px;color:var(--mute)}
+.card.open .hint{display:none}
+/* gender */
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.pair{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 10px;display:flex;justify-content:space-between;gap:6px;font-weight:700;color:var(--ink);min-height:44px;align-items:center}
+.pair:focus-visible{outline:3px solid var(--gen)}
+.pair .m{color:var(--pos)}
+.pair .f{color:var(--gen)}
+.pairs.test .pair:not(.show) .f{color:transparent;background:var(--panel);border-radius:6px;min-width:5ch}
+/* tense */
+.verbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.verbs button{padding:6px 12px;min-height:40px}
+.verbs button.irr{border-style:dashed}
+.tt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tt2 div{border-radius:14px;padding:12px 14px;background:var(--panel)}
+.tt2 small{display:block;font-weight:800;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tt2 .s{font-family:Fredoka,'Baloo 2',sans-serif;font-size:21px;line-height:1.3}
+.tt2 .s b{color:var(--tense)}
+.tinted .tt2 div{background:var(--panel)}
+/* punctuation */
+.fix{display:grid;gap:10px;margin-top:12px}
+.fx{border-radius:14px;padding:10px 14px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.fx .t{font-family:Fredoka,'Baloo 2',sans-serif;font-size:20px;line-height:1.3}
+.fx mark{background:color-mix(in srgb,var(--punc) 25%,transparent);color:var(--punc);border-radius:4px;padding:0 2px;font-weight:700}
+.fx .why{grid-column:1/-1;font-size:14px;color:var(--mute);margin:0}
+.fx button{padding:6px 12px;min-height:40px}
+/* possessive */
+.owner{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.owner button{padding:6px 12px;min-height:40px}
+table.pt{border-collapse:collapse;width:100%;margin-top:8px;font-size:15.5px}
+.pt th,.pt td{text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+.pt th{font-size:13px;color:var(--mute)}
+.pt td b{color:var(--pos)}
+/* prepositions */
+.scene{width:100%;height:auto;display:block;margin-top:12px;border-radius:16px}
+.ring{fill:none;stroke:var(--prep);stroke-width:4;stroke-dasharray:8 6}
+/* conjunctions */
+.join{display:grid;gap:10px;margin-top:12px}
+.jn{border-radius:14px;padding:10px 14px;background:var(--panel)}
+.jn p{margin:0 0 6px;font-family:Fredoka,'Baloo 2',sans-serif;font-size:19px;line-height:1.35}
+.jn .gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--conj);text-align:center;color:var(--conj)}
+.jn button{padding:4px 14px;min-height:40px}
+.jn .fb{font-size:14px;font-weight:700;margin-top:4px}
+.jn.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+/* traps, paper, plan, table */
+.why2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.qx{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.qx .tag{font-size:13.5px;font-weight:700;color:var(--warn)}
+.qx p.a{color:var(--ok);font-weight:700}
+.paper{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin-top:16px;background:var(--bg)}
+.sec{padding:16px 20px;border-top:1.5px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h3{display:flex;justify-content:space-between;gap:10px}
+.sec h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);white-space:nowrap}
+.sec ol{margin:8px 0 0;padding-left:22px}
+.sec li{margin:10px 0}
+.pass{border-left:4px solid var(--line);padding:6px 12px;margin:8px 0;font-style:italic}
+.ans{color:var(--ok);font-weight:700}
+.paper.hide .ans{visibility:hidden}
+.plan{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:auto 8.5em minmax(0,1fr);gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.plan li.exam{border-color:var(--story);background:color-mix(in srgb,var(--story) 10%,var(--bg))}
+.plan li.other{border-style:dashed}
+.plan li.done .t{text-decoration:line-through;color:var(--mute)}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok)}
+.plan .d{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+table.tt{border-collapse:collapse;width:100%;margin-top:14px}
+.tt th,.tt td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+.tt th{font-size:14px;color:var(--mute)}
+.tt td.n{white-space:nowrap;font-weight:700}
+.foot{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:980px){.trail{grid-template-columns:repeat(2,minmax(0,1fr))}.words{grid-template-columns:repeat(3,minmax(0,1fr))}.pairs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.grid3,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.shape{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two,.why2,.grid3,.cards{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:auto minmax(0,1fr)}.plan .t{grid-column:2}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tt{font-size:13.5px}.tt th,.tt td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1.5px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.trail{grid-template-columns:minmax(0,1fr)}.tt2{grid-template-columns:minmax(0,1fr)}.shape{grid-template-columns:minmax(0,1fr)}}
+
+:root{--poem:light-dark(#0f766e,#2dd4bf);--num:light-dark(#2563eb,#6b9bff);--syn:light-dark(#db2777,#f472b6);--gram:light-dark(#b45309,#fbbf24);--pic:light-dark(#4d7c0f,#a3e635)}
+h1,h2,h3{line-height:1.3}
+.shape{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.small{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.cards.small .card{min-height:84px;padding:10px 12px}
+.card .big2{font-family:Fredoka,'Baloo 2',sans-serif;font-size:22px;color:var(--c)}
+.card .aa.ex{font-family:Nunito,'Noto Sans Devanagari',sans-serif;font-size:14px;color:var(--mute);font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.num{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:6px 4px;text-align:center;color:var(--ink);min-height:56px}
+.num:focus-visible{outline:3px solid var(--num)}
+.num b{display:block;font:600 22px 'Baloo 2',Fredoka,sans-serif;color:var(--num);line-height:1.2}
+.num span{font-size:14.5px;font-weight:700}
+.nums.test .num:not(.show) span{color:transparent;background:var(--panel);border-radius:6px}
+.countpic{display:flex;flex-wrap:wrap;gap:4px;font-size:28px;line-height:1.1;margin:12px 0;min-height:70px}
+.kpics{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kpics .kp{font-size:20px;padding:4px 10px;min-height:44px;font-family:system-ui,sans-serif}
+.kout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;border-radius:14px;padding:12px 14px;background:var(--panel)}
+.kout .kpic{font-size:40px;line-height:1.1;max-width:9em;word-break:break-all}
+.kout dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
+.kout dt{font-weight:800;color:var(--mute)}
+.kout dd{margin:0;font:600 19px 'Baloo 2',Fredoka,sans-serif;color:var(--gram)}
+.kout .src{grid-column:1/-1;margin:0}
+.parapic{font-size:56px;line-height:1.1;margin-bottom:6px}
+ol.qa{margin:10px 0 0;padding-left:22px}
+ol.qa li{margin:8px 0}
+ol.qa .ans{display:block}
+.rule .model{display:block;margin-top:4px;line-height:1.75}
+.big,.jn p,.fx .t{font-family:Fredoka,'Baloo 2',sans-serif}
+.trail li p{line-height:1.7}
+@media(max-width:860px){.shape{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shape{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}.kout{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<style>.allsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 Nunito,system-ui,sans-serif}.allsub a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent)}.allsub a:hover{border-color:var(--ink)}</style>
+<nav class="allsub"><a href="./">&larr; All subjects</a><a href="Hindi-quiz.html">Hindi Quiz &rarr;</a></nav>
+
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Hindi: कोयल, तेनालीराम और व्याकरण</h1>
+      <p class="sub">Ayansh, Grade 2 Hindi, Assessment 3. Built from the Argus Hindi book (Chapter 7 कविता "कोयल", pages 7 to 23, and Chapter 8 कहानी "तेनाली राम की चतुराई", pages 24 to 42) and the school's two practice papers of 30 Nov.</p>
+    </div>
+    <div class="count">
+      <div class="pill"><b>Thu 17 Dec</b><span>Hindi exam, 8:45 am</span></div>
+      <div class="pill"><b id="days">9 days</b><span>to go</span></div>
+      <div class="pill"><b>20 marks</b><span>about 30 minutes</span></div>
+    </div>
+  </div>
+  <div class="shape" aria-label="What the practice papers ask">
+    <div style="--c:var(--num)"><b>प्र.1 पढ़िए, समझिए और लिखिए</b><span>Numbers in words (११ ग्यारह), a same-meaning word for a picture (सूरज सूर्य), and कैसा or कितना for a picture</span></div>
+    <div style="--c:var(--poem)"><b>प्र.2 सही उत्तर चुनिए</b><span>Three choose-the-answer questions on कोयल and तेनालीराम</span></div>
+    <div style="--c:var(--story)"><b>प्र.3 सही या गलत</b><span>Four sentences from the poem and the story</span></div>
+    <div style="--c:var(--gram)"><b>प्र.4 एक वाक्य में उत्तर</b><span>Two or three questions, answered in one full sentence</span></div>
+    <div style="--c:var(--pic)"><b>प्र.5 चित्र के आधार पर</b><span>A picture (गाय, मोर) with four questions to answer in sentences</span></div>
+    <div style="--c:var(--warn)"><b>Syllabus extras</b><span>चित्र वर्णन and अनुच्छेद लेखन are on the syllabus but not in the practice papers</span></div>
+  </div>
+</div></section>
+
+<!-- POEM -->
+<section class="band chap tinted" style="--c:var(--poem)"><div class="wrap">
+  <div class="kicker">Chapter 7, book pages 7 to 18</div>
+  <h2>कविता: कोयल</h2>
+  <p class="sub">कवि <b>अयोध्या सिंह उपाध्याय 'हरिऔध'</b>. Read the poem from the book with Ayansh first. The four cards below say what each part means in simple words; hide them and ask him to explain each part himself.</p>
+  <div class="row" style="margin-top:12px"><button class="ghost" id="hidePoem" aria-pressed="false">Hide the meanings</button></div>
+  <ol class="trail" id="poem">
+    <li><h3>कोयल कौन है?</h3><p>कोयल डाली-डाली घूमती है, कू-कू करती है, <b>हरे पत्तों में छिपकर</b> बैठती है और <b>मीठे सुर</b> में गाती है।</p></li>
+    <li><h3>सर्दी गई, वसंत आया</h3><p>सर्दी का मौसम जाता है, सूरज थोड़ा गरम होता है। चारों ओर <b>हरियाली</b> छा जाती है, नई पत्तियाँ आती हैं, फल-फूल खिलते हैं।</p></li>
+    <li><h3>कोयल मतवाली</h3><p><b>सुगंधित हवा</b> बहती है, हर दिशा महकती है। तब कोयल <b>मतवाली</b> (बहुत खुश) होकर डाली पर <b>कू-कू</b> करती है।</p></li>
+    <li><h3>कविता की सीख</h3><p>कोयल की मीठी बोली सुनकर <b>सबका मन खुश</b> हो जाता है। हम भी मीठा बोलें और सबका मन मोह लें।</p></li>
+  </ol>
+
+  <div class="two">
+    <div class="tool">
+      <h3>पोटली शब्दों की (word meanings)</h3>
+      <p class="sub">Tap a word to see its meaning. Real-world example under each.</p>
+      <div class="cards small" id="pWords"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Which season?</b> The poem is about <b>वसंत ऋतु</b> (spring), not सर्दी or बारिश. Real world: in February and March the mango trees flower and you hear the कोयल early in the morning.</div>
+      <div class="rule"><b>The lesson (सीख).</b> कोयल की मीठी बोली हमें सबसे प्यार और मिठास से बात करना सिखाती है। Real world: saying "धन्यवाद" and "कृपया" makes everyone at home smile.</div>
+      <div class="rule"><b>Fun facts (page 17).</b> You usually <i>hear</i> a कोयल before you see it, because it hides in the leaves. It lays its eggs in another bird's nest. The कोयल stands for spring and happiness.</div>
+      <div class="rule"><b>About the poet (page 10).</b> हरिऔध were born in आज़मगढ़, उत्तर प्रदेश. They loved nature and wrote many poems about birds, trees and seasons.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- STORY -->
+<section class="band chap" style="--c:var(--story)"><div class="wrap">
+  <div class="kicker">Chapter 8, book pages 24 to 34</div>
+  <h2>कहानी: तेनाली राम की चतुराई</h2>
+  <p class="sub">Retold here in eight short steps. Read them together, then hide the text and let Ayansh tell the story from the step names.</p>
+  <div class="row" style="margin-top:12px"><button class="ghost" id="hideTrail" aria-pressed="false">Hide the text to retell it</button></div>
+  <ol class="trail" id="trail">
+    <li><h3>भारी गरमी</h3><p>बहुत तेज़ गरमी पड़ी। कई दिनों तक बारिश नहीं हुई। तालाबों और कुओं का पानी कम हो गया।</p></li>
+    <li><h3>मुरझाता बाग</h3><p>तेनालीराम के <b>घर के पीछे</b> एक सुंदर <b>बाग</b> था। पानी की कमी से उसके पौधे मुरझाने लगे।</p></li>
+    <li><h3>अजनबी लोग</h3><p>बेटे के साथ बाग में घूमते हुए उन्होंने कुछ अजनबी लोगों को घर की ओर देखते देखा। वे समझ गए कि ये <b>चोर</b> हैं।</p></li>
+    <li><h3>तरकीब</h3><p>उन्होंने ज़ोर से बेटे से कहा, "गहनों और पैसों का संदूक <b>कुएँ में</b> छिपा देते हैं।" चोरों ने सुन लिया और खुश हो गए।</p></li>
+    <li><h3>पत्थरों वाला संदूक</h3><p>तेनालीराम और बेटे ने एक संदूक में <b>पत्थर</b> भरे और उसे कुएँ में डाल दिया।</p></li>
+    <li><h3>रात की मेहनत</h3><p>रात को चोर चुपके से आए और बाल्टियों से कुएँ का <b>पानी निकालते</b> रहे, ताकि उन्हें <b>खज़ाना</b> मिल जाए।</p></li>
+    <li><h3>पानी बाग तक</h3><p>उधर तेनालीराम और बेटा वही पानी <b>नालियों के सहारे</b> बाग के पौधों तक पहुँचाते रहे।</p></li>
+    <li><h3>चोर भागे, बाग हरा</h3><p>संदूक में सोना-चाँदी नहीं, केवल पत्थर थे। चोर अपनी गलती समझकर डरकर भाग गए। बाग फिर <b>हरा-भरा</b> हो गया।</p></li>
+  </ol>
+  <div class="two">
+    <div class="tool">
+      <h3>सही या गलत?</h3>
+      <p class="sub">Practice papers ask exactly this. Tap सही or गलत.</p>
+      <div class="match" id="tf"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>शिक्षा (the lesson).</b> समझदारी और सूझ-बूझ से बड़ी से बड़ी समस्या का हल निकाला जा सकता है। Real world: if the toys need tidying, turn it into a race and everyone helps. One clever plan solved <i>two</i> problems for तेनालीराम: the garden got water and the thieves ran away.</div>
+      <div class="rule"><b>Who was तेनालीराम? (page 27)</b> विजयनगर के एक बुद्धिमान, चतुर और हाज़िरजवाब व्यक्ति। वे <b>राजा कृष्णदेवराय</b> के दरबार में थे और राजा के सबसे प्रिय सलाहकारों में से एक थे।</div>
+      <div class="rule"><b>Like the thirsty crow (page 33).</b> In "प्यासा कौआ" the crow used stones and brains to get water. तेनालीराम also used stones and brains to get water. Neither used strength.</div>
+    </div>
+  </div>
+  <h3 style="margin-top:26px;color:var(--story)">पोटली शब्दों की</h3>
+  <div class="words" id="sWords"></div>
+  <h3 style="margin-top:26px;color:var(--story)">Story and poem questions: say the full sentence</h3>
+  <div class="cards" id="cards"></div>
+  <div class="row" style="margin-top:12px"><button class="ghost" id="flipAll">Open all cards</button></div>
+</div></section>
+
+<!-- SYNONYMS -->
+<section class="band chap tinted" style="--c:var(--syn)"><div class="wrap">
+  <div class="kicker">Book pages 18 and 19, both practice papers Q1</div>
+  <h2>एक जैसे अर्थ वाले शब्द (पर्यायवाची)</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Word pairs</h3>
+      <p class="sub">Hide the second word, show a card, and let Ayansh say its partner. Tap to check. Starred pairs are from the book and papers.</p>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="stest" aria-pressed="false">Hide the second word</button></div>
+      <div class="pairs" id="syn"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>What it means.</b> Two words that mean the same thing. Real world: at home you say पानी, in a poem you may read जल. Both are the same water.</div>
+      <div class="rule"><b>Paper 1 asked:</b> फूल (picture) → <b>पुष्प</b>; कोयल (picture) → <b>कोकिला</b>.<br><b>Paper 2 asked:</b> सूरज (picture) → <b>सूर्य</b>; पेड़ (picture) → <b>वृक्ष</b> (the answer key also accepts the picture's name, पेड़).</div>
+      <div class="rule"><b>Book exercise (page 18).</b> बाग में <b>पुष्प</b> खिले हैं = फूल. <b>पवन</b> तेज़ बह रही है = हवा. मेरा <b>हृदय</b> प्रसन्न हो गया = मन.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- COUNTING -->
+<section class="band chap" style="--c:var(--num)"><div class="wrap">
+  <div class="kicker">Book pages 18 to 22, both practice papers Q1</div>
+  <h2>गिनती १ से २० (अंक और अक्षर)</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Number tiles</h3>
+      <p class="sub">Hindi numerals with their words. Hide the words and let Ayansh read each number aloud, then tap to check.</p>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="ntest" aria-pressed="false">Hide the words</button></div>
+      <div class="nums" id="nums"></div>
+    </div>
+    <div class="tool">
+      <h3>गिनो और चुनो (count and choose)</h3>
+      <p class="sub">Count the pictures, then tap the right word. Like the fish and bells on book page 22.</p>
+      <div class="countpic" id="cpPic" aria-live="polite"></div>
+      <div class="row" id="cpOpts"></div>
+      <div class="note" id="cpNote">Count carefully, then tap.</div>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="cpNext">Next picture</button></div>
+    </div>
+  </div>
+  <div class="rule" style="margin-top:16px"><b>The papers asked:</b> ७ सात, १२ बारह (paper 1); ११ ग्यारह, २० बीस (paper 2). <b>Tricky spellings:</b> छः (6), नौ (9), पंद्रह (15), अठारह (18), उन्नीस (19). Real world: count the steps up to the flat, or the rotis on the plate, in Hindi.</div>
+</div></section>
+
+<!-- KAUN KAISA KITNA -->
+<section class="band chap tinted" style="--c:var(--gram)"><div class="wrap">
+  <div class="kicker">Book pages 36 to 39, both practice papers Q1</div>
+  <h2>कौन, कैसा, कितना</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Picture questions</h3>
+      <p class="sub">Tap a picture. Ask Ayansh the three questions, then tap "Show" to check.</p>
+      <div class="kpics" id="kpics"></div>
+      <div class="kout" id="kout"></div>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="kshow">Show the answers</button></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>कौन / क्या?</b> The name: सेब, तोता, संदूक.</div>
+      <div class="rule"><b>कैसा / कैसी / कैसे?</b> What it is like: colour (लाल, हरा), shape or size (गोल, बड़ा, लंबी), taste (मीठा, खट्टा, कड़वा), or feel (गरम, ठंडा). Use कैसी for girl-words (कैसी रस्सी) and कैसे for many (कैसे आम).</div>
+      <div class="rule"><b>कितना / कितने?</b> How many: एक, तीन, छः. Real world: "कितने केले?" "छः केले।"</div>
+      <div class="rule"><b>The papers asked:</b> तोता → कैसा? <b>हरा</b>. सेब → कितना? <b>एक</b> (paper 1). सेब → रंग कैसा? <b>लाल</b>. केले → कितने? <b>छः</b> (paper 2).</div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div class="tool">
+      <h3>की या कि? (book pages 29 and 30)</h3>
+      <p class="sub">Tap the right word for each gap.</p>
+      <div class="join" id="kiki"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>की</b> joins two <i>words</i>: राम <b>की</b> किताब, सूर्य <b>की</b> रोशनी, ताले <b>की</b> चाबी. It tells whose or of what.</div>
+      <div class="rule"><b>कि</b> joins two <i>sentences</i>: मुझे पता है <b>कि</b> तुम आ रहे हो. It usually comes after कहा, पता है, जानता हूँ, इतना.</div>
+      <div class="rule"><b>Quick test.</b> If a full sentence comes after the gap, use कि. Real world: "माँ ने कहा <b>कि</b> खाना खा लो" but "माँ <b>की</b> साड़ी".</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PICTURE AND PARAGRAPH -->
+<section class="band chap" style="--c:var(--pic)"><div class="wrap">
+  <div class="kicker">Practice papers Q5, book pages 23 and 40 to 42</div>
+  <h2>चित्र वर्णन और अनुच्छेद लेखन</h2>
+  <p class="sub">Paper 1 showed a cow, paper 2 a peacock. Each time: four short questions, answered in full sentences. The paragraph is the same idea, five or six sentences about one thing.</p>
+  <div class="row" style="margin-top:12px" id="paraTabs"></div>
+  <div class="two">
+    <div class="tool">
+      <div class="parapic" id="paraPic" aria-hidden="true"></div>
+      <h3 id="paraTitle"></h3>
+      <ol class="qa" id="paraQ"></ol>
+      <div class="row" style="margin-top:8px"><button class="ghost" id="paraShow">Show the answers</button></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Answer with the question's words.</b> "गाय हमें क्या देती है?" becomes "गाय हमें <b>दूध</b> देती है।" Never just "दूध".</div>
+      <div class="rule"><b>End with a पूर्ण विराम (।).</b> Every Hindi sentence ends with the standing line, not a dot.</div>
+      <div class="rule"><b>अनुच्छेद recipe.</b> 1) What is it? 2) What does it look like? 3) Where does it live? 4) What does it eat or do? 5) Why is it special? 6) Do I like it?</div>
+      <div class="rule" id="paraModel"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Watch out: the traps</h2>
+  <p class="sub">Each of these is from the school papers or the book. The trick is in the green line.</p>
+  <div class="why2" id="traps"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Mock paper (20 marks, 30 minutes)</h2>
+  <p class="sub">New questions in the school-paper pattern. The practice papers don't print marks, so the marks here are my estimate. Let Ayansh write on paper first, then show the answers and mark it together.</p>
+  <div class="row" style="margin-top:14px"><button id="toggle">Show answers</button></div>
+  <div class="paper hide" id="paper">
+    <div class="sec"><h3>प्र.1 पढ़िए, समझिए और उत्तर लिखिए <small>6 marks</small></h3><ol type="a">
+      <li>अंकों को अक्षरों में लिखिए: १५ <span class="ans">पंद्रह</span> &nbsp; १८ <span class="ans">अठारह</span></li>
+      <li>समान अर्थ वाला शब्द लिखिए: 🌸 फूल <span class="ans">पुष्प</span> &nbsp; 🌬️ हवा <span class="ans">पवन</span></li>
+      <li>कैसा या कितना लिखिए: 🍋 नींबू, स्वाद कैसा? <span class="ans">खट्टा</span> &nbsp; 📚📚📚📚 किताबें कितनी? <span class="ans">चार</span></li>
+    </ol></div>
+    <div class="sec"><h3>प्र.2 सही उत्तर चुनिए <small>3 marks</small></h3><ol type="a">
+      <li>कविता में किस ऋतु का वर्णन है? (सर्दी / वसंत / बारिश) <span class="ans">वसंत</span></li>
+      <li>चोर कुएँ से क्या निकाल रहे थे? (पानी / मछली / फल) <span class="ans">पानी</span></li>
+      <li>तेनालीराम के बाग के पौधे क्यों मुरझाने लगे? (धूप न होने से / पानी की कमी से) <span class="ans">पानी की कमी से</span></li>
+    </ol></div>
+    <div class="sec"><h3>प्र.3 सही या गलत लिखिए <small>4 marks</small></h3><ol type="a">
+      <li>कोयल कड़वे सुर में गाती है। <span class="ans">गलत</span></li>
+      <li>तेनालीराम ने संदूक में पत्थर भरे। <span class="ans">सही</span></li>
+      <li>तेनालीराम ने चोरों को पकड़कर राजा के पास भेजा। <span class="ans">गलत</span></li>
+      <li>गिनती में १९ के बाद बीस आता है। <span class="ans">सही</span></li>
+    </ol></div>
+    <div class="sec"><h3>प्र.4 एक वाक्य में उत्तर लिखिए <small>3 marks</small></h3><ol type="a">
+      <li>कोयल कहाँ छिपकर बैठती है? <span class="ans">कोयल हरे पत्तों में छिपकर बैठती है।</span></li>
+      <li>तेनालीराम ने चोरों को देखकर क्या तरकीब सोची? <span class="ans">तेनालीराम ने ज़ोर से कहा कि संदूक कुएँ में छिपा देते हैं, और संदूक में पत्थर भरकर कुएँ में डाल दिया।</span></li>
+      <li>चोर डरकर क्यों भाग गए? <span class="ans">संदूक में पत्थर देखकर चोर अपनी गलती समझ गए और डरकर भाग गए।</span></li>
+    </ol></div>
+    <div class="sec"><h3>प्र.5 चित्र के आधार पर उत्तर लिखिए: 🐯 बाघ <small>4 marks</small></h3><ol type="a">
+      <li>यह कौन सा जानवर है? <span class="ans">यह बाघ है।</span></li>
+      <li>बाघ कहाँ रहता है? <span class="ans">बाघ जंगल में रहता है।</span></li>
+      <li>बाघ का रंग कैसा होता है? <span class="ans">बाघ का रंग पीला-नारंगी होता है और उस पर काली धारियाँ होती हैं।</span></li>
+      <li>हमारा राष्ट्रीय पशु कौन है? <span class="ans">हमारा राष्ट्रीय पशु बाघ है।</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Study plan, 8 to 17 December</h2>
+  <p class="sub">About 15 to 20 minutes a day, alongside the other subjects. Tick a day when it is done (ticks are saved on this device only).</p>
+  <ol class="plan" id="plan"></ol>
+  <p class="foot">Book: Argus, Hindi, Chapter 7 "कविता- कोयल" and Chapter 8 "कहानी- तेनालीराम की चतुराई" (Flipbook). School papers: Message Center, Subject Group, Hindi, Files tab (G2SA3HINDIPP1 and PP2, QP and AK, 30 Nov).</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Whole SA3 timetable and syllabus</h2>
+  <p class="sub">Each paper is out of 20 marks, except ICT (10). Exams run 8:45 to 9:30 am.</p>
+  <div class="scroll"><table class="tt stack">
+    <thead><tr><th>Date</th><th>Subject</th><th>Portion</th></tr></thead>
+    <tbody>
+      <tr><td class="n" data-l="Date">Fri 11 Dec</td><td data-l="Subject">ICT</td><td data-l="Portion">Tux Math: The World of Numbers</td></tr>
+      <tr><td class="n" data-l="Date">Mon 14 Dec</td><td data-l="Subject">EVS</td><td data-l="Portion">Seasons and Lifestyle</td></tr>
+      <tr><td class="n" data-l="Date">Tue 15 Dec</td><td data-l="Subject">English</td><td data-l="Portion">The Wonderful Toymaker and the grammar list</td></tr>
+      <tr><td class="n" data-l="Date">Wed 16 Dec</td><td data-l="Subject">Math</td><td data-l="Portion">3-digit subtraction; multiplication; time</td></tr>
+      <tr><td class="n" data-l="Date">Thu 17 Dec</td><td data-l="Subject"><b>Hindi</b></td><td data-l="Portion">कविता: कोयल; एक जैसे शब्द (पर्यायवाची); गिनती; कहानी: तेनालीराम की चतुराई; कौन, कैसा, कितना; चित्र वर्णन; अनुच्छेद लेखन</td></tr>
+      <tr><td class="n" data-l="Date">Fri 18 Dec</td><td data-l="Subject">Marathi</td><td data-l="Portion">मात्रा: ऐ, ओ, औ, अं; भाज्या</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function group(id,fn){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g.contains(b))return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+function hider(btn,list,on,off){$(btn).addEventListener('click',e=>{const h=$(list).classList.toggle('hide');e.currentTarget.setAttribute('aria-pressed',h);e.currentTarget.textContent=h?on:off})}
+hider('hidePoem','poem','Show the meanings','Hide the meanings');
+hider('hideTrail','trail','Show the text again','Hide the text to retell it');
+
+/* word cards (poem) */
+const PW=[['सुर','आवाज़ का मधुर स्वर','जैसे गाने वाले का मीठा सुर'],['धुन','मस्ती या लगन','जैसे खेल में अपनी धुन में खोए रहना'],['ऐंठी','अपने में मगन','जैसे कोई बच्चा अपना खिलौना लेकर अकेले खुश बैठा हो'],['दृश्य','सुंदर नज़ारा','जैसे पहाड़ पर से दिखता सुंदर नज़ारा'],['सुगंधित','खुशबूदार','जैसे गुलाब या अगरबत्ती की खुशबू'],['दिशा','ओर','पूरब, पश्चिम, उत्तर, दक्षिण'],['महकना','खुशबू फैलना','जैसे रसोई में हलवा बने तो घर महकता है'],['मतवाली','बहुत खुश','जैसे छुट्टी का दिन सुनकर नाचने लगना'],['मोह लेना','आकर्षित कर लेना','जैसे मीठी बात सबका मन मोह लेती है']];
+$('pWords').innerHTML=PW.map(w=>`<button class="card" aria-expanded="false"><span class="qq big2">${w[0]}</span><span class="aa">${w[1]}</span><span class="aa ex">${w[2]}</span><span class="hint">Tap for the meaning</span></button>`).join('');
+
+/* story words */
+const SW=[['मुरझाना','सूखने लगना'],['अजनबी','अनजान व्यक्ति'],['तरकीब','उपाय'],['संदूक','सामान रखने का बड़ा बक्सा'],['खज़ाना','धन-दौलत, कीमती चीज़ें'],['योजना','युक्ति, प्लान'],['नालियाँ','पानी बहाने का छोटा रास्ता'],['सहारे','मदद से'],['चतुराई','समझदारी, होशियारी'],['हरा-भरा','पौधों से भरा, हरियाली वाला']];
+$('sWords').innerHTML=SW.map(w=>`<div class="word"><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
+
+/* true / false */
+const TF=[['कोयल हरे पत्तों में छिपकर बैठती है।',1,'कविता में यही है (paper 1).'],['कोयल तेज़ सुर में गाना गाती है।',0,'कोयल मीठे सुर में गाती है (paper 2).'],['कोयल सर्दी के मौसम में कू-कू करती है।',0,'वसंत ऋतु में, जब सर्दी चली जाती है (paper 2).'],['तेनालीराम के बाग के पौधे पानी की कमी से मुरझाने लगे थे।',1,'बारिश नहीं हुई थी (paper 1).'],['संदूक में सोना-चाँदी भरा था।',0,'संदूक में केवल पत्थर थे (paper 1).'],['तेनालीराम कुएँ से पानी निकालते रहे।',0,'पानी चोर निकालते रहे; तेनालीराम उसे नालियों से बाग तक ले गए (paper 2).'],['चोरों को फल मिलने की आशा थी।',0,'चोरों को खज़ाना मिलने की आशा थी (paper 2).'],['तेनालीराम ने नालियों के सहारे पौधों को पानी दिया।',1,'Book page 31.'],['तेनालीराम ने चोरों को पकड़कर राजा के पास भेजा।',0,'चोर खुद डरकर भाग गए (book page 31).'],['गिनती में १५ के बाद सोलह आता है।',1,'१५ पंद्रह, १६ सोलह (paper 1).']];
+$('tf').innerHTML=TF.map((t,i)=>`<div class="mrow" data-i="${i}"><p>${esc(t[0])}</p><div class="row"><button class="ghost" data-v="1">सही</button><button class="ghost" data-v="0">गलत</button></div><div class="fb" aria-live="polite"></div></div>`).join('');
+$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.mrow'),t=TF[+r.dataset.i],ok=+b.dataset.v===t[1],fb=r.querySelector('.fb');
+ r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r.classList.toggle('ok',ok);fb.style.color=ok?'var(--ok)':'var(--red)';fb.textContent=(ok?'हाँ! ':'फिर से सोचो। ')+(ok?t[2]:'')});
+
+/* Q&A cards */
+const C=[
+ ['कोयल किस सुर में गाना गाती है?','कोयल मीठे सुर में गाना गाती है।'],
+ ['कविता में किस ऋतु के आगमन का वर्णन किया गया है?','कविता में वसंत ऋतु के आगमन का वर्णन किया गया है।'],
+ ['सर्दी जाने पर चारों ओर क्या छा जाती है?','सर्दी जाने पर चारों ओर हरियाली छा जाती है।'],
+ ['मतवाली होकर कोयल क्या करती है?','मतवाली होकर कोयल डाली पर कू-कू करती है।'],
+ ['कोयल की मीठी बोली सुनकर सबका मन कैसा हो जाता है?','कोयल की मीठी बोली सुनकर सबका मन खुश हो जाता है।'],
+ ['कोयल की मीठी बोली हमें क्या सीख देती है?','कोयल की मीठी बोली हमें सबसे प्यार और मिठास से बात करना सिखाती है।'],
+ ['तेनालीराम किस राजा के दरबार में थे?','तेनालीराम राजा कृष्णदेवराय के दरबार में थे।'],
+ ['तेनालीराम के घर के पीछे क्या था?','तेनालीराम के घर के पीछे एक सुंदर बाग था।'],
+ ['तेनालीराम ने पत्थरों से भरा संदूक कहाँ डाल दिया?','तेनालीराम ने पत्थरों से भरा संदूक कुएँ में डाल दिया।'],
+ ['चोर कुएँ से क्या निकाल रहे थे?','चोर कुएँ से पानी निकाल रहे थे, क्योंकि उन्हें खज़ाना चाहिए था।'],
+ ['चोरों को संदूक में क्या मिला?','चोरों को संदूक में पत्थर मिले।'],
+ ['चोर डरकर वहाँ से क्यों भाग गए?','चोर अपनी गलती समझ गए और डरकर वहाँ से भाग गए।']
+];
+const cards=$('cards');
+cards.innerHTML=C.map(c=>`<button class="card" aria-expanded="false"><span class="qq">${esc(c[0])}</span><span class="aa">${esc(c[1])}</span><span class="hint">Tap to check</span></button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+$('flipAll').addEventListener('click',e=>{const all=[...cards.children],open=!all.every(c=>c.classList.contains('open'));all.forEach(c=>{c.classList.toggle('open',open);c.setAttribute('aria-expanded',open)});e.currentTarget.textContent=open?'Close all cards':'Open all cards'});
+
+/* synonyms */
+const SY=[['फूल','पुष्प',1],['कोयल','कोकिला',1],['सूरज','सूर्य',1],['पेड़','वृक्ष',1],['हवा','पवन',1],['मन','हृदय',1],['मौसम','ऋतु',1],['पानी','जल'],['आसमान','आकाश'],['धरती','पृथ्वी'],['माँ','माता'],['घर','मकान']];
+$('syn').innerHTML=SY.map(p=>`<button class="pair"><span class="m">${p[0]}${p[2]?' ★':''}</span><span class="f">${p[1]}</span></button>`).join('');
+$('syn').addEventListener('click',e=>{const b=e.target.closest('.pair');if(b)b.classList.toggle('show')});
+$('stest').addEventListener('click',e=>{const on=$('syn').classList.toggle('test');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Show all words':'Hide the second word';$('syn').querySelectorAll('.pair').forEach(p=>p.classList.remove('show'))});
+
+/* counting */
+const HW=['','एक','दो','तीन','चार','पाँच','छः','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस'];
+const hd=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+$('nums').innerHTML=HW.slice(1).map((w,i)=>`<button class="num"><b>${hd(i+1)}</b><span>${w}</span></button>`).join('');
+$('nums').addEventListener('click',e=>{const b=e.target.closest('.num');if(b)b.classList.toggle('show')});
+$('ntest').addEventListener('click',e=>{const on=$('nums').classList.toggle('test');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Show the words':'Hide the words';$('nums').querySelectorAll('.num').forEach(p=>p.classList.remove('show'))});
+const EM=['🐟','🔔','🍎','🧺','🍌','⭐','🌸','🥕','🎈','🐞'];
+let cpN=0;
+function cpNew(){let n;do{n=6+Math.floor(Math.random()*15)}while(n===cpN);cpN=n;const em=EM[Math.floor(Math.random()*EM.length)];
+ $('cpPic').innerHTML=Array.from({length:n},()=>`<span>${em}</span>`).join('');$('cpPic').setAttribute('aria-label',n+' pictures');
+ const opts=new Set([n]);while(opts.size<3){const d=n+[-2,-1,1,2][Math.floor(Math.random()*4)];if(d>=1&&d<=20)opts.add(d)}
+ $('cpOpts').innerHTML=[...opts].sort(()=>Math.random()-.5).map(v=>`<button class="ghost" data-v="${v}">${HW[v]}</button>`).join('');
+ const nt=$('cpNote');nt.className='note';nt.textContent='Count carefully, then tap.'}
+$('cpOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v,nt=$('cpNote');
+ $('cpOpts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(v===cpN){nt.className='note ok';nt.textContent=`शाबाश! ${hd(cpN)} = ${HW[cpN]}`}else{nt.className='note no';nt.textContent='Count again, one by one with a finger.'}});
+$('cpNext').addEventListener('click',cpNew);cpNew();
+
+/* kaun kaisa kitna */
+const K=[['🍎','सेब','लाल, गोल, मीठा','एक','paper 1 and 2'],['🦜','तोता','हरा','एक','paper 1'],['🍌🍌🍌🍌🍌🍌','केले','पीले, मीठे','छः','paper 2'],['🐦‍⬛','कौआ','काला','एक','book page 37'],['🍋🍋','नींबू','पीले, खट्टे','दो','book page 37'],['🌶️🌶️🌶️','मिर्च','लाल, तीखी','तीन','book page 37'],['📚📚📚📚','किताबें','रंग-बिरंगी, मोटी','चार','book page 37'],['🥛','दूध','सफ़ेद, गरम','एक गिलास','book page 37'],['☀️','सूरज','गोल, पीला, गरम','एक','book page 37'],['🐄','गाय','काली और सफ़ेद','एक','paper 1'],['🌳🌳🌳🌳🌳','पेड़','हरे, बड़े','पाँच','book page 38'],['🥭🥭🥭','आम','पीले, मीठे (कच्चे आम: हरे, खट्टे)','तीन','book page 38']];
+let kSel=0,kOpen=false;
+$('kpics').innerHTML=K.map((k,i)=>`<button class="ghost kp" data-i="${i}" aria-pressed="${i===0}" aria-label="${k[1]}">${k[0]}</button>`).join('');
+function kShow(){const k=K[kSel];$('kout').innerHTML=`<div class="kpic">${k[0]}</div><dl><dt>कौन / क्या?</dt><dd>${kOpen?k[1]:'?'}</dd><dt>कैसा?</dt><dd>${kOpen?k[2]:'?'}</dd><dt>कितना?</dt><dd>${kOpen?k[3]:'?'}</dd></dl><p class="src">From ${k[4]}</p>`;$('kshow').textContent=kOpen?'Hide the answers':'Show the answers'}
+group('kpics',b=>{kSel=+b.dataset.i;kOpen=false;kShow()});
+$('kshow').addEventListener('click',()=>{kOpen=!kOpen;kShow()});kShow();
+
+/* ki / ki */
+const KK=[['ताले','चाबी खो गई है।','की','ताला और चाबी: two words joined.'],['यह पुस्तक राजू','है।','की','Whose book? राजू की.'],['उसने कहा','वह कल नहीं आएगा।','कि','After कहा comes a whole sentence.'],['वह इतना हँसा','गिर गया।','कि','"गिर गया" is a whole sentence.'],['मैं जानता हूँ','आप नितिन की माँ हैं।','कि','After जानता हूँ comes a sentence.'],['पौधों को पानी चोरों','सहायता से मिला।','की','चोरों की सहायता: two words.'],['यह मेघा','किताब है।','की','मेघा की किताब.'],['तेनालीराम जानते थे','उनकी योजना सफल होगी।','कि','Two sentences joined (book page 29).']];
+$('kiki').innerHTML=KK.map((j,i)=>`<div class="jn" data-i="${i}"><p>${esc(j[0])} <span class="gap">?</span> ${esc(j[1])}</p><div class="row">${['की','कि'].map(w=>`<button class="ghost" data-w="${w}">${w}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+$('kiki').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.jn'),j=KK[+r.dataset.i],ok=b.dataset.w===j[2],fb=r.querySelector('.fb');
+ r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r.querySelector('.gap').textContent=b.dataset.w;r.classList.toggle('ok',ok);fb.style.color=ok?'var(--ok)':'var(--red)';fb.textContent=ok?'सही! '+j[3]:'Is a whole sentence coming after the gap?'});
+
+/* picture questions and paragraphs */
+const PQ=[
+ {k:'गाय',pic:'🐄',src:'Practice paper 1, Q5',q:[['यह कौन सा जानवर है?','यह गाय है।'],['गाय हमें क्या देती है?','गाय हमें दूध देती है।'],['गाय का रंग कैसा है?','गाय का रंग काला और सफ़ेद है।'],['गाय क्या खाती है?','गाय घास खाती है।']],
+  m:'यह गाय है। गाय एक पालतू जानवर है। इसके चार पैर, दो सींग और एक लंबी पूँछ होती है। गाय घास और चारा खाती है। गाय हमें दूध देती है। दूध से दही, मक्खन और घी बनता है।'},
+ {k:'मोर',pic:'🦚',src:'Practice paper 2, Q5 and book page 42',q:[['मोर कब नाचता है?','मोर आसमान में बादल छाने पर नाचता है।'],['मोर की गर्दन कैसी होती है?','मोर की गर्दन लंबी (और नीली) होती है।'],['मोर कैसा पक्षी होता है?','मोर रंग-बिरंगा पक्षी है।'],['हमारा राष्ट्रीय पक्षी कौन है?','हमारा राष्ट्रीय पक्षी मोर है।'],['मोर के पंख कैसे होते हैं?','मोर के पंख लंबे और रंग-बिरंगे होते हैं।']],
+  m:'मोर हमारा राष्ट्रीय पक्षी है। यह बहुत सुंदर और रंग-बिरंगा पक्षी है। इसकी गर्दन लंबी और नीली होती है। इसके पंख लंबे और रंग-बिरंगे होते हैं। आसमान में बादल छाने पर मोर नाचता है। मुझे मोर बहुत अच्छा लगता है।'},
+ {k:'बाघ',pic:'🐅',src:'Book page 41',q:[['यह कौन सा जानवर है?','यह बाघ है।'],['बाघ कहाँ रहता है?','बाघ जंगल में रहता है।'],['बाघ कैसा होता है?','बाघ बहुत ताकतवर होता है।'],['हमारा राष्ट्रीय पशु कौन है?','हमारा राष्ट्रीय पशु बाघ है।']],
+  m:'बाघ हमारा राष्ट्रीय पशु है। यह बहुत ताकतवर होता है। इसका रंग पीला-नारंगी होता है और इस पर काली धारियाँ होती हैं। इसकी पूँछ लंबी होती है। इसके पंजों में नुकीले नाखून होते हैं। यह जंगल में रहता है।'},
+ {k:'कोयल',pic:'🐦‍⬛',src:'Book pages 7 to 17',q:[['कोयल का रंग कैसा होता है?','कोयल का रंग काला होता है।'],['कोयल कहाँ बैठती है?','कोयल हरे पत्तों में छिपकर बैठती है।'],['कोयल कैसे गाती है?','कोयल मीठे सुर में कू-कू करके गाती है।'],['कोयल किस ऋतु में गाती है?','कोयल वसंत ऋतु में गाती है।']],
+  m:'कोयल एक काले रंग का पक्षी है। यह पेड़ों की डालियों पर हरे पत्तों में छिपकर बैठती है। कोयल मीठे सुर में कू-कू करती है। वसंत ऋतु आने पर कोयल बहुत खुश होकर गाती है। इसकी मीठी बोली सबका मन खुश कर देती है। हमें भी कोयल की तरह मीठा बोलना चाहिए।'},
+ {k:'तेनालीराम',pic:'💡',src:'Book page 40',q:[['तेनालीराम कैसे थे?','तेनालीराम बहुत बुद्धिमान थे।'],['तेनालीराम किसके दरबार में रहते थे?','तेनालीराम राजा कृष्णदेवराय के दरबार में रहते थे।'],['राजा उन्हें क्यों पसंद करते थे?','राजा उन्हें उनकी चतुराई के कारण पसंद करते थे।'],['उनकी कहानियाँ कैसी हैं?','उनकी कहानियाँ मज़ेदार और सीख देने वाली हैं।']],
+  m:'तेनालीराम बहुत बुद्धिमान थे। वे राजा कृष्णदेवराय के दरबार में रहते थे। राजा उन्हें उनकी चतुराई के कारण पसंद करते थे। तेनालीराम अपनी समझदारी से कठिन समस्याएँ हल कर लेते थे। उनकी कहानियाँ पढ़ने में मज़ेदार और सीख देने वाली हैं।'}];
+let pSel=0,pOpen=false;
+$('paraTabs').innerHTML=PQ.map((p,i)=>`<button class="ghost" data-i="${i}" aria-pressed="${i===0}">${p.pic} ${p.k}</button>`).join('');
+function pShow(){const p=PQ[pSel];$('paraPic').textContent=p.pic;$('paraTitle').textContent=p.k+' ('+p.src+')';
+ $('paraQ').innerHTML=p.q.map(q=>`<li>${esc(q[0])}<span class="ans"${pOpen?'':' hidden'}>${esc(q[1])}</span></li>`).join('');
+ $('paraModel').innerHTML=`<b>Model अनुच्छेद: ${p.k}</b><br><span${pOpen?'':' hidden'} class="model">${esc(p.m)}</span>${pOpen?'':'<span class="src">Opens with the answers.</span>'}`;
+ $('paraShow').textContent=pOpen?'Hide the answers':'Show the answers'}
+group('paraTabs',b=>{pSel=+b.dataset.i;pOpen=false;pShow()});
+$('paraShow').addEventListener('click',()=>{pOpen=!pOpen;pShow()});pShow();
+
+/* traps */
+const T=[
+ ['Practice paper 2, Q3','कोयल सर्दी के मौसम में कू-कू करती है। सही या गलत?','गलत. The poem is about वसंत, when winter has gone.'],
+ ['Practice paper 2, Q3','तेनालीराम कुएँ से पानी निकालते रहे। सही या गलत?','गलत. The thieves pulled the water out; तेनालीराम only guided it to the garden.'],
+ ['Practice paper 2, Q2','मतवाली होकर कोयल क्या करती है? (उड़ जाती है / कू-कू करती है)','कू-कू करती है. मतवाली means very happy, not flying away.'],
+ ['Practice paper 1, Q2','चोरों को संदूक में क्या मिला? (सोना-चाँदी / गहने / पत्थर)','पत्थर. The thieves hoped for gold, but found stones.'],
+ ['Practice paper 2, Q1','केले कितने? (six bananas)','छः. Spell it with the two dots (visarga), as the book and paper do.'],
+ ['Practice paper 1, Q1','कोयल (picture): same-meaning word','कोकिला, not "कोयला" (that means coal).'],
+ ['Book page 29','उसने कहा ___ वह कल नहीं आएगा। (की / कि)','कि. A whole sentence comes after it.'],
+ ['Practice paper 1, Q4','एक वाक्य में उत्तर','Always repeat the question words and end with ।. "कुएँ में" alone loses marks; write "तेनालीराम ने संदूक कुएँ में डाल दिया।"']
+];
+$('traps').innerHTML=T.map(t=>`<div class="qx"><div class="tag">${t[0]}</div><p>${esc(t[1])}</p><p class="a">${esc(t[2])}</p></div>`).join('');
+
+/* mock paper */
+const paper=$('paper'),tg=$('toggle');
+tg.addEventListener('click',()=>{const h=paper.classList.toggle('hide');tg.textContent=h?'Show answers':'Hide answers'});
+
+/* plan */
+const PL=[
+ ['Tue 8 Dec','Read the poem कोयल from the book. Go through the four meaning cards and the word meanings.'],
+ ['Wed 9 Dec','Story trail for तेनालीराम: read, then retell with the text hidden. सही या गलत tool. Quiz sections A and B.'],
+ ['Thu 10 Dec','Word pairs (पर्यायवाची) and number tiles 1 to 20. Quiz sections C and D. Keep it short: ICT is tomorrow.'],
+ ['Fri 11 Dec','ICT exam day. Evening: "गिनो और चुनो" counting game, 10 minutes.',0,1],
+ ['Sat 12 Dec','कौन, कैसा, कितना pictures and the की या कि tool. Quiz sections E to H.'],
+ ['Sun 13 Dec','Story and poem question cards: say each answer as a full sentence. (EVS is tomorrow.)'],
+ ['Mon 14 Dec','EVS exam day. Rest from Hindi, or just the traps list.',0,1],
+ ['Tue 15 Dec','English exam day. Evening: picture questions for गाय and मोर; write the मोर paragraph.',0,1],
+ ['Wed 16 Dec','Math exam day. Evening: mock paper in 30 minutes, then quiz sections I to K and the coral squares.',0,1],
+ ['Thu 17 Dec','Hindi exam, 8:45 am. Remember: full sentences that end with ।, and छः, पंद्रह, अठारह spelled carefully.',1]
+];
+let done={};try{done=JSON.parse(localStorage.getItem('hinplan')||'{}')}catch(e){}
+const pl=$('plan');
+pl.innerHTML=PL.map((p,i)=>`<li class="${p[2]?'exam':''}${p[3]?' other':''}${done[i]?' done':''}"><input type="checkbox" id="p${i}" ${done[i]?'checked':''} aria-label="Done: ${p[0]}"><label class="d" for="p${i}">${p[0]}</label><span class="t">${esc(p[1])}</span></li>`).join('');
+pl.addEventListener('change',e=>{const i=+e.target.id.slice(1);done[i]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);try{localStorage.setItem('hinplan',JSON.stringify(done))}catch(err){}});
+const exam=new Date(2026,11,17),now=new Date();now.setHours(0,0,0,0);const d=Math.round((exam-now)/864e5);
+$('days').textContent=d>1?d+' days':d===1?'1 day':d===0?'Today':'Done';
+}
+</script>
+
+</body>
+</html>

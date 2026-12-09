@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh Marathi Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Baloo+2:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a 7-year-old and a parent sitting beside him; Marathi content, English guidance for the parent
+   IDEA the four new matras first (one flag, two flags, a dot), then one small tool per question type in the school paper, then the vegetable basket
+   COLOUR white ground, navy ink; pink ऐ, blue ओ, purple औ, teal अं, green vegetables, amber sentences; green for right answers
+   TYPE Fredoka + Baloo 2 display, Nunito + Noto Sans Devanagari text
+   LAYOUT laptop: tool left, rules right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);--story:light-dark(#7c3aed,#a78bfa);--gen:light-dark(#db2777,#f472b6);--tense:light-dark(#0e7490,#22d3ee);--punc:light-dark(#c2410c,#fb923c);--pos:light-dark(#2563eb,#6b9bff);--prep:light-dark(#4d7c0f,#a3e635);--conj:light-dark(#b45309,#fbbf24);--warn:light-dark(#c2410c,#fb923c);--ok:light-dark(#047857,#34d399);--red:light-dark(#dc2626,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,'Baloo 2',Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:600}
+p{margin:.4em 0}
+.sub{color:var(--mute);margin:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}
+.pill b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:26px;display:block;line-height:1.1;white-space:nowrap}
+.pill span{font-size:13.5px;color:var(--mute)}
+.shape{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.shape div{border-radius:14px;padding:10px 14px;background:var(--panel);border-left:6px solid var(--c)}
+.shape b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:17px;display:block}
+.shape span{font-size:14px;color:var(--mute)}
+.chap{border-top:10px solid var(--c)}
+.chap h2{color:var(--c)}
+.kicker{font-family:Fredoka,'Baloo 2',sans-serif;font-size:15px;color:var(--mute);margin-bottom:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:18px}
+.tool{border:2px solid var(--c);border-radius:22px;padding:18px 20px;background:var(--bg)}
+.tool h3{color:var(--c)}
+.rules{display:grid;gap:10px}
+.rule{border-radius:16px;padding:12px 16px;background:var(--panel)}
+.rule b{color:var(--c)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg);border-top:8px solid var(--c)}
+.tile h3{color:var(--c)}
+.tile ul,.tile ol{margin:8px 0 0;padding-left:20px}
+.tile li{margin:3px 0}
+.src{font-size:13.5px;color:var(--mute);margin-top:8px}
+.tinted{background:var(--panel)}
+.tinted .tile,.tinted .tool{background:var(--bg)}
+.tinted .rule{background:var(--bg)}
+button{font:700 15px Nunito,'Noto Sans Devanagari',sans-serif;border-radius:12px;padding:9px 14px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+button:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:14px;font-weight:700;color:var(--mute)}
+.note{min-height:3em;border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--c) 10%,var(--bg));margin-top:10px}
+.note.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok);font-weight:700}
+.note.no{background:color-mix(in srgb,var(--red) 12%,var(--bg));color:var(--red);font-weight:700}
+.big{font-family:Fredoka,'Baloo 2',sans-serif;font-size:clamp(22px,3vw,28px);line-height:1.3;margin-top:12px}
+.big mark{background:color-mix(in srgb,var(--c) 22%,transparent);color:inherit;border-radius:6px;padding:0 4px}
+/* story trail */
+.trail{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.trail li{border-radius:16px;padding:12px 14px 12px 14px;background:var(--bg);border:1.5px solid var(--line);position:relative;counter-increment:s}
+.trail li::before{content:counter(s);position:absolute;top:-10px;left:12px;width:26px;height:26px;border-radius:50%;background:var(--story);color:#fff;font:600 15px Fredoka,'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center}
+.trail h3{font-size:17px;margin:8px 0 4px;color:var(--story)}
+.trail p{margin:0;font-size:15px}
+.trail.hide p{visibility:hidden}
+.words{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.word{border-radius:14px;padding:10px 12px;background:var(--bg);border:1.5px solid var(--line)}
+.word b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:19px;color:var(--story);display:block}
+.word span{font-size:14.5px}
+.match{display:grid;gap:10px;margin-top:10px}
+.mrow{border-radius:14px;padding:10px 12px;background:var(--panel)}
+.mrow p{margin:0 0 6px;font-weight:700}
+.mrow .row button{padding:6px 12px;min-height:40px;font-size:14px}
+.mrow.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.mrow .fb{font-size:14px;font-weight:700;margin-top:4px}
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:14px 16px;min-height:110px;border:2px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.card:focus-visible{outline:3px solid var(--story);outline-offset:2px}
+.card .qq{font-weight:700}
+.card .aa{font-family:Fredoka,'Baloo 2',sans-serif;font-size:18px;color:var(--ok);display:none;line-height:1.3}
+.card.open{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+.card.open .aa{display:block}
+.card .hint{font-size:13px;color:var(--mute)}
+.card.open .hint{display:none}
+/* gender */
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.pair{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 10px;display:flex;justify-content:space-between;gap:6px;font-weight:700;color:var(--ink);min-height:44px;align-items:center}
+.pair:focus-visible{outline:3px solid var(--gen)}
+.pair .m{color:var(--pos)}
+.pair .f{color:var(--gen)}
+.pairs.test .pair:not(.show) .f{color:transparent;background:var(--panel);border-radius:6px;min-width:5ch}
+/* tense */
+.verbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.verbs button{padding:6px 12px;min-height:40px}
+.verbs button.irr{border-style:dashed}
+.tt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tt2 div{border-radius:14px;padding:12px 14px;background:var(--panel)}
+.tt2 small{display:block;font-weight:800;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tt2 .s{font-family:Fredoka,'Baloo 2',sans-serif;font-size:21px;line-height:1.3}
+.tt2 .s b{color:var(--tense)}
+.tinted .tt2 div{background:var(--panel)}
+/* punctuation */
+.fix{display:grid;gap:10px;margin-top:12px}
+.fx{border-radius:14px;padding:10px 14px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.fx .t{font-family:Fredoka,'Baloo 2',sans-serif;font-size:20px;line-height:1.3}
+.fx mark{background:color-mix(in srgb,var(--punc) 25%,transparent);color:var(--punc);border-radius:4px;padding:0 2px;font-weight:700}
+.fx .why{grid-column:1/-1;font-size:14px;color:var(--mute);margin:0}
+.fx button{padding:6px 12px;min-height:40px}
+/* possessive */
+.owner{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.owner button{padding:6px 12px;min-height:40px}
+table.pt{border-collapse:collapse;width:100%;margin-top:8px;font-size:15.5px}
+.pt th,.pt td{text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+.pt th{font-size:13px;color:var(--mute)}
+.pt td b{color:var(--pos)}
+/* prepositions */
+.scene{width:100%;height:auto;display:block;margin-top:12px;border-radius:16px}
+.ring{fill:none;stroke:var(--prep);stroke-width:4;stroke-dasharray:8 6}
+/* conjunctions */
+.join{display:grid;gap:10px;margin-top:12px}
+.jn{border-radius:14px;padding:10px 14px;background:var(--panel)}
+.jn p{margin:0 0 6px;font-family:Fredoka,'Baloo 2',sans-serif;font-size:19px;line-height:1.35}
+.jn .gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--conj);text-align:center;color:var(--conj)}
+.jn button{padding:4px 14px;min-height:40px}
+.jn .fb{font-size:14px;font-weight:700;margin-top:4px}
+.jn.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+/* traps, paper, plan, table */
+.why2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.qx{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.qx .tag{font-size:13.5px;font-weight:700;color:var(--warn)}
+.qx p.a{color:var(--ok);font-weight:700}
+.paper{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin-top:16px;background:var(--bg)}
+.sec{padding:16px 20px;border-top:1.5px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h3{display:flex;justify-content:space-between;gap:10px}
+.sec h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);white-space:nowrap}
+.sec ol{margin:8px 0 0;padding-left:22px}
+.sec li{margin:10px 0}
+.pass{border-left:4px solid var(--line);padding:6px 12px;margin:8px 0;font-style:italic}
+.ans{color:var(--ok);font-weight:700}
+.paper.hide .ans{visibility:hidden}
+.plan{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:auto 8.5em minmax(0,1fr);gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.plan li.exam{border-color:var(--story);background:color-mix(in srgb,var(--story) 10%,var(--bg))}
+.plan li.other{border-style:dashed}
+.plan li.done .t{text-decoration:line-through;color:var(--mute)}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok)}
+.plan .d{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+table.tt{border-collapse:collapse;width:100%;margin-top:14px}
+.tt th,.tt td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+.tt th{font-size:14px;color:var(--mute)}
+.tt td.n{white-space:nowrap;font-weight:700}
+.foot{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:980px){.trail{grid-template-columns:repeat(2,minmax(0,1fr))}.words{grid-template-columns:repeat(3,minmax(0,1fr))}.pairs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.grid3,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.shape{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two,.why2,.grid3,.cards{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:auto minmax(0,1fr)}.plan .t{grid-column:2}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tt{font-size:13.5px}.tt th,.tt td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1.5px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.trail{grid-template-columns:minmax(0,1fr)}.tt2{grid-template-columns:minmax(0,1fr)}.shape{grid-template-columns:minmax(0,1fr)}}
+
+:root{--ai:light-dark(#db2777,#f472b6);--oo:light-dark(#2563eb,#6b9bff);--au:light-dark(#7c3aed,#a78bfa);--am:light-dark(#0f766e,#2dd4bf);--veg:light-dark(#4d7c0f,#a3e635);--sen:light-dark(#b45309,#fbbf24)}
+h1,h2,h3{line-height:1.3}
+.shape{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.mt{border-radius:16px;padding:12px 14px;background:var(--bg);border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.mt .sym{font:600 44px/1.1 'Baloo 2',Fredoka,sans-serif;color:var(--c);display:flex;gap:12px;align-items:baseline}
+.mt .sym small{font-size:26px;color:var(--mute)}
+.mt b{display:block;margin-top:4px}
+.mt p{margin:4px 0 0;font-size:15px}
+.mt .ex{font:600 20px 'Baloo 2',Fredoka,sans-serif;color:var(--c)}
+.bk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bk button{font:600 20px 'Baloo 2',Fredoka,sans-serif;padding:2px 12px;min-height:44px}
+.brow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
+.bc{border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:center;padding:6px 2px}
+.bc b{display:block;font:600 26px/1.2 'Baloo 2',Fredoka,sans-serif}
+.bc span{font-size:12.5px;color:var(--mute);font-weight:700}
+.bc.hot{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.bc.hot b{color:var(--c)}
+.spot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;border-radius:14px;padding:12px 14px;background:var(--panel)}
+.spot .e{font-size:52px;line-height:1.1}
+.spot .w{font:600 34px/1.2 'Baloo 2',Fredoka,sans-serif}
+.spot .m{font-size:14.5px;color:var(--mute);font-weight:700}
+.mbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mbtns button{font:600 20px 'Baloo 2',Fredoka,sans-serif;padding:2px 14px;min-height:44px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.wc{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:10px 12px;color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;min-height:84px}
+.wc:focus-visible{outline:3px solid var(--c)}
+.wc .e{font-size:34px;line-height:1.1;grid-row:span 3}
+.wc .w{font:600 23px/1.2 'Baloo 2',Fredoka,sans-serif;color:var(--c)}
+.wc .en{font-weight:800;font-size:14.5px}
+.wc .rw{font-size:13.5px;color:var(--mute);font-weight:600;line-height:1.35}
+.wall.test .wc:not(.show) .w,.wall.test .wc:not(.show) .en{color:transparent;background:var(--panel);border-radius:6px}
+.wall.test .wc:not(.show) .rw{visibility:hidden}
+.fix{display:grid;gap:10px;margin-top:12px}
+.fx2{border-radius:14px;padding:10px 14px;background:var(--panel);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.fx2 .e{font-size:38px;line-height:1.1;grid-row:span 2}
+.fx2 .w{font:600 24px/1.3 'Baloo 2',Fredoka,sans-serif}
+.fx2 .w s{text-decoration:none;border:2px dashed var(--line);border-radius:8px;padding:0 8px}
+.fx2 .w .to{color:var(--ok)}
+.fx2 .row button{font:600 18px 'Baloo 2',Fredoka,sans-serif;padding:2px 12px;min-height:42px}
+.fx2 .fb{grid-column:1/-1;font-size:14px;font-weight:700}
+.fx2.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.parts{font:600 24px/1.3 'Baloo 2',Fredoka,sans-serif}
+.parts i{font-style:normal;color:var(--c)}
+.parts .op{color:var(--mute);padding:0 4px}
+.cards.small{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.cards.small .card{min-height:84px;padding:10px 12px}
+.card .big2{font-family:Fredoka,'Baloo 2',sans-serif;font-size:24px;color:var(--c)}
+.veg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.vg{border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:10px 12px}
+.vg .e{font-size:32px;line-height:1.15}
+.vg b{display:block;font:600 22px/1.2 'Baloo 2',Fredoka,sans-serif;color:var(--veg)}
+.vg .en{font-weight:800;font-size:14.5px}
+.vg p{margin:2px 0 0;font-size:13.5px;color:var(--mute);font-weight:600;line-height:1.35}
+.vg .tg{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;border-radius:999px;padding:1px 8px;background:var(--panel);color:var(--ink)}
+.vg .tg.m{background:color-mix(in srgb,var(--am) 16%,var(--bg));color:var(--am)}
+.vgame{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;border-radius:14px;padding:12px 14px;background:var(--panel)}
+.vgame .e{font-size:64px;line-height:1.1}
+.vgame .opts2{display:flex;flex-wrap:wrap;gap:8px}
+.vgame .opts2 button{font:600 20px 'Baloo 2',Fredoka,sans-serif;padding:2px 14px;min-height:44px}
+.sents{display:grid;gap:10px;margin-top:12px}
+.sn{border-radius:14px;padding:10px 14px;background:var(--panel)}
+.sn p{margin:0 0 6px;font:600 21px/1.5 'Baloo 2',Fredoka,sans-serif}
+.sn .gap{display:inline-block;min-width:2.4em;text-align:center;border-bottom:2px solid var(--sen);font-size:24px}
+.sn .gap.done{color:var(--ok)}
+.sn .en{font-size:14px;color:var(--mute);font-weight:700}
+.sn .row button{font:600 18px 'Baloo 2',Fredoka,sans-serif;padding:2px 12px;min-height:42px}
+.sn.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.sn .fb{font-size:14px;font-weight:700}
+.boxw{display:inline-flex;flex-wrap:wrap;gap:6px;border:2px solid var(--sen);border-radius:12px;padding:4px 10px;font:600 18px 'Baloo 2',Fredoka,sans-serif;margin-top:8px}
+.paper .pic{font-size:24px}
+@media(max-width:860px){.shape{grid-template-columns:repeat(2,minmax(0,1fr))}.mtiles,.wall,.veg{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shape{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:repeat(4,minmax(0,1fr))}.wall{grid-template-columns:minmax(0,1fr)}.mt .sym{font-size:38px}}
+.rules.rrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.rules.rrow .rule{margin:0}
+.fix.g2,.join.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp{font-size:13px;color:var(--mute);font-weight:700;font-family:Nunito,sans-serif}
+@media(max-width:860px){.fix.g2,.join.g2{grid-template-columns:minmax(0,1fr)}}
+.vg .e.np{height:37px}
+@media(max-width:600px){.fx2{padding:10px}.fx2 .e{font-size:30px}.fx2 .row{gap:6px}.fx2 .row button{padding:2px 8px;font-size:16px}}
+</style>
+</head>
+<body>
+<style>.allsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 Nunito,system-ui,sans-serif}.allsub a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent)}.allsub a:hover{border-color:var(--ink)}</style>
+<nav class="allsub"><a href="./">&larr; All subjects</a><a href="Marathi-quiz.html">Marathi Quiz &rarr;</a></nav>
+
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Marathi: मात्रा ऐ, ओ, औ, अं आणि भाज्या</h1>
+      <p class="sub">Ayansh, Grade 2 Marathi (third language), Assessment 3. Built from the school's Marathi practice paper and answer key of 30 Nov. The Argus Marathi book has no chapter for these four matras or for vegetables (it stops at the ए matra), so the practice paper is the main guide here.</p>
+    </div>
+    <div class="count">
+      <div class="pill"><b>Fri 18 Dec</b><span>Marathi exam, 8:45 am</span></div>
+      <div class="pill"><b id="days">10 days</b><span>to go</span></div>
+      <div class="pill"><b>20 marks</b><span>about 30 minutes</span></div>
+    </div>
+  </div>
+  <div class="shape" aria-label="What the practice paper asks">
+    <div style="--c:var(--ai)"><b>Q1 योग्य मात्रा जोडा</b><span>A picture and a word with its matra missing: उट becomes उंट, आठ becomes ओठ (5 words)</span></div>
+    <div style="--c:var(--oo)"><b>Q2 शब्द तयार करा</b><span>Join letter + matra + letter: घ + ओ + डा = घोडा (4 words)</span></div>
+    <div style="--c:var(--veg)"><b>Q3 जोड्या लावा</b><span>Match each picture to its word: गाजर, शंभर, मोती, पालक (4)</span></div>
+    <div style="--c:var(--sen)"><b>Q4 चित्राऐवजी शब्द लिहा</b><span>A sentence with a picture in it; write the word from the box instead (4 sentences)</span></div>
+    <div style="--c:var(--au)"><b>Q5 र जोडा</b><span>Add र to the end: औजा + र = औजार (3 words)</span></div>
+    <div style="--c:var(--warn)"><b>Marks</b><span>5 + 4 + 4 + 4 + 3 = 20 answers, so one mark per answer is the likely split (the paper doesn't print marks)</span></div>
+  </div>
+</div></section>
+
+<!-- MATRAS -->
+<section class="band chap tinted" style="--c:var(--au)"><div class="wrap">
+  <div class="kicker">Syllabus: मात्रा ऐ, ओ, औ, अं</div>
+  <h2>The four new matras</h2>
+  <p class="sub">Ayansh already knows आ to ए. The new four are easy to tell apart by counting the little flags on top. Real world: think of a flagpole. One flag, two flags, or just a dot.</p>
+  <div class="mtiles">
+    <div class="mt" style="--c:var(--ai)"><div class="sym">ऐ <small>ै</small></div><b>Two flags on top</b><p>क + ै = <span class="ex">कै</span>. Says "ai" as in <i>eye</i>.</p><p>🐂 <span class="ex">बैल</span>, 💰 <span class="ex">पैसा</span></p></div>
+    <div class="mt" style="--c:var(--oo)"><div class="sym">ओ <small>ो</small></div><b>A standing line and one flag</b><p>क + ो = <span class="ex">को</span>. Says "o" as in <i>go</i>.</p><p>🐴 <span class="ex">घोडा</span>, 🦚 <span class="ex">मोर</span></p></div>
+    <div class="mt" style="--c:var(--au)"><div class="sym">औ <small>ौ</small></div><b>A standing line and two flags</b><p>क + ौ = <span class="ex">कौ</span>. Says "au" as in <i>cow</i>.</p><p>🚦 <span class="ex">चौक</span>, 💊 <span class="ex">औषध</span></p></div>
+    <div class="mt" style="--c:var(--am)"><div class="sym">अं <small>ं</small></div><b>A dot on the head</b><p>क + ं = <span class="ex">कं</span>. Adds an "n" or "m" hum.</p><p>🐪 <span class="ex">उंट</span>, 🔔 <span class="ex">घंटा</span></p></div>
+  </div>
+
+  <div class="two">
+    <div class="tool">
+      <h3>बाराखडी row</h3>
+      <p class="sub">Pick a letter to see its whole row. The four new matras light up. Say the row aloud together, like the बाराखडी song.</p>
+      <div class="bk" id="bkL"></div>
+      <div class="brow" id="bkRow" aria-live="polite"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>ए or ऐ? Count the flags.</b> के has one flag, कै has two. Real world: <b>बेल</b> is a creeper plant, but <b>बैल</b> is the bullock that pulls the cart. One extra flag changes the word.</div>
+      <div class="rule"><b>ओ or औ? Same trick.</b> को has one flag, कौ has two. घोडा (horse) has one; चौक (road crossing) has two.</div>
+      <div class="rule"><b>When the word starts with the sound.</b> ओ and औ are written as आ with one or two flags: आ → ओ → औ. That is why आठ (eight) becomes <b>ओठ</b> (lips) in the paper. अं is अ with a dot.</div>
+      <div class="rule"><b>The dot sits before the hum.</b> In उंट the dot goes on उ, then comes ट. In पतंग it goes on त. Say it slowly: "u-n-t", "pa-ta-n-g".</div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:22px">
+    <div class="tool">
+      <h3>कोणती मात्रा? (Which matra?)</h3>
+      <p class="sub">Read the word, then tap its matra. Every word has exactly one of the four.</p>
+      <div class="spot" id="spot" aria-live="polite"></div>
+      <div class="mbtns" id="spotBtns"></div>
+      <p class="note" id="spotNote">Look at the top of the letters.</p>
+      <div class="row"><button class="ghost" id="spotNext">Next word</button><span class="note" id="spotScore"></span></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Real world: matra hunt at home.</b> Shop signs, the calendar and food packets are full of these. On a walk, point at a Marathi sign and ask "two flags or one?"</div>
+      <div class="rule"><b>Kitchen words to try.</b> <b>कांदा</b> (onion, dot), <b>भोपळा</b> (pumpkin, one flag), <b>पोळी</b> (chapati, one flag), <b>चौकोनी</b> (square, two flags then one flag).</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- WORD WALL -->
+<section class="band chap" style="--c:var(--oo)"><div class="wrap">
+  <div class="kicker">Word wall, includes every word in the practice paper</div>
+  <h2>शब्दांची भिंत (word wall)</h2>
+  <p class="sub">Pick a matra. Each card has a picture, the word, its meaning and an everyday example. Then hide the words: show a picture and let Ayansh say and write the word.</p>
+  <div class="row" style="margin-top:12px" id="wallTabs"></div>
+  <div class="row" style="margin-top:8px"><button class="ghost" id="wallTest" aria-pressed="false">Hide the words</button></div>
+  <div class="wall" id="wall"></div>
+</div></section>
+
+<!-- Q1 FIX -->
+<section class="band chap tinted" style="--c:var(--ai)"><div class="wrap">
+  <div class="kicker">Practice paper Q1</div>
+  <h2>योग्य मात्रा जोडा (add the right matra)</h2>
+  <p class="sub">The paper shows a picture and the word without its matra. The first five are the paper's own; the rest are new ones in the same style.</p>
+  <div class="rules rrow">
+      <div class="rule"><b>Look at the picture first.</b> The picture tells you the word. 👄 is lips, so आठ (eight) must become <b>ओठ</b>.</div>
+      <div class="rule"><b>The paper's box.</b> The paper gave the answers in a box: ओठ, औक्षण, दौत, उंट, भोवरा. If there is a box, match each picture to a box word and copy it carefully.</div>
+      <div class="rule"><b>औक्षण</b> is the aarti with the lamp that आई does on birthdays and भाऊबीज. <b>दौत</b> is the old ink pot that pens were dipped in.</div>
+      <div class="rule"><b>भोवरा</b> is the wooden spinning top you wind with a string. Real world: it spins on its point like a dancer.</div>
+    </div>
+  <div class="tool" style="margin-top:16px"><div class="fix g2" id="fix"></div></div>
+</div></section>
+
+<!-- Q2 BUILD + Q5 R -->
+<section class="band chap" style="--c:var(--oo)"><div class="wrap">
+  <div class="kicker">Practice paper Q2 and Q5</div>
+  <h2>शब्द तयार करा आणि र जोडा</h2>
+  <p class="sub">Q2 joins a letter, a matra and more letters into a word. Q5 adds र at the end. Both are like building with blocks.</p>
+  <div class="rules rrow">
+      <div class="rule"><b>The matra sticks to the letter just before it.</b> घ + ओ = घो, then add डा: घोडा. Real world: like putting a cap on a pen, the matra goes on the letter in front.</div>
+      <div class="rule"><b>अं is a dot, not a letter.</b> म + अं + ग + ल: the dot goes on म, so मंगल. Not "मअंगल".</div>
+      <div class="rule"><b>From the paper:</b> घंटा, घोडा, मंगल, नौदल. नौदल is the navy, the ships that guard our sea.</div>
+    </div>
+  <div class="tool" style="margin-top:16px">
+      <h3>Build the word (Q2)</h3>
+      <p class="sub">Tap the word the blocks make.</p>
+      <div class="join g2" id="build"></div>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div class="tool">
+      <h3>र जोडा (Q5)</h3>
+      <p class="sub">Say the word, tap to check. The first three are from the paper.</p>
+      <div class="cards small" id="rcards"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>र just joins the end.</b> Nothing else changes: औजा + र = औजार. Keep the आ matra on जा. Real world: like adding one more carriage to a toy train.</div>
+      <div class="rule"><b>Meanings.</b> <b>औजार</b>: a tool, like बाबांचा हातोडा (Baba's hammer). <b>सौदागर</b>: a trader who travels and sells things. <b>फौजदार</b>: a police officer. All three have औ.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- VEGETABLES -->
+<section class="band chap tinted" style="--c:var(--veg)"><div class="wrap">
+  <div class="kicker">Syllabus: भाज्या; practice paper Q3 (गाजर, पालक)</div>
+  <h2>भाज्या (vegetables)</h2>
+  <p class="sub">Names to know by picture. Green tags show which new matra hides in the name, so the vegetables double as matra practice.</p>
+  <div class="veg" id="veg"></div>
+  <div class="two" style="margin-top:22px">
+    <div class="tool">
+      <h3>ही कोणती भाजी? (Which vegetable is this?)</h3>
+      <div class="vgame"><div class="e" id="vgPic" aria-live="polite"></div><div><div class="opts2" id="vgOpts"></div><p class="note" id="vgNote"></p></div></div>
+      <div class="row"><button class="ghost" id="vgNext">Next vegetable</button><span class="note" id="vgScore"></span></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Real world: मंडईची यादी.</b> Write four vegetable names in Marathi on a sticky note (टोमॅटो, कांदा, बटाटा, गाजर). Ayansh reads the list and finds each one in the fridge or at the vegetable shop.</div>
+      <div class="rule"><b>Three kinds.</b> Some we eat as <b>leaves</b> (पालक, मेथी, कोथिंबीर: पालेभाज्या), some grow <b>on the plant</b> (वांगे, भेंडी, टोमॅटो), some grow <b>under the soil</b> (गाजर, बटाटा, कांदा). This is a memory aid, not something the paper asks.</div>
+      <div class="rule"><b>Q3 also mixed in other words:</b> शंभर (💯, one hundred) and मोती (🦪, a pearl). Both have a new matra.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Q4 SENTENCES -->
+<section class="band chap" style="--c:var(--sen)"><div class="wrap">
+  <div class="kicker">Practice paper Q4</div>
+  <h2>चित्राऐवजी शब्द लिहा (write the word for the picture)</h2>
+  <p class="sub">Each set has a box of four words, just like the paper. Tap the word that fits the picture. Set 1 is the paper's own; sets 2 to 4 are new.</p>
+  <div class="row" style="margin-top:12px" id="senTabs"></div>
+  <div class="two">
+    <div class="tool">
+      <div class="boxw" id="senBox"></div>
+      <div class="sents" id="sents"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Copy the box word exactly.</b> बैलगाडी is one word, no space. Then rewrite the whole sentence with the word in place of the picture.</div>
+      <div class="rule"><b>Read the whole sentence first.</b> "मंदिरात 🔔 वाजते": what rings in a temple? घंटा. The rest of the sentence is the clue.</div>
+      <div class="rule"><b>Real world.</b> Make picture sentences at home: put a toy horse on the table and say "घोडा धावतो". Then he writes it.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Watch out: the traps</h2>
+  <p class="sub">Each one is from the practice paper or a common mix-up with these matras. The fix is in the green line.</p>
+  <div class="why2" id="traps"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Mock paper (20 marks, 30 minutes)</h2>
+  <p class="sub">New questions in the school-paper pattern, one mark per answer. Let Ayansh write on paper first, then show the answers and mark it together.</p>
+  <div class="row" style="margin-top:14px"><button id="toggle">Show answers</button></div>
+  <div class="paper hide" id="paper">
+    <div class="sec"><h3>प्र.1 योग्य मात्रा जोडा <small>5 marks</small></h3><ol type="a">
+      <li><span class="pic">💰</span> पसा <span class="ans">पैसा</span></li>
+      <li><span class="pic">🦚</span> मर <span class="ans">मोर</span></li>
+      <li><span class="pic">🚣</span> नका <span class="ans">नौका</span></li>
+      <li><span class="pic">🪁</span> पतग <span class="ans">पतंग</span></li>
+      <li><span class="pic">🐂</span> बल <span class="ans">बैल</span></li>
+    </ol></div>
+    <div class="sec"><h3>प्र.2 शब्द तयार करा <small>4 marks</small></h3><ol type="a">
+      <li>ब + ऐ + ल = <span class="ans">बैल</span></li>
+      <li>च + औ + क = <span class="ans">चौक</span></li>
+      <li>प + अं + खा = <span class="ans">पंखा</span></li>
+      <li>ट + ओ + पी = <span class="ans">टोपी</span></li>
+    </ol></div>
+    <div class="sec"><h3>प्र.3 जोड्या लावा <small>4 marks</small></h3><ol type="a">
+      <li><span class="pic">🍅</span> → (उंट / टोमॅटो / बटाटा / वांगे) <span class="ans">टोमॅटो</span></li>
+      <li><span class="pic">🐪</span> → <span class="ans">उंट</span></li>
+      <li><span class="pic">🥔</span> → <span class="ans">बटाटा</span></li>
+      <li><span class="pic">🍆</span> → <span class="ans">वांगे</span></li>
+    </ol></div>
+    <div class="sec"><h3>प्र.4 चित्राऐवजी शब्द लिहा (पतंग, घोडा, घंटा, औषध) <small>4 marks</small></h3><ol type="a">
+      <li>आकाशात <span class="pic">🪁</span> उडतो. <span class="ans">आकाशात पतंग उडतो.</span></li>
+      <li><span class="pic">🐴</span> धावतो. <span class="ans">घोडा धावतो.</span></li>
+      <li>मंदिरात <span class="pic">🔔</span> वाजते. <span class="ans">मंदिरात घंटा वाजते.</span></li>
+      <li>आजोबा <span class="pic">💊</span> घेतात. <span class="ans">आजोबा औषध घेतात.</span></li>
+    </ol></div>
+    <div class="sec"><h3>प्र.5 र जोडा <small>3 marks</small></h3><ol type="a">
+      <li>मो + र = <span class="ans">मोर</span></li>
+      <li>शंभ + र = <span class="ans">शंभर</span></li>
+      <li>मंदि + र = <span class="ans">मंदिर</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Study plan, 8 to 18 December</h2>
+  <p class="sub">About 15 minutes a day, alongside the other subjects. Marathi is the last exam, so the early days are light. Tick a day when it is done (ticks are saved on this device only).</p>
+  <ol class="plan" id="plan"></ol>
+  <p class="foot">School paper: Message Center, Subject Group, Marathi III Language, Files tab (Marathi SA3 practice paper, QP and AK, 30 Nov). Argus Marathi book checked: no chapter for ऐ, ओ, औ, अं or भाज्या.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Whole SA3 timetable and syllabus</h2>
+  <p class="sub">Each paper is out of 20 marks, except ICT (10). Exams run 8:45 to 9:30 am.</p>
+  <div class="scroll"><table class="tt stack">
+    <thead><tr><th>Date</th><th>Subject</th><th>Portion</th></tr></thead>
+    <tbody>
+      <tr><td class="n" data-l="Date">Fri 11 Dec</td><td data-l="Subject">ICT</td><td data-l="Portion">Tux Math: The World of Numbers</td></tr>
+      <tr><td class="n" data-l="Date">Mon 14 Dec</td><td data-l="Subject">EVS</td><td data-l="Portion">Seasons and Lifestyle</td></tr>
+      <tr><td class="n" data-l="Date">Tue 15 Dec</td><td data-l="Subject">English</td><td data-l="Portion">The Wonderful Toymaker and the grammar list</td></tr>
+      <tr><td class="n" data-l="Date">Wed 16 Dec</td><td data-l="Subject">Math</td><td data-l="Portion">3-digit subtraction; multiplication; time</td></tr>
+      <tr><td class="n" data-l="Date">Thu 17 Dec</td><td data-l="Subject">Hindi</td><td data-l="Portion">कविता: कोयल; पर्यायवाची; गिनती; कहानी: तेनालीराम की चतुराई; कौन, कैसा, कितना; चित्र वर्णन; अनुच्छेद लेखन</td></tr>
+      <tr><td class="n" data-l="Date">Fri 18 Dec</td><td data-l="Subject"><b>Marathi</b></td><td data-l="Portion">मात्रा: ऐ, ओ, औ, अं; भाज्या</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function group(id,fn){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g.contains(b))return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+document.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+const MK={ai:['ऐ','ै','--ai'],o:['ओ','ो','--oo'],au:['औ','ौ','--au'],am:['अं','ं','--am']};
+const KEYS=['ai','o','au','am'];
+
+/* barakhadi */
+const BL=['क','ब','म','प','च','घ','न','स','त','ह','र','ट'];
+const SIG=[['','अ'],['ा','आ'],['ि','इ'],['ी','ई'],['ु','उ'],['ू','ऊ'],['े','ए'],['ै','ऐ','ai'],['ो','ओ','o'],['ौ','औ','au'],['ं','अं','am'],['ः','अः']];
+$('bkL').innerHTML=BL.map((l,i)=>`<button class="ghost" data-l="${l}" aria-pressed="${i===0}">${l}</button>`).join('');
+function bk(l){$('bkRow').innerHTML=SIG.map(s=>`<div class="bc${s[2]?' hot':''}"${s[2]?` style="--c:var(${MK[s[2]][2]})"`:''}><b>${l+s[0]}</b><span>${s[1]}</span></div>`).join('')}
+group('bkL',b=>bk(b.dataset.l));bk(BL[0]);
+
+/* word wall: [emoji, word, english, real world, matra] */
+const W=[
+ ['🐂','बैल','bullock','Pulls the बैलगाडी in the village.','ai'],
+ ['💰','पैसा','money','The coins in your piggy bank.','ai'],
+ ['🥭','कैरी','raw mango','Green and sour. When it ripens it becomes आंबा.','ai'],
+ ['🐦','मैना','myna bird','The brown bird with a yellow beak at the window.','ai'],
+ ['💂','सैनिक','soldier','Guards our country\'s borders.','ai'],
+ ['🛍️','थैली','bag','Take a cloth bag to the vegetable shop.','ai'],
+ ['🐂','बैलगाडी','bullock cart','One word, from the paper (Q4).','ai'],
+ ['🐴','घोडा','horse','From the paper (Q2). Gallops fast.','o'],
+ ['🦚','मोर','peacock','Our national bird. Dances in the rain.','o'],
+ ['👄','ओठ','lips','From the paper (Q1). Not आठ, which means eight.','o'],
+ ['🧢','टोपी','cap','Wear it when you play in the sun.','o'],
+ ['⛵','होडी','small boat','Paper boats float in rain puddles.','o'],
+ ['🦜','पोपट','parrot','Green, with a red beak.','o'],
+ ['🪀','भोवरा','spinning top','From the paper (Q1). Wind the string and spin it.','o'],
+ ['🦹','चोर','thief','From the paper (Q4). Takes things that are not his.','o'],
+ ['🦪','मोती','pearl','From the paper (Q3). Grows inside a shell.','o'],
+ ['🪢','दोरी','rope','A skipping rope is a दोरी.','o'],
+ ['🪔','औक्षण','aarti with a lamp','From the paper (Q1). On birthdays and भाऊबीज.','au'],
+ ['🖋️','दौत','ink pot','From the paper (Q1). Old pens were dipped in it.','au'],
+ ['🚣','नौका','boat','Another word for होडी.','au'],
+ ['⚓','नौदल','navy','From the paper (Q2). Ships that guard the sea.','au'],
+ ['👮','फौजदार','police officer','From the paper (Q5).','au'],
+ ['🧳','सौदागर','trader','From the paper (Q5). Travels and sells goods.','au'],
+ ['🔧','औजार','tool','From the paper (Q5). Baba\'s hammer and spanner.','au'],
+ ['🚦','चौक','road crossing','From the paper (Q4). Where roads meet, with a signal.','au'],
+ ['💊','औषध','medicine','What you take when you have a cold.','au'],
+ ['🏡','कौल','roof tile','The red tiles on village houses.','au'],
+ ['🐪','उंट','camel','From the paper (Q1). Lives in the desert.','am'],
+ ['🔔','घंटा','bell','From the paper (Q2). The temple bell, the school bell.','am'],
+ ['💯','शंभर','one hundred','From the paper (Q3). 100.','am'],
+ ['✨','मंगल','auspicious, good','From the paper (Q2). "मंगल दिवस", a happy day.','am'],
+ ['🪁','पतंग','kite','Flown on मकर संक्रांत.','am'],
+ ['💍','अंगठी','ring','Worn on a finger.','am'],
+ ['🥭','आंबा','mango','Ripe, sweet, the king of fruits.','am'],
+ ['🍊','संत्रे','orange','Nagpur is famous for them.','am'],
+ ['🥚','अंडे','egg','Boiled for breakfast.','am'],
+ ['🌀','पंखा','fan','The ceiling fan at home.','am'],
+ ['🏺','हंडा','big water pot','From the paper (Q4). Filled with water.','am'],
+ ['🌙','चंद्र','moon','Shines in the night sky.','am'],
+ ['🌈','रंग','colour','The rainbow has seven रंग.','am']
+];
+let wk='ai';
+$('wallTabs').innerHTML=KEYS.map((k,i)=>`<button class="ghost" data-k="${k}" aria-pressed="${i===0}" style="font:600 20px 'Baloo 2',Fredoka,sans-serif">${MK[k][0]} ${MK[k][1]}</button>`).join('');
+function wall(){$('wall').style.setProperty('--c',`var(${MK[wk][2]})`);$('wall').innerHTML=W.filter(w=>w[4]===wk).map(w=>`<button class="wc"><span class="e" aria-hidden="true">${w[0]}</span><span class="w">${w[1]}</span><span class="en">${esc(w[2])}</span><span class="rw">${esc(w[3])}</span></button>`).join('')}
+group('wallTabs',b=>{wk=b.dataset.k;wall()});wall();
+$('wall').addEventListener('click',e=>{const b=e.target.closest('.wc');if(b)b.classList.toggle('show')});
+$('wallTest').addEventListener('click',e=>{const on=$('wall').classList.toggle('test');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Show the words':'Hide the words';$('wall').querySelectorAll('.wc').forEach(c=>c.classList.remove('show'))});
+
+/* which matra game */
+const SP=W.filter(w=>w[1]!=='बैलगाडी');
+let spCur=null,spOk=0,spN=0,spDone=false;
+$('spotBtns').innerHTML=KEYS.map(k=>`<button class="ghost" data-k="${k}" style="--c:var(${MK[k][2]})">${MK[k][0]} ${MK[k][1]}</button>`).join('');
+function spNew(){let w;do{w=rnd(SP)}while(w===spCur);spCur=w;spDone=false;$('spot').innerHTML=`<div class="e" aria-hidden="true">${w[0]}</div><div><div class="w">${w[1]}</div><div class="m">${esc(w[2])}</div></div>`;
+ $('spotBtns').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));const n=$('spotNote');n.className='note';n.textContent='Look at the top of the letters.'}
+$('spotBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.k===spCur[4],n=$('spotNote');
+ $('spotBtns').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(!spDone){spN++;if(ok)spOk++;spDone=true;$('spotScore').textContent=`${spOk} right of ${spN}`}
+ if(ok){n.className='note ok';n.textContent=`शाबास! ${spCur[1]} has ${MK[spCur[4]][0]} (${MK[spCur[4]][1]}).`}else{n.className='note no';n.textContent='Count the flags again, or look for a dot.'}});
+$('spotNext').addEventListener('click',spNew);spNew();
+
+/* Q1 fix the word: [emoji, broken, answer, matra, meaning, src] */
+const FX=[
+ ['🐪','उट','उंट','am','camel','paper'],['🖋️','दत','दौत','au','ink pot','paper'],['👄','आठ','ओठ','o','lips','paper'],['🪔','अक्षण','औक्षण','au','aarti with a lamp','paper'],['🪀','भवरा','भोवरा','o','spinning top','paper'],
+ ['🐂','बल','बैल','ai','bullock'],['💰','पसा','पैसा','ai','money'],['🦚','मर','मोर','o','peacock'],['🔔','घटा','घंटा','am','bell'],['🚣','नका','नौका','au','boat'],['🪁','पतग','पतंग','am','kite'],['🐦','मना','मैना','ai','myna bird'],['🧢','टपी','टोपी','o','cap'],['🚦','चक','चौक','au','road crossing']];
+$('fix').innerHTML=FX.map((f,i)=>`<div class="fx2" data-i="${i}"><div class="e" aria-hidden="true">${f[0]}</div><div><div class="w"><s>${f[1]}</s> → <span class="to">?</span>${f[5]?' <small class="pp">from the paper</small>':''}</div><div class="row">${KEYS.map(k=>`<button class="ghost" data-k="${k}">${MK[k][0]} ${MK[k][1]}</button>`).join('')}</div></div><div class="fb" aria-live="polite"></div></div>`).join('');
+$('fix').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.fx2'),f=FX[+r.dataset.i],ok=b.dataset.k===f[3],fb=r.querySelector('.fb');
+ r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r.classList.toggle('ok',ok);r.querySelector('.to').textContent=ok?f[2]:'?';
+ fb.style.color=ok?'var(--ok)':'var(--red)';fb.textContent=ok?`शाबास! ${f[2]} means ${f[4]}.`:'Look at the picture and say the word slowly. Which sound is missing?'});
+
+/* Q2 build: [parts, answer, wrong, wrong, meaning] parts: matra keys marked with * */
+const BD=[
+ [['घ','*अं','टा'],'घंटा','घैटा','घौटा','bell (paper)'],[['घ','*ओ','डा'],'घोडा','घौडा','घंडा','horse (paper)'],[['म','*अं','ग','ल'],'मंगल','मैगल','मौगल','auspicious (paper)'],[['न','*औ','द','ल'],'नौदल','नोदल','नैदल','navy (paper)'],
+ [['ब','*ऐ','ल'],'बैल','बेल','बौल','bullock'],[['प','*ऐ','सा'],'पैसा','पौसा','पोसा','money'],[['म','*ओ','र'],'मोर','मौर','मैर','peacock'],[['च','*औ','क'],'चौक','चोक','चैक','road crossing'],
+ [['प','*अं','खा'],'पंखा','पैखा','पोखा','fan'],[['प','त','*अं','ग'],'पतंग','पतैग','पतोग','kite'],[['क','*ऐ','री'],'कैरी','केरी','कौरी','raw mango'],[['न','*औ','का'],'नौका','नोका','नैका','boat']];
+$('build').innerHTML=BD.map((d,i)=>`<div class="jn" data-i="${i}"><p class="parts">${d[0].map(p=>p[0]==='*'?`<i>${p.slice(1)}</i>`:p).join('<span class="op">+</span>')}<span class="op">=</span><span class="gap">?</span></p><div class="row">${shuf([d[1],d[2],d[3]]).map(w=>`<button class="ghost" data-w="${w}" style="font:600 19px 'Baloo 2',Fredoka,sans-serif">${w}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+$('build').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.jn'),d=BD[+r.dataset.i],ok=b.dataset.w===d[1],fb=r.querySelector('.fb');
+ r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r.querySelector('.gap').textContent=b.dataset.w;r.classList.toggle('ok',ok);fb.style.color=ok?'var(--ok)':'var(--red)';fb.textContent=ok?`बरोबर! ${d[1]}: ${d[4]}.`:'Look at the coloured matra. One flag, two flags, or a dot?'});
+
+/* Q5 र cards */
+const RC=[['औजा','औजार','tool (paper)'],['सौदाग','सौदागर','trader (paper)'],['फौजदा','फौजदार','police officer (paper)'],['मो','मोर','peacock'],['चो','चोर','thief'],['बो','बोर','ber fruit'],['सुंद','सुंदर','beautiful'],['मंदि','मंदिर','temple'],['शंभ','शंभर','one hundred']];
+$('rcards').innerHTML=RC.map(c=>`<button class="card" aria-expanded="false"><span class="qq big2">${c[0]} + र</span><span class="aa"><b style="font:600 24px 'Baloo 2',Fredoka,sans-serif">${c[1]}</b> ${esc(c[2])}</span><span class="hint">Tap to check</span></button>`).join('');
+
+/* vegetables: [emoji, name, english, tip, kind, matra tag] */
+const V=[
+ ['🥕','गाजर','carrot','Orange and crunchy. गाजर हलवा! (paper Q3)','under the soil',''],
+ ['🥬','पालक','spinach','Green leaves for पालक पनीर. (paper Q3)','leaves',''],
+ ['🍅','टोमॅटो','tomato','Red, for salad and soup.','on the plant','ओ'],
+ ['🍆','वांगे','brinjal','Purple, for भरली वांगी.','on the plant','अं'],
+ ['🥒','काकडी','cucumber','Cool slices in salad.','on the plant',''],
+ ['🌶️','मिरची','green chilli','Very hot (तिखट)!','on the plant',''],
+ ['🫑','ढोबळी मिरची','capsicum','Big, and not very hot.','on the plant','ओ'],
+ ['🥔','बटाटा','potato','For बटाटेवडा.','under the soil',''],
+ ['🧅','कांदा','onion','Makes your eyes water when cut.','under the soil','अं'],
+ ['🧄','लसूण','garlic','Strong smell, small white cloves.','under the soil',''],
+ ['🎃','भोपळा','pumpkin','Big and round.','on the plant','ओ'],
+ ['🫛','मटार','green peas','Little green balls inside a pod.','on the plant',''],
+ ['🌿','कोथिंबीर','coriander','Sprinkled on पोहे.','leaves','ओ, अं'],
+ ['🍠','रताळे','sweet potato','Eaten on fasting days.','under the soil',''],
+ ['🫚','आले','ginger','In आल्याचा चहा.','under the soil',''],
+ ['','भेंडी','okra (lady finger)','Long, green, a little sticky inside.','on the plant','अं'],
+ ['','मेथी','fenugreek leaves','A little bitter. मेथीचे पराठे.','leaves',''],
+ ['','मुळा','radish','White and long.','under the soil',''],
+ ['','कारले','bitter gourd','The most bitter vegetable!','on the plant',''],
+ ['','कोबी','cabbage','Round ball of leaves.','leaves','ओ']];
+$('veg').innerHTML=V.map(v=>`<div class="vg">${v[0]?`<div class="e" aria-hidden="true">${v[0]}</div>`:`<div class="e np" aria-hidden="true"></div>`}<b>${v[1]}</b><span class="en">${esc(v[2])}</span><p>${esc(v[3])}</p><span class="tg">${v[4]}</span>${v[5]?` <span class="tg m">${v[5]}</span>`:''}</div>`).join('');
+const VG=V.filter(v=>v[0]);
+let vgCur=null,vgOk=0,vgN=0,vgDone=false;
+function vgNew(){let v;do{v=rnd(VG)}while(v===vgCur);vgCur=v;vgDone=false;$('vgPic').textContent=v[0];
+ const others=shuf(VG.filter(x=>x!==v)).slice(0,2);$('vgOpts').innerHTML=shuf([v,...others]).map(x=>`<button class="ghost" data-n="${x[1]}">${x[1]}</button>`).join('');const n=$('vgNote');n.className='note';n.textContent='Say the name aloud, then tap.'}
+$('vgOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.n===vgCur[1],n=$('vgNote');
+ $('vgOpts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(!vgDone){vgN++;if(ok)vgOk++;vgDone=true;$('vgScore').textContent=`${vgOk} right of ${vgN}`}
+ if(ok){n.className='note ok';n.textContent=`शाबास! ${vgCur[1]} (${vgCur[2]}).`}else{n.className='note no';n.textContent='Not this one. Try again.'}});
+$('vgNext').addEventListener('click',vgNew);vgNew();
+
+/* Q4 picture sentences: sets of [before, emoji, after, answer, english] */
+const SS=[
+ {n:'Set 1 (paper)',box:['बैलगाडी','चौक','चोर','हंडा'],s:[['सीता,','🚦','बघ.','चौक','Sita, look at the road crossing.'],['सीता,','🦹','आला.','चोर','Sita, a thief came.'],['सीता, पाण्याचा','🏺','आण.','हंडा','Sita, bring the pot of water.'],['सीता, त्या','🐂🛞','मध्ये बस.','बैलगाडी','Sita, sit in that bullock cart.']]},
+ {n:'Set 2',box:['पतंग','मोर','घंटा','उंट'],s:[['आकाशात','🪁','उडतो.','पतंग','A kite flies in the sky.'],['पावसात','🦚','नाचतो.','मोर','The peacock dances in the rain.'],['मंदिरात','🔔','वाजते.','घंटा','The bell rings in the temple.'],['','🐪','वाळवंटात राहतो.','उंट','The camel lives in the desert.']]},
+ {n:'Set 3',box:['बैल','टोपी','पोपट','होडी'],s:[['','🐂','गाडी ओढतो.','बैल','The bullock pulls the cart.'],['मी उन्हात','🧢','घालतो.','टोपी','I wear a cap in the sun.'],['','🦜','हिरवा असतो.','पोपट','The parrot is green.'],['तलावात','⛵','आहे.','होडी','There is a boat in the lake.']]},
+ {n:'Set 4',box:['औषध','सैनिक','चंद्र','कैरी'],s:[['आजोबा','💊','घेतात.','औषध','Grandpa takes medicine.'],['','💂','देशाचे रक्षण करतो.','सैनिक','The soldier protects the country.'],['रात्री आकाशात','🌙','दिसतो.','चंद्र','The moon is seen in the night sky.'],['हिरवी','🥭','आंबट असते.','कैरी','The green raw mango is sour.']]}];
+let sSel=0;
+$('senTabs').innerHTML=SS.map((s,i)=>`<button class="ghost" data-i="${i}" aria-pressed="${i===0}">${s.n}</button>`).join('');
+function sen(){const S=SS[sSel];$('senBox').innerHTML=S.box.map(w=>`<span>${w}</span>`).join('<span aria-hidden="true">·</span>');
+ $('sents').innerHTML=S.s.map((x,i)=>`<div class="sn" data-i="${i}"><p>${x[0]} <span class="gap">${x[1]}</span> ${x[2]}</p><div class="row">${S.box.map(w=>`<button class="ghost" data-w="${w}">${w}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}
+group('senTabs',b=>{sSel=+b.dataset.i;sen()});sen();
+$('sents').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.sn'),x=SS[sSel].s[+r.dataset.i],ok=b.dataset.w===x[3],fb=r.querySelector('.fb'),g=r.querySelector('.gap');
+ r.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b));r.classList.toggle('ok',ok);g.textContent=ok?x[3]:x[1];g.classList.toggle('done',ok);
+ fb.style.color=ok?'var(--ok)':'var(--red)';fb.textContent=ok?`बरोबर! "${(x[0]?x[0]+' ':'')+x[3]+' '+x[2]}" ${x[4]}`:'Read the whole sentence again. What fits the picture?'});
+
+/* traps */
+const T=[
+ ['Practice paper Q1','👄 आठ: add the matra','ओठ. आठ means eight; with the picture of lips it must be ओठ (आ with one flag).'],
+ ['Practice paper Q1','🖋️ दत: add the matra','दौत, with two flags. "दोत" (one flag) is wrong.'],
+ ['Practice paper Q1','🐪 उट: add the matra','उंट. The dot sits on उ. Don\'t make it "ऊट".'],
+ ['ए or ऐ','बेल or बैल for the bullock?','बैल, two flags. बेल (one flag) is a creeper plant.'],
+ ['ओ or औ','घोडा or घौडा?','घोडा, one flag. Say it: "gho" as in go. "au" (two flags) is the sound in चौक.'],
+ ['Practice paper Q2','म + अं + ग + ल','मंगल. The dot sits on म. Never write the अं letter in the middle of a word.'],
+ ['Practice paper Q5','औजा + र','औजार. Keep the आ matra on जा; "औजर" loses the mark.'],
+ ['Practice paper Q4','Write the box word','Copy it exactly: बैलगाडी is one word. Then write the whole sentence again with the word in place.']
+];
+$('traps').innerHTML=T.map(t=>`<div class="qx"><div class="tag">${t[0]}</div><p>${esc(t[1])}</p><p class="a">${esc(t[2])}</p></div>`).join('');
+
+/* mock paper */
+const paper=$('paper'),tg=$('toggle');
+tg.addEventListener('click',()=>{const h=paper.classList.toggle('hide');tg.textContent=h?'Show answers':'Hide answers'});
+
+/* plan */
+const PL=[
+ ['Tue 8 Dec','The four matra tiles and the बाराखडी row: say three rows aloud. Count the flags.'],
+ ['Wed 9 Dec','Word wall ऐ and ओ: read, then hide the words. Quiz section A.'],
+ ['Thu 10 Dec','Word wall औ and अं. "Which matra?" game, 10 words. Keep it short: ICT is tomorrow.'],
+ ['Fri 11 Dec','ICT exam day. Evening: 5 minutes of the "Which matra?" game.',0,1],
+ ['Sat 12 Dec','Q1 "add the right matra" tool and Q2 "build the word". Quiz sections B and C.'],
+ ['Sun 13 Dec','Vegetables: cards, "Which vegetable?" game and the fridge hunt with a Marathi list. Quiz sections D and E.'],
+ ['Mon 14 Dec','EVS exam day. Evening: र cards (Q5), 5 minutes.',0,1],
+ ['Tue 15 Dec','English exam day. Evening: picture sentences (Q4), sets 1 and 2.',0,1],
+ ['Wed 16 Dec','Math exam day. Evening: picture sentences sets 3 and 4. Quiz sections F to H.',0,1],
+ ['Thu 17 Dec','Hindi exam day. Evening: mock paper in 30 minutes, then the traps list and quiz section I.',0,1],
+ ['Fri 18 Dec','Marathi exam, 8:45 am. Remember: count the flags, the dot sits before the hum, and copy box words exactly.',1]
+];
+let done={};try{done=JSON.parse(localStorage.getItem('marplan')||'{}')}catch(e){}
+const pl=$('plan');
+pl.innerHTML=PL.map((p,i)=>`<li class="${p[2]?'exam':''}${p[3]?' other':''}${done[i]?' done':''}"><input type="checkbox" id="p${i}" ${done[i]?'checked':''} aria-label="Done: ${p[0]}"><label class="d" for="p${i}">${p[0]}</label><span class="t">${esc(p[1])}</span></li>`).join('');
+pl.addEventListener('change',e=>{const i=+e.target.id.slice(1);done[i]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);try{localStorage.setItem('marplan',JSON.stringify(done))}catch(err){}});
+const exam=new Date(2026,11,18),now=new Date();now.setHours(0,0,0,0);const d=Math.round((exam-now)/864e5);
+$('days').textContent=d>1?d+' days':d===1?'1 day':d===0?'Today':'Done';
+}
+</script>
+
+</body>
+</html>

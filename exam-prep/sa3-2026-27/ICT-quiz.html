@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh ICT Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a quiz a 7-year-old does with a parent
+   IDEA the hundred square from his classroom: every question is a numbered square that fills in when answered
+   PICTURE a number grid at the top, one square per question, green when right and coral to practise again
+   COLOUR white ground, navy ink; ice blue for Tux, blue adding, pink taking away, purple detective, orange word problems
+   TYPE Fredoka display + Nunito text, tabular numbers
+   LAYOUT title and score beside the grid on a laptop; on a phone title, grid, then questions; a slim sticky score bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);--patch:light-dark(#eceff4,#232c37);--good:light-dark(#0f8a5f,#34d399);--goodbg:light-dark(#e3f6ee,#123526);--bad:light-dark(#d9480f,#ff8a5c);--badbg:light-dark(#fdece4,#3a2016);--tux:light-dark(#0b6e99,#4cc3ee);--add:light-dark(#2563eb,#6b9bff);--sub:light-dark(#d1366c,#f06292);--det:light-dark(#7c3aed,#a78bfa);--warn:light-dark(#b45309,#fbbf24);--wr:light-dark(#c2410c,#fb923c);--time:light-dark(#7c3aed,#a78bfa);--red:light-dark(#dc2626,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);font-weight:600}
+.sub{color:var(--mute);margin:6px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:8px;border-radius:16px;border:2px solid var(--line);background:var(--panel)}
+.grid a{aspect-ratio:1.25;border-radius:6px;background:var(--bg);border:2px solid color-mix(in srgb,var(--c) 50%,transparent);display:flex;align-items:center;justify-content:center;font:600 13px Fredoka,sans-serif;color:var(--mute);text-decoration:none;font-variant-numeric:tabular-nums}
+.grid a.ok{background:var(--good);border-color:var(--good);color:#fff}
+.grid a.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.grid a:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.big{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.stat{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}
+.stat b{font-family:Fredoka,sans-serif;font-size:28px;display:block;line-height:1.1;white-space:nowrap}
+.stat span{font-size:13.5px;color:var(--mute)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line);padding-block:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.bar nav a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.bar .sc{font-family:Fredoka,sans-serif;font-size:18px;white-space:nowrap}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+section.qs{border-top:8px solid var(--c)}
+section.qs:nth-of-type(even){background:var(--panel)}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.shead h2{color:var(--c)}
+.shead small{color:var(--mute);font-weight:700}
+.q{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;background:var(--bg);scroll-margin-top:70px}
+.q.ok{border-color:var(--good);background:var(--goodbg)}
+.q.no{border-color:var(--bad);background:var(--badbg)}
+.q p{margin:0 0 10px}
+.q .n{font-weight:800;margin-right:6px}
+.pic{margin:0 0 10px}
+.pic svg{width:130px;height:auto;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input{font:700 16px Nunito,sans-serif;border-radius:12px;min-height:44px}
+.opts button{padding:9px 16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--ink)}
+.opts button.pick-ok{border-color:var(--good);background:var(--good);color:#fff}
+.opts button.pick-no{border-color:var(--bad);background:var(--bad);color:#fff}
+.opts button.right{border-color:var(--good)}
+.opts button:disabled{cursor:default}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans input{width:7em;padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
+.ans input.ok{border-color:var(--good)}
+.ans input.no{border-color:var(--bad)}
+.fb{margin-top:10px;font-weight:700}
+.fb.ok{color:var(--good)}
+.fb.no{color:var(--bad)}
+.why{color:var(--ink);font-weight:600;margin-top:4px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{padding:10px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.model{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--panel);border-left:5px solid var(--c)}
+.model svg{width:120px;height:auto;display:block;margin-top:6px}
+.write{width:100%;min-height:64px;font:16px Nunito,sans-serif;border-radius:12px;border:2px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+.cal{border-collapse:separate;border-spacing:3px;margin:0 0 10px;font-size:14px}
+.cal th{font-size:12px;color:var(--mute);font-weight:800;padding:0 4px}
+.cal td{text-align:center;padding:3px 6px;border-radius:6px;background:var(--panel);font-weight:700;font-variant-numeric:tabular-nums}
+.cal td.b{background:transparent}
+.calcap{font-weight:800;margin:0 0 4px}
+.done{text-align:center}
+.done h2{font-size:clamp(28px,4vw,40px)}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.tip{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
+</style>
+</head>
+<body>
+<style>.allsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 Nunito,system-ui,sans-serif}.allsub a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent)}.allsub a:hover{border-color:var(--ink)}</style>
+<nav class="allsub"><a href="./">&larr; All subjects</a><a href="ICT-prep.html">ICT Prep &rarr;</a></nav>
+
+
+<section class="band"><div class="wrap head">
+  <div>
+    <h1>ICT quiz: Tux Math</h1>
+    <p class="sub">Ayansh's practice for Fri 11 Dec. It covers the whole chapter "Tux Math: The World of Numbers" (book pages 26 to 43), plus every question type in the school's two practice papers of 30 Nov.</p>
+    <div class="big">
+      <div class="stat"><b id="sScore">0</b><span>correct</span></div>
+      <div class="stat"><b id="sDone">0 / 0</b><span>answered</span></div>
+      <div class="stat"><b id="sPct">0%</b><span>score so far</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="grid" id="grid" aria-label="Number grid of questions; tap a square to jump to it"></div>
+    <div class="legend"><span><i style="background:var(--patch)"></i>not yet</span><span><i style="background:var(--good)"></i>right</span><span><i style="background:var(--bad)"></i>practise again</span></div>
+  </div>
+</div></section>
+
+<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset">Start again</button></div></div>
+
+<main id="quiz"></main>
+
+<section class="band"><div class="wrap">
+  <div class="done" id="result"></div>
+  <div class="tips">
+    <div class="tip"><b>How to use</b><br>Read each question aloud with him. For sums, let him try in his head first, like in the game, and use fingers or counting up if he is stuck.</div>
+    <div class="tip"><b>Writing answers</b><br>For section I, let him write the full sentence on paper (like 13 − 5 = 8), then open the model answer and mark it yourself.</div>
+    <div class="tip"><b>Practise again</b><br>Coral squares are the ones to revisit. "Start again" clears everything and shuffles the choices.</div>
+  </div>
+</div></section>
+
+<script>
+{
+const SECS=[
+{id:'tux',c:'--tux',t:'A. Meet Tux',sub:'Tap the right answer',type:'mcq',q:[
+ ['Who is Tux?',['A penguin','A polar bear','A robot','A snowman'],'Tux is a brave and friendly penguin.'],
+ ['Tux is a brave and friendly ________.',['penguin','parrot','rabbit','puppy'],'Practice paper 1: Tux is a brave and friendly penguin who lives in a snowy land.'],
+ ['Where does Tux live?',['In a snowy land','In a hot desert','In a jungle','Under the sea'],'Book page 27: Tux lives in a snowy land.'],
+ ['In Tux Math, snowballs fall from the ________.',['sky','trees','igloo','keypad'],'Practice paper 2: snowballs fall from the sky.'],
+ ['What is written on each falling snowball?',['A maths problem','A story','A picture','A colour'],'The numbers falling from the sky are maths problems to solve.'],
+ ['A correct answer makes Tux shoot a ________ to destroy the snowball.',['laser','snowball','penguin','ball'],'Practice paper 1, Q2a.'],
+ ['What does Tux need to save?',['The igloos','The trees','The boats','The cars'],'Solve the problems before they hit the igloos.'],
+ ['Tux helps us practise ________ numbers in a fun way.',['adding and subtracting','colouring','reading','drawing'],'Practice paper 2, Q2a.'],
+ ['Where do you type the answer in the game?',['On the number keypad','On the igloo','On Tux','On the sky'],'Book page 28: number keypad to type answers.'],
+ ['Which key do you press after typing the answer?',['Enter','Options','Help and information','Divisions'],'Practice paper 1, Q3b: type the answer, then press Enter.'],
+ ['To play an adding game, which do you click in the main menu?',['Additions','Divisions','Options','Relative numbers'],'Book page 28: click Additions, then choose a game.'],
+ ['To play a take-away game, which do you click?',['Subtractions','Multiplications','Options','Additions'],'Book page 30: click Subtractions.'],
+ ['In a missing number problem, the "?" or empty box is...',['the number you need to find','a wrong answer','your score','the Enter key'],'Book page 34.']
+]},
+{id:'game',c:'--tux',t:'B. How the game works',sub:'Tick the right answer',type:'mcq',q:[
+ ['What happens if you type a wrong answer or take too long?',['The snowball hits the igloo','Tux wins the game','Tux shoots a laser','Nothing happens'],'Practice paper 1, Q3a.'],
+ ['What happens when we give the correct answer?',['Tux shoots a laser','Tux sleeps','The igloo melts','The game stops'],'Practice paper 2, Q3a.'],
+ ['If you solve 13 − 5 correctly, Tux will...',['hit the snowball with a laser','go to sleep','run away','build an igloo'],'Book page 42.'],
+ ['True or false: correct answers make Tux shoot a laser to destroy the snowball.',['True','False'],'Practice paper 2, Q4a.',null,1],
+ ['True or false: wrong answers help save the igloo.',['False','True'],'Wrong answers let the snowball hit the igloo (practice paper 2, Q4b).',null,1],
+ ['True or false: pressing number keys quickly is enough to win, even if the answer is wrong.',['False','True'],'Speed only helps when the answer is right (practice paper 1, Q4b; book page 39).',null,1],
+ ['True or false: subtraction means taking away numbers to make a smaller number.',['True','False'],'Practice paper 1, Q4a.',null,1],
+ ['True or false: Tux lives in a hot desert.',['False','True'],'Tux lives in a snowy land.',null,1],
+ ['True or false: in Tux Math, numbers fall from the sky.',['True','False'],'Book page 27.',null,1],
+ ['Which of these is a double?',['6 + 6','5 + 3','7 + 3','2 + 8'],'A double adds the same number twice (practice paper 2, Q3b).'],
+ ['Which of these is a double?',['9 + 9','4 + 5','6 + 7','8 + 2'],'9 + 9 = 18.'],
+ ['The book says solve the easiest snowballs first. Which is easiest?',['14 + 1','8 + 7','9 + 6','7 + 6'],'Adding 1, 2 or 10 is easiest. 14 + 1 = 15.'],
+ ['What is the real skill in Tux Math?',['Getting the right answer','Pressing keys very fast','Pressing Options','Watching the snowballs'],'Book page 39: getting the right answer is the skill; speed is just the bonus.']
+]},
+{id:'add',c:'--add',t:'C. Add like Tux',sub:'Type the answer, then press Enter or Check',type:'num',q:[
+ ['8 + 7','15','Practice paper 1. Think 8 + 8 = 16, one less is 15.'],
+ ['7 + 9','16','Practice paper 2. 9 + 7: think 10 + 7 = 17, one less is 16.'],
+ ['3 + 3','6','A double.'],
+ ['6 + 6','12','A double (book page 29).'],
+ ['8 + 6','14','Book checkpoint 1.'],
+ ['7 + 5','12','Book checkpoint 1.'],
+ ['9 + 4','13','Book checkpoint 1.'],
+ ['3 + 8','11','Start at 8 and count on 3: 9, 10, 11.'],
+ ['5 + 10','15','Adding 10 is easy: 5 becomes 15.'],
+ ['8 + 9','17','Book activity 1. 8 + 8 = 16, one more is 17.'],
+ ['6 + 9','15','Book checkpoint 3.'],
+ ['7 + 6','13','6 + 6 = 12, one more is 13.']
+]},
+{id:'sub',c:'--sub',t:'D. Take away like Tux',sub:'Type the answer',type:'num',q:[
+ ['7 − 2','5','Book page 31: what is left when you take 2 away from 7?'],
+ ['9 − 5','4','Book activity 2.'],
+ ['10 − 7','3','Book activity 2. 7 + 3 = 10.'],
+ ['8 − 3','5','Book activity 2.'],
+ ['12 − 4','8','Book checkpoint 3. 4 + 8 = 12.'],
+ ['15 − 8','7','8 + 7 = 15.'],
+ ['11 − 6','5','6 + 5 = 11.'],
+ ['9 − 3','6','Count back 3 from 9: 8, 7, 6.'],
+ ['14 − 7','7','A double: 7 + 7 = 14.'],
+ ['16 − 9','7','9 + 7 = 16.'],
+ ['13 − 5','8','Practice paper 1. 5 + 8 = 13.'],
+ ['18 − 9','9','Think 9 + 9 = 18.']
+]},
+{id:'miss',c:'--det',t:'E. Find the missing number',sub:'Type the number that goes in place of ?',type:'num',q:[
+ ['12 − ? = 5. Missing number?','7','Practice paper 1. Think 5 + 7 = 12.'],
+ ['12 − ? = 8. Missing number?','4','Practice paper 2. Think 8 + 4 = 12.'],
+ ['3 + ? = 7. Missing number?','4','Count up from 3: 4, 5, 6, 7. That is 4.'],
+ ['? + 4 = 5. Missing number?','1','1 + 4 = 5.'],
+ ['5 + ? = 10. Missing number?','5','A double: 5 + 5 = 10.'],
+ ['6 + ? = 10. Missing number?','4','Hold up 6 fingers, count on to 10: 4 more.'],
+ ['? + 7 = 13. Missing number?','6','Think "what plus 7 equals 13?" 6 + 7 = 13.'],
+ ['9 − ? = 4. Missing number?','5','Count back from 9 to 4, or think 4 + 5 = 9.'],
+ ['8 − ? = 5. Missing number?','3','Count back: 7, 6, 5. That is 3.'],
+ ['12 + ? = 14. Missing number?','2','Count up: 13, 14.'],
+ ['10 − ? = 1. Missing number?','9','1 + 9 = 10.'],
+ ['15 − ? = 8. Missing number?','7','Think 8 + 7 = 15 (book page 43).']
+]},
+{id:'fam',c:'--det',t:'F. Number families',sub:'Use the fact you know to find the answer',type:'num',q:[
+ ['8 + 6 = 14, so 14 − 6 = ?','8','Practice paper 2: check an addition with subtraction.'],
+ ['8 + 6 = 14, so 14 − 8 = ?','6','Take away the other part.'],
+ ['8 + 5 = 13, so 13 − 5 = ?','8','Book page 35.'],
+ ['7 + 8 = 15, so 15 − 7 = ?','8','Book page 35.'],
+ ['9 + 4 = 13, so 13 − 9 = ?','4','Book page 43.'],
+ ['Family 12, 5, 7: what is 12 − 7?','5','Book page 39.'],
+ ['Family 12, 5, 7: what is 5 + 7?','12','The two small numbers add to the big one.'],
+ ['Family 24, 20, 4: what is 24 − 4?','20','Book activity 3.']
+]},
+{id:'det',c:'--det',t:'G. Detective strategies',sub:'Tap the right answer',type:'mcq',q:[
+ ['For 3 + ? = 7, you start at 3 and count up: 4, 5, 6, 7. How many numbers did you count?',['4','3','7','5'],'So ? = 4 (book page 34).'],
+ ['For 8 − ? = 5, you count back from 8: 7, 6, 5. So ? is...',['3','5','8','2'],'You counted back 3 numbers.'],
+ ['For 6 + ? = 10, hold up 6 fingers and count more until 10. How many more fingers?',['4','6','10','3'],'Book page 34.'],
+ ['For 15 − 7, which addition fact helps?',['7 + 8 = 15','7 + 7 = 14','15 + 7 = 22','8 − 7 = 1'],'Book page 35: think "7 + what = 15?"'],
+ ['The hardest snowball is 18 − 9. Which way is fastest?',['Think "9 + what = 18?"','Count back from 18 one by one'],'9 + 9 = 18, so the answer is 9.',null,1],
+ ['To check 8 + 6 = 14 with subtraction, you can write...',['14 − 6 = 8','14 + 6 = 20','8 − 6 = 2','6 − 8 = 14'],'Practice paper 2, Q5b. Start with the big number.'],
+ ['Addition and subtraction are...',['best friends who help each other','not related at all','the same thing'],'Book page 34: if you know 8 + 5 = 13, you also know 13 − 5 = 8.'],
+ ['The "−" sign means...',['take away','add','equals','times'],'Book page 30.']
+]},
+{id:'wp',c:'--warn',t:'H. Real-life sums',sub:'Find the numbers, add or take away, then type the answer',type:'num',q:[
+ ['13 snowballs roll towards Tux\'s igloo. The laser destroys 5. How many are left?','8','Practice paper 1: 13 − 5 = 8.'],
+ ['You buy a pencil for ₹8 and pay with a ₹10 note. How much change do you get back (in ₹)?','2','Book page 32: 10 − 8 = 2.'],
+ ['The class has 20 sheets of drawing paper. 6 are used. How many are left?','14','Book page 36: 20 − 6 = 14.'],
+ ['7 snowballs fall, then 6 more fall. How many snowballs fell in all?','13','7 + 6 = 13.'],
+ ['There are 6 igloos. 2 are hit by snowballs. How many igloos are still safe?','4','6 − 2 = 4.'],
+ ['Ayansh got 9 sums right in level 1 and 8 in level 2. How many in all?','17','9 + 8 = 17.'],
+ ['12 penguins stand on the ice. 5 jump into the water. How many are still on the ice?','7','12 − 5 = 7.'],
+ ['At a party there are 15 balloons. 7 burst. How many balloons are left?','8','15 − 7 = 8.'],
+ ['In Gitti, Ayansh scoops 3 pebbles, then 2 more. How many pebbles did he scoop?','5','3 + 2 = 5.']
+]},
+{id:'write',c:'--wr',t:'I. Read and answer',sub:'Write it on paper first, then open the model answer and mark it',type:'open',q:[
+ ['What happens when Tux shoots a laser?','Tux destroys the snowball with a laser. (Practice paper 1, Q5a)'],
+ ['What happens when we give a wrong answer?','A wrong answer may allow the snowball to hit the igloo. (Practice paper 2, Q5a)'],
+ ['13 snowballs are rolling towards Tux\'s igloo. Tux\'s laser destroys 5 of them. How many snowballs are still left? Write the subtraction sentence and solve it.','13 − 5 = 8. 8 snowballs are left.'],
+ ['A snowball falls with the problem 8 + 6 = 14. Your friend says you can check it using subtraction. Write one subtraction fact to check the answer.','14 − 6 = 8 (or 14 − 8 = 6).'],
+ ['Write all four facts for the family 9, 4, 13.','9 + 4 = 13, 4 + 9 = 13, 13 − 4 = 9, 13 − 9 = 4.'],
+ ['Write the steps to start an adding game in Tux Math.','Open Tux Math. Click Additions. Choose a game. Type the answer on the keypad and press Enter.']
+]}
+];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pic=()=>'';
+const norm=s=>String(s).replace(/[\s,]/g,'').replace(/^0+(?=\d)/,'');
+let st={};try{st=JSON.parse(localStorage.getItem('ictquiz')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ictquiz',JSON.stringify(st))}catch(e){}};
+let items=[];
+function build(){items=[];let html='',qn=0;
+SECS.forEach(s=>{
+ html+=`<section class="band qs" id="${s.id}" style="--c:var(${s.c})"><div class="wrap"><div class="shead"><h2>${s.t}</h2><small>${s.sub}</small></div>`;
+ s.q.forEach((q,i)=>{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});
+  if(s.type==='mcq'){const opts=q[4]||s.fixed?q[1]:shuf(q[1]);
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-ans="${esc(q[1][0])}"><p><span class="n">${qn}.</span>${esc(q[0])}</p>${pic(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
+  else if(s.type==='num'){
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-num="${esc(q[1])}"><p><span class="n">${qn}.</span>${esc(q[0])}${/[a-z]/i.test(q[0])?'':' ='}</p><div class="ans"><input type="text" inputmode="numeric" autocomplete="off" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
+  else{
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-open="1"><p><span class="n">${qn}.</span>${esc(q[0])}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn ghost" data-show="${key}">Show model answer</button></div><div class="model" hidden><b>Model answer:</b> ${esc(q[1])}${q[2]?pic(q[2]):''}<div class="act"><button class="btn" data-mark="ok">Got it right</button><button class="btn ghost" data-mark="no">Practise again</button></div></div></div>`}
+ });
+ html+=`</div></section>`;
+});
+document.getElementById('quiz').innerHTML=html;
+document.getElementById('nav').innerHTML=SECS.map(s=>`<a href="#${s.id}" style="color:var(${s.c})">${s.t.split('.')[0]}</a>`).join('');
+document.getElementById('grid').innerHTML=items.map(it=>`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${it.n}</a>`).join('');
+}
+build();
+function paint(){
+ let ok=0,done=0;items.forEach(it=>{const v=st[it.key];const p=document.querySelector(`[data-p="${it.key}"]`);p.className=v===1?'ok':v===0?'no':'';if(v!==undefined){done++;if(v===1)ok++}});
+ const pct=done?Math.round(ok/done*100):0;
+ document.getElementById('sScore').textContent=ok;document.getElementById('sDone').textContent=done+' / '+items.length;document.getElementById('sPct').textContent=pct+'%';
+ document.getElementById('barScore').textContent=ok+' right of '+done;
+ const r=document.getElementById('result');
+ if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?'Good work. Redo the coral squares once more.':'Nice try. Use the prep pack tools, then redo the coral squares.';r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}else r.innerHTML=`<p class="sub">${items.length-done} questions left. Squares fill in as he answers.</p>`;
+}
+function showMcq(box){const key=box.dataset.key,ans=box.dataset.ans,v=st[key];if(v===undefined)return;const picked=st[key+'_p'];
+ box.classList.add(v?'ok':'no');box.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;const o=b.dataset.o;if(o===picked)b.classList.add(v?'pick-ok':'pick-no');if(o===ans&&!v)b.classList.add('right')});
+ const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is: '+ans;box.querySelector('.why').hidden=false}
+function showNum(box){const key=box.dataset.key,v=st[key];if(v===undefined)return;const inp=box.querySelector('input');inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
+ box.classList.add(v?'ok':'no');const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is '+box.dataset.num+'.';box.querySelector('.why').hidden=false}
+function showOpen(box){const key=box.dataset.key,v=st[key];if(st[key+'_w']!==undefined)box.querySelector('textarea').value=st[key+'_w'];if(st[key+'_s']){box.querySelector('.model').hidden=false;box.querySelector('[data-show]').hidden=true}if(v!==undefined){box.classList.add(v?'ok':'no');box.querySelectorAll('[data-mark]').forEach(b=>b.hidden=true);const m=box.querySelector('.model');if(!m.querySelector('.fb')){const f=document.createElement('div');f.className='fb '+(v?'ok':'no');f.textContent=v?'Marked right.':'Marked to practise again.';m.appendChild(f)}}}
+function restore(){document.querySelectorAll('.q[data-ans]').forEach(showMcq);document.querySelectorAll('.q[data-num]').forEach(showNum);document.querySelectorAll('.q[data-open]').forEach(showOpen);paint()}
+function checkNum(box){const key=box.dataset.key;if(st[key]!==undefined)return;const inp=box.querySelector('input'),val=inp.value.trim();
+ if(!val){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Type an answer first.';return}
+ st[key]=norm(val)===norm(box.dataset.num)?1:0;st[key+'_p']=val;save();showNum(box);paint()}
+const quiz=document.getElementById('quiz');
+quiz.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const box=b.closest('.q');
+ if(b.dataset.o!==undefined&&box.dataset.ans!==undefined){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===box.dataset.ans?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
+ else if(b.hasAttribute('data-checknum'))checkNum(box);
+ else if(b.dataset.show){st[b.dataset.show+'_s']=1;save();showOpen(box)}
+ else if(b.dataset.mark){st[box.dataset.key]=b.dataset.mark==='ok'?1:0;save();showOpen(box);paint()}
+});
+quiz.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){e.preventDefault();checkNum(e.target.closest('.q'))}});
+quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();build();restore();window.scrollTo(0,0)});
+restore();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh Maths Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a 7-year-old and a parent sitting beside him
+   IDEA the book's own tools, made touchable: the place value table, equal groups, the clock face
+   PICTURE three hands-on tools, one per chapter: a step-by-step H T O subtraction table, an equal-groups builder with a number line, a clock you set
+   COLOUR white ground, navy ink; pink for subtraction, blue for multiplication, purple for time, green for right answers
+   TYPE Fredoka display + Nunito text, tabular numbers in the tools
+   LAYOUT laptop: each chapter is tool left, rules right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);--sub:light-dark(#d1366c,#f06292);--mul:light-dark(#2563eb,#6b9bff);--time:light-dark(#7c3aed,#a78bfa);--cal:light-dark(#0e7f96,#38bdd8);--warn:light-dark(#c2410c,#fb923c);--ok:light-dark(#047857,#34d399);--red:light-dark(#dc2626,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:600}
+p{margin:.4em 0}
+.sub{color:var(--mute);margin:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}
+.pill b{font-family:Fredoka,sans-serif;font-size:26px;display:block;line-height:1.1;white-space:nowrap}
+.pill span{font-size:13.5px;color:var(--mute)}
+.shape{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.shape div{border-radius:14px;padding:10px 14px;background:var(--panel);border-left:6px solid var(--c)}
+.shape b{font-family:Fredoka,sans-serif;font-size:18px;display:block}
+.shape span{font-size:14px;color:var(--mute)}
+.chap{border-top:10px solid var(--c)}
+.chap h2{color:var(--c)}
+.kicker{font-family:Fredoka,sans-serif;font-size:15px;color:var(--mute);margin-bottom:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:18px}
+.tool{border:2px solid var(--c);border-radius:22px;padding:18px 20px;background:var(--bg)}
+.tool h3{color:var(--c)}
+.rules{display:grid;gap:10px}
+.rule{border-radius:16px;padding:12px 16px;background:var(--panel)}
+.rule b{color:var(--c)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg);border-top:8px solid var(--c)}
+.tile h3{color:var(--c)}
+.tile ul{margin:8px 0 0;padding-left:18px}
+.tile li{margin:3px 0}
+.src{font-size:13.5px;color:var(--mute);margin-top:8px}
+.tinted{background:var(--panel)}
+.tinted .tile,.tinted .tool{background:var(--bg)}
+.tinted .rule{background:var(--bg)}
+.num{font-variant-numeric:tabular-nums}
+button{font:700 15px Nunito,sans-serif;border-radius:12px;padding:9px 14px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mul);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:14px;font-weight:700;color:var(--mute)}
+input[type=number]{font:700 20px Nunito,sans-serif;width:6.2em;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-width:44px;padding:8px 10px}
+/* subtraction table */
+.hto{border-collapse:separate;border-spacing:6px;margin:14px auto 6px;font-family:Fredoka,sans-serif}
+.hto th{font-size:18px;color:#fff;background:var(--sub);border-radius:10px;width:66px;height:38px}
+.hto td{width:66px;height:56px;text-align:center;font-size:32px;font-weight:600;border-radius:10px;background:var(--panel);position:relative}
+.hto td.sign{background:transparent;width:26px;font-size:30px;color:var(--mute)}
+.hto tr.carry td{height:30px;font-size:19px;background:transparent;color:var(--red)}
+.hto tr.res td{background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--ok)}
+.hto tr.res td.sign{background:transparent}
+.hto td.x{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.hto td.now{outline:3px solid var(--sub);outline-offset:-3px}
+.note{min-height:3.2em;border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--c) 10%,var(--bg));margin-top:6px}
+.exp{margin-top:8px;font-size:15px;color:var(--mute)}
+/* groups */
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:60px}
+.grp{border:2px solid var(--mul);border-radius:12px;padding:6px;display:grid;grid-template-columns:repeat(var(--cols),12px);gap:4px;align-content:start}
+.grp i{width:12px;height:12px;border-radius:50%;background:var(--mul);display:block}
+.empty{color:var(--mute);font-weight:700;padding:14px 0}
+.sentence{font-family:Fredoka,sans-serif;font-size:clamp(22px,3vw,28px);margin-top:12px}
+.sentence .p{color:var(--ok)}
+.radd{color:var(--mute);margin-top:2px;word-break:break-word}
+.nl{width:100%;height:auto;display:block;margin-top:10px}
+/* tables grid */
+.tables{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.tb{border-radius:14px;background:var(--bg);border:1.5px solid var(--line);padding:8px 10px}
+.tb h3{font-size:17px;color:var(--mul);margin-bottom:4px}
+.tb div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:15px;padding:1px 0}
+.tb button{all:unset;cursor:pointer;font-weight:800;min-width:2ch;text-align:right;border-radius:4px}
+.tb button:focus-visible{outline:2px solid var(--mul)}
+.tables.test .tb button:not(.show){color:transparent;background:var(--panel);min-width:3ch}
+/* clock */
+.clockwrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;margin-top:12px}
+.clock svg{width:100%;height:auto;display:block}
+.digital{font-family:Fredoka,sans-serif;font-size:40px;font-variant-numeric:tabular-nums;line-height:1}
+.words{font-family:Fredoka,sans-serif;font-size:22px;color:var(--time)}
+.doing{margin-top:8px;border-radius:12px;padding:8px 12px;background:color-mix(in srgb,var(--time) 10%,var(--bg))}
+/* calendar */
+.cal{border-collapse:separate;border-spacing:4px;margin-top:10px;width:100%;max-width:420px}
+.cal th{font-size:13px;color:var(--mute);font-weight:800}
+.cal td{text-align:center;padding:6px 0;border-radius:8px;background:var(--panel);font-weight:700;font-variant-numeric:tabular-nums}
+.cal td.blank{background:transparent}
+.cal td.ex{background:var(--cal);color:#fff}
+.cal td.mx{background:var(--warn);color:#fff}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.q{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.q .tag{font-size:13.5px;font-weight:700;color:var(--warn)}
+.q p.a{color:var(--ok);font-weight:700}
+.paper{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin-top:16px;background:var(--bg)}
+.sec{padding:16px 20px;border-top:1.5px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h3{display:flex;justify-content:space-between;gap:10px}
+.sec h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);white-space:nowrap}
+.sec ol{margin:8px 0 0;padding-left:22px}
+.sec li{margin:10px 0}
+.ans{color:var(--ok);font-weight:700}
+.paper.hide .ans{visibility:hidden}
+.mini{display:inline-block;width:92px;vertical-align:middle;margin:4px 8px 4px 0}
+.plan{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:auto 8.5em minmax(0,1fr);gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.plan li.exam{border-color:var(--mul);background:color-mix(in srgb,var(--mul) 10%,var(--bg))}
+.plan li.other{border-style:dashed}
+.plan li.done .t{text-decoration:line-through;color:var(--mute)}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok)}
+.plan .d{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+table.tt{border-collapse:collapse;width:100%;margin-top:14px}
+.tt th,.tt td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+.tt th{font-size:14px;color:var(--mute)}
+.tt td.n{white-space:nowrap;font-weight:700}
+.foot{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:980px){.tables{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.shape{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two,.why,.grid3{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:auto minmax(0,1fr)}.plan .t{grid-column:2}.clockwrap{grid-template-columns:minmax(0,1fr)}.clock{max-width:220px;margin:0 auto}}
+@media(max-width:600px){.tt{font-size:13.5px}.tt th,.tt td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1.5px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.hto{border-spacing:4px}.hto th,.hto td{width:54px}.hto td{font-size:28px;height:50px}.tables{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<style>.allsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 Nunito,system-ui,sans-serif}.allsub a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent)}.allsub a:hover{border-color:var(--ink)}</style>
+<nav class="allsub"><a href="./">&larr; All subjects</a><a href="Maths-quiz.html">Maths Quiz &rarr;</a></nav>
+
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Maths: subtract, multiply, tell the time</h1>
+      <p class="sub">Ayansh, Grade 2 Maths, Assessment 3. Built from the book (Chapters 8, 9 and 10, pages 7 to 78) and the school's two practice papers of 30 Nov.</p>
+    </div>
+    <div class="count">
+      <div class="pill"><b>Wed 16 Dec</b><span>Maths exam, 8:45 am</span></div>
+      <div class="pill"><b id="days">14 days</b><span>to go</span></div>
+      <div class="pill"><b>20 marks</b><span>40 to 45 minutes</span></div>
+    </div>
+  </div>
+  <div class="shape" aria-label="How the practice papers are set out">
+    <div style="--c:var(--sub)"><b>Q1 Do as directed, 4 marks</b><span>Pick the right option, true or false, regroup, groups of</span></div>
+    <div style="--c:var(--mul)"><b>Q2 Short sums, 8 marks</b><span>Expand and subtract, columns, a table or calendar, a clock</span></div>
+    <div style="--c:var(--time)"><b>Q3 Word problems, 6 marks</b><span>Write the information, bar model, solve; draw clock hands</span></div>
+    <div style="--c:var(--warn)"><b>Q4 Think and answer, 2 marks</b><span>A number riddle, a sum with 0, a short word problem</span></div>
+  </div>
+</div></section>
+
+<!-- SUBTRACTION -->
+<section class="band chap tinted" style="--c:var(--sub)"><div class="wrap">
+  <div class="kicker">Chapter 8, book pages 7 to 27</div>
+  <h2>Subtraction of 3-digit numbers</h2>
+  <p class="sub">Real life: the book's New Year party sent 350 invites and 186 guests have checked in. How many are we still waiting for? 350 − 186 = 164.</p>
+  <div class="two">
+    <div class="tool">
+      <h3>Try it: the H T O table, one step at a time</h3>
+      <div class="row" style="margin-top:10px">
+        <label class="lbl" for="sa">Top number</label><input type="number" id="sa" min="0" max="999" value="645">
+        <label class="lbl" for="sb">Take away</label><input type="number" id="sb" min="0" max="999" value="187">
+      </div>
+      <div class="row" style="margin-top:8px"><span class="lbl">From the papers and book:</span><span class="chips" id="presets"></span></div>
+      <div class="scroll"><table class="hto num" id="hto" aria-live="polite"></table></div>
+      <div class="note" id="snote"></div>
+      <div class="exp num" id="sexp"></div>
+      <div class="row" style="margin-top:10px"><button id="sback" class="ghost">Back</button><button id="snext">Next step</button></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Start from the ones.</b> The book: "Always start subtracting from the ones, then the tens and finally the hundreds." (Practice paper 1 asks this as a true or false.)</div>
+      <div class="rule"><b>Not enough ones? Regroup.</b> Break 1 ten into 10 ones. 6 hundreds 4 tens 3 ones becomes 6 hundreds 3 tens 13 ones.</div>
+      <div class="rule"><b>Not enough tens? Regroup again.</b> Break 1 hundred into 10 tens. 4 hundreds 2 tens becomes 3 hundreds 12 tens.</div>
+      <div class="rule"><b>Regrouping does not change the number.</b> 5 hundreds 4 tens 3 ones and 4 hundreds 14 tens 3 ones are both 543. It is like changing a ₹100 note into ten ₹10 notes: same money.</div>
+      <div class="rule"><b>Expand and subtract.</b> 758 − 326: (700 + 50 + 8) − (300 + 20 + 6) = 400 + 30 + 2 = 432.</div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="tile"><h3>Regrouping fill-ins (book GRIP-2)</h3><ul class="num">
+      <li>7 hundreds = <b>70</b> tens</li>
+      <li>4 hundreds = 3 hundreds <b>10</b> tens</li>
+      <li>6 hundreds 3 tens = <b>5</b> hundreds 13 tens</li>
+      <li>5 hundreds 6 tens = 4 hundreds <b>16</b> tens = 4 hundreds 15 tens <b>10</b> ones</li>
+      <li>8 hundreds 3 tens 6 ones = 7 hundreds <b>13</b> tens 6 ones (paper 2)</li>
+    </ul><p class="src">Real life: 1 box of 100 crayons can be opened into 10 packets of 10.</p></div>
+    <div class="tile"><h3>Word problems in 4 steps</h3><ul>
+      <li><b>Read</b> the problem carefully.</li>
+      <li><b>Underline</b> the subtraction keywords: <i>left, fewer, remain, take away, difference, lost, gave, got off</i>.</li>
+      <li><b>Analyse:</b> how many in all? how many taken away? how many left?</li>
+      <li><b>Place</b> the numbers in H T O and subtract.</li>
+    </ul><p class="src">The school paper wants: Total = 645, Left by afternoon = 187, Remaining = 458, plus the bar model.</p></div>
+    <div class="tile"><h3>The bar model</h3>
+      <svg viewBox="0 0 300 92" class="nl" role="img" aria-label="Bar model: total 812 split into 365 plastic and 447 glass">
+        <rect x="4" y="6" width="292" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="150" y="29" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="17" fill="currentColor">812 bottles in all</text>
+        <rect x="4" y="46" width="131" height="34" rx="6" fill="color-mix(in srgb,var(--sub) 18%,transparent)" stroke="var(--sub)" stroke-width="2"/>
+        <rect x="139" y="46" width="157" height="34" rx="6" fill="color-mix(in srgb,var(--ok) 18%,transparent)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="70" y="69" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" fill="currentColor">365 plastic</text>
+        <text x="217" y="69" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" fill="currentColor">? = 447 glass</text>
+      </svg>
+      <p>Top bar = the whole. Bottom bars = the parts. The missing part is whole − part: 812 − 365 = 447 (paper 2).</p>
+      <p class="src">Parent tip: check any answer by adding it back. 447 + 365 = 812, so it is right.</p></div>
+  </div>
+</div></section>
+
+<!-- MULTIPLICATION -->
+<section class="band chap" style="--c:var(--mul)"><div class="wrap">
+  <div class="kicker">Chapter 9, book pages 28 to 57</div>
+  <h2>Multiplication</h2>
+  <p class="sub">Real life: the book's opener asks how to count festival lanterns without counting them one by one. If there are 6 strings with 5 lanterns each, 6 × 5 = 30.</p>
+  <div class="two">
+    <div class="tool">
+      <h3>Try it: make equal groups</h3>
+      <div class="row" style="margin-top:10px"><span class="lbl">How many groups?</span><button class="ghost" id="gm" aria-label="One group less">−</button><b class="num" id="gn" style="font-size:24px;min-width:2ch;text-align:center">4</b><button class="ghost" id="gp" aria-label="One group more">+</button></div>
+      <div class="row" style="margin-top:8px"><span class="lbl">How many in each group?</span><span class="chips" id="sizes"></span></div>
+      <div id="gstory" style="margin-top:10px;font-weight:700"></div>
+      <div class="groups" id="groups"></div>
+      <div class="radd num" id="radd"></div>
+      <div class="sentence num" id="sent"></div>
+      <div id="nl"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Equal groups, added again and again, is repeated addition.</b> 2 + 2 + 2 = 6 is "3 times 2", written 3 × 2 = 6. The sign × means "times".</div>
+      <div class="rule"><b>First number = how many groups. Second number = how many in each group.</b> The answer is the <b>product</b>. 5 coaches with 2 children each: 5 × 2 = 10.</div>
+      <div class="rule"><b>Count the groups to choose the order.</b> 3 + 3 + 3 + 3 has four 3s, so it is 4 × 3 (paper 1). Seven 6s is 7 × 6 = 42, not 6 × 7 (paper 2's "spot the error").</div>
+      <div class="rule"><b>Anything times 0 is 0.</b> 6 jars with 0 marbles each: 6 × 0 = 0. And 0 × 8 = 0 too. 4 boxes of nothing is still nothing (paper 1).</div>
+      <div class="rule"><b>Counting in 10s?</b> Count the groups and put a 0 after it: 6 tens = 60.</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">The six tables in the syllabus</h3>
+  <div class="row" style="margin-top:6px"><button class="ghost" id="ttest" aria-pressed="false" style="--c:var(--mul)">Hide answers to test him</button><span class="sub" id="thint">Tap any answer to show it.</span></div>
+  <div class="tables" id="tables"></div>
+
+  <div class="grid3">
+    <div class="tile"><h3>Vertical format (paper 2)</h3>
+      <p>Write one number above the other in a Tens | Ones table, then multiply the ones.</p>
+      <ul class="num"><li>5 × 2: 2 ones × 5 = 10 ones. Write 0 in ones, 1 in tens: <b>10</b>.</li><li>6 × 4: 4 ones × 6 = 24 ones = 2 tens 4 ones: <b>24</b>.</li></ul>
+      <p class="src">The answer is the same; only the way we write it changes.</p></div>
+    <div class="tile"><h3>Word problems: RIDE</h3><ul>
+      <li><b>R</b>ead the problem carefully.</li>
+      <li><b>I</b>dentify what you know and what you need to find.</li>
+      <li><b>D</b>raw a bar model: one box per group, the group size inside each box, "?" over the whole bar.</li>
+      <li><b>E</b>valuate: write the multiplication sentence and solve.</li>
+    </ul><p class="src">Paper 2: 3 spoon stands with 6 spoons each. Stands = 3, spoons in each = 6, 3 × 6 = 18 spoons.</p></div>
+    <div class="tile"><h3>Number line jumps</h3>
+      <p>Start at 0 and make equal jumps. 4 jumps of 3 land on 12, so 4 × 3 = 12 (4 traffic lights with 3 bulbs each).</p>
+      <p class="src">Book riddle: "I am in the 2 times table and the 4 times table, more than 10 and less than 20." Answer: 12 or 16.</p></div>
+  </div>
+</div></section>
+
+<!-- TIME -->
+<section class="band chap tinted" style="--c:var(--time)"><div class="wrap">
+  <div class="kicker">Chapter 10, book pages 58 to 78</div>
+  <h2>Time</h2>
+  <p class="sub">Real life: the book asks "What helps us plan our day and know when things happen?" Time tells us when things happen and how long they take.</p>
+  <div class="two">
+    <div class="tool">
+      <h3>Try it: set the clock</h3>
+      <div class="row" style="margin-top:10px"><span class="lbl">Hour</span><button class="ghost" id="hm" aria-label="One hour back">−</button><b class="num" id="hn" style="font-size:24px;min-width:2ch;text-align:center">8</b><button class="ghost" id="hp" aria-label="One hour on">+</button></div>
+      <div class="row" style="margin-top:8px"><span class="chips" id="mins"></span><span class="chips" id="ampm"></span></div>
+      <div class="clockwrap">
+        <div class="clock" id="clock"></div>
+        <div>
+          <div class="digital" id="dig"></div>
+          <div class="words" id="wrd"></div>
+          <div id="how" style="margin-top:6px"></div>
+          <div class="doing" id="doing"></div>
+        </div>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Short hand = hour hand. Long hand = minute hand.</b> Read the hour hand first, then the minute hand.</div>
+      <div class="rule"><b>Minute hand on 12 = o'clock.</b> 10 o'clock is written 10:00. The two zeros mean zero extra minutes.</div>
+      <div class="rule"><b>Minute hand on 6 = half past.</b> From 12 to 6 is 5, 10, 15, 20, 25, 30 minutes, like half a pizza. The hour hand is halfway to the next number, so we say half past the number it has just passed: half past 8 = 8:30.</div>
+      <div class="rule"><b>a.m. and p.m.</b> A day has 12 + 12 = 24 hours. a.m. is from midnight to noon (wake up, breakfast, school). p.m. is from noon to midnight (play, dinner, bed).</div>
+      <div class="rule"><b>Minutes or hours?</b> Short jobs take minutes: washing hands about 1 minute, brushing teeth about 2. Long ones take hours: a dance class about 1 hour, a movie 2 to 3 hours.</div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="tile"><h3>Same time, a.m. or p.m.?</h3><ul class="num">
+      <li>6:30 wake up, a.m.</li><li>7:00 breakfast, a.m.</li><li>8:00 school bus, a.m.</li><li>10:00 maths class, a.m.</li><li>3:30 school ends, p.m.</li><li>6:00 cricket practice, p.m.</li><li>8:00 dinner, p.m.</li><li>9:00 bedtime, p.m.</li>
+    </ul><p class="src">The book's daily table. 6:30 can be leaving for school (a.m.) or going to play football (p.m.).</p></div>
+    <div class="tile" style="--c:var(--cal)"><h3>Ayansh's real December</h3>
+      <table class="cal num" aria-label="December 2026 calendar"><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody id="cal"></tbody></table>
+      <p class="src"><span style="color:var(--cal);font-weight:800">Blue</span> = exam days. <span style="color:var(--warn);font-weight:800">Orange</span> = Maths day.</p></div>
+    <div class="tile" style="--c:var(--cal)"><h3>Calendar questions</h3><ul>
+      <li>7 days in a week, 12 months in a year.</li>
+      <li>Most years have 365 days. A leap year has 366 (29 February).</li>
+      <li><b>On his calendar:</b> How many Wednesdays? <b>5</b> (2, 9, 16, 23, 30). Date of the 3rd Friday? <b>18</b>. 3 days before the Maths exam? <b>13 December</b>. One week after the Maths exam? <b>23 December</b>: move one row down.</li>
+      <li><b>The paper's calendar</b> started on a Friday (31 days): 4 Mondays, and the 4th Sunday was the 24th. Count by finding the first one, then go down the column.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Watch out: the traps</h2>
+  <p class="sub">Each of these is a real question from the school papers or the book. The trick is in the green line.</p>
+  <div class="why" id="traps"></div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Mock paper (20 marks, 40 minutes)</h2>
+  <p class="sub">New questions in the school-paper pattern, using only what the book and papers teach. Let Ayansh write on paper first, then show the answers and mark it together.</p>
+  <div class="row" style="margin-top:14px"><button id="toggle">Show answers</button></div>
+  <div class="paper hide" id="paper">
+    <div class="sec"><h3>1. Do as directed <small>4 marks</small></h3><ol type="a">
+      <li>5 + 5 + 5 is the same as: (i) 5 × 5 (ii) 3 × 5 (iii) 5 × 3 &nbsp;<span class="ans">(ii) 3 × 5</span></li>
+      <li>True or false: when the minute hand points to 6, we say it is o'clock. <span class="ans">False. It is half past.</span></li>
+      <li>6 hundreds 2 tens 5 ones = 5 hundreds ____ tens 5 ones. <span class="ans">12</span></li>
+      <li>4 groups of 6 = ____ <span class="ans">24</span></li>
+    </ol></div>
+    <div class="sec"><h3>2. Solve <small>8 marks</small></h3><ol type="a">
+      <li>Subtract by expanding the numbers: 869 − 435<br><span class="ans">(800 + 60 + 9) − (400 + 30 + 5) = 400 + 30 + 4 = 434</span></li>
+      <li>Arrange in columns and subtract: 703 − 258<br><span class="ans">0 tens: break 1 hundred into 10 tens, then 1 ten into 10 ones. 13 − 8 = 5, 9 − 5 = 4, 6 − 2 = 4. Answer 445.</span></li>
+      <li>Use Ayansh's December calendar above. (i) How many Wednesdays are there? (ii) What is the date of the 3rd Friday?<br><span class="ans">(i) 5 &nbsp; (ii) 18 December</span></li>
+      <li><span class="mini" id="mclock"></span>Write the time shown in two ways. Is "dinner at 8 o'clock at night" a.m. or p.m.?<br><span class="ans">Half past 7, 7:30. Dinner at night is p.m.</span></li>
+    </ol></div>
+    <div class="sec"><h3>3. Read the word problem, write the information and solve <small>6 marks</small></h3><ol type="a">
+      <li>A library had 524 books. 168 books were borrowed. How many books are left?<br><span class="ans">Total books = 524, borrowed = 168, left = 524 − 168 = 356. Bar model: 524 split into 168 and 356.</span></li>
+      <li>An auto-rickshaw has 3 wheels. How many wheels do 6 auto-rickshaws have?<br><span class="ans">Auto-rickshaws = 6, wheels on each = 3, 6 × 3 = 18 wheels.</span></li>
+      <li>Draw hands on a clock to show when school assembly starts: half past 8.<br><span class="ans">Long hand on 6. Short hand halfway between 8 and 9.</span></li>
+    </ol></div>
+    <div class="sec"><h3>4. Think and answer <small>2 marks</small></h3><ol type="a">
+      <li>I am in the table of 4 and also in the table of 6. I am less than 20. Who am I? <span class="ans">12</span></li>
+      <li>There are 7 plates with 0 cookies on each. How many cookies? Write the multiplication sentence. <span class="ans">7 × 0 = 0 cookies</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Study plan, 2 to 16 December</h2>
+  <p class="sub">About 20 minutes a day, after the EVS plan. Tick a day when it is done (ticks are saved on this device only).</p>
+  <ol class="plan" id="plan"></ol>
+  <p class="foot">Book: Argus, Mathematics, chapters Subtraction of 3-digit Numbers, Multiplication and Time (Flipbook). School papers: Message Center, Subject Group, Mathematics, Files tab (G2MathSA3PP1 and PP2, QP and AK).</p>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Whole SA3 timetable and syllabus</h2>
+  <p class="sub">Each paper is out of 20 marks, except ICT (10). Exams run 8:45 to 9:30 am.</p>
+  <div class="scroll"><table class="tt stack">
+    <thead><tr><th>Date</th><th>Subject</th><th>Portion</th></tr></thead>
+    <tbody>
+      <tr><td class="n" data-l="Date">Fri 11 Dec</td><td data-l="Subject">ICT</td><td data-l="Portion">Tux Math: The World of Numbers</td></tr>
+      <tr><td class="n" data-l="Date">Mon 14 Dec</td><td data-l="Subject">EVS</td><td data-l="Portion">Seasons and Lifestyle</td></tr>
+      <tr><td class="n" data-l="Date">Tue 15 Dec</td><td data-l="Subject">English</td><td data-l="Portion">Prose: The Wonderful Toymaker. Grammar: masculine and feminine nouns, past and present tense, capital letters and question marks, irregular verbs, possessive pronouns, prepositions, conjunctions (and, but, or), comprehension or picture composition</td></tr>
+      <tr><td class="n" data-l="Date">Wed 16 Dec</td><td data-l="Subject"><b>Math</b></td><td data-l="Portion">Subtraction of 3-digit numbers (with and without regrouping, word problems); multiplication (tables of 2, 3, 4, 5, 6, 10, multiplying by 0, word problems); time (clock, half past, a.m. and p.m., estimating duration, calendar)</td></tr>
+      <tr><td class="n" data-l="Date">Thu 17 Dec</td><td data-l="Subject">Hindi</td><td data-l="Portion">कविता: कोयल; एक जैसे शब्द (पर्यायवाची); गिनती; कहानी: तेनालीराम की चतुराई; कौन, कैसा, कितना; चित्र वर्णन; अनुच्छेद लेखन</td></tr>
+      <tr><td class="n" data-l="Date">Fri 18 Dec</td><td data-l="Subject">Marathi</td><td data-l="Portion">मात्रा: ऐ, ओ, औ, अं; भाज्या: पालेभाज्या, फळभाज्या (home worksheet)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- subtraction stepper ---------- */
+const PRE=[[645,187,'Zoo, paper 1'],[812,365,'Bottles, paper 2'],[758,326,'Paper 1'],[425,253,'Book'],[530,19,'Book'],[903,98,'Book']];
+$('presets').innerHTML=PRE.map((p,i)=>`<button class="ghost" data-p="${i}" title="${p[2]}">${p[0]} − ${p[1]}</button>`).join('');
+let steps=[],si=0;
+const dg=n=>[Math.floor(n/100),Math.floor(n/10)%10,n%10];
+const PL=['hundreds','tens','ones'];
+function plan(a,b){
+ const top=dg(a),bot=dg(b),cur=top.slice(),ch=[0,0,0],res=[null,null,null],S=[];
+ const snap=(note,now)=>S.push({cur:cur.slice(),ch:ch.slice(),res:res.slice(),note,now});
+ snap(`Write ${a} on top and ${b} below it, each digit under its own place: hundreds, tens, ones.`,-1);
+ // ones
+ if(cur[2]<bot[2]){
+  if(cur[1]===0){cur[0]--;cur[1]=10;ch[0]=1;ch[1]=1;snap(`Ones: ${top[2]} is less than ${bot[2]}, and there are 0 tens to break. So first break 1 hundred into 10 tens: now ${cur[0]} hundreds and 10 tens.`,1)}
+  cur[1]--;cur[2]+=10;ch[1]=1;ch[2]=1;snap(`Ones: ${top[2]} is less than ${bot[2]}, so regroup. Break 1 ten into 10 ones: ${cur[1]} tens and ${cur[2]} ones.`,2)}
+ res[2]=cur[2]-bot[2];snap(`Ones: ${cur[2]} − ${bot[2]} = ${res[2]}. Write ${res[2]} in the ones place.`,2);
+ if(cur[1]<bot[1]){cur[0]--;cur[1]+=10;ch[0]=1;ch[1]=1;snap(`Tens: ${cur[1]-10} is less than ${bot[1]}, so regroup. Break 1 hundred into 10 tens: ${cur[0]} hundreds and ${cur[1]} tens.`,1)}
+ res[1]=cur[1]-bot[1];snap(`Tens: ${cur[1]} − ${bot[1]} = ${res[1]}. Write ${res[1]} in the tens place.`,1);
+ res[0]=cur[0]-bot[0];const d=a-b;snap(`Hundreds: ${cur[0]} − ${bot[0]} = ${res[0]}. So ${a} − ${b} = ${d}. Check by adding: ${d} + ${b} = ${a}.`,0);
+ return S}
+function drawSub(){
+ const a=+$('sa').value,b=+$('sb').value;const n=$('snote');
+ const okNum=v=>Number.isInteger(v)&&v>=0&&v<=999;
+ if(!okNum(a)||!okNum(b)||$('sa').value===''||$('sb').value===''){$('hto').innerHTML='';n.textContent='Type two numbers from 0 to 999.';$('sexp').textContent='';return}
+ if(b>a){$('hto').innerHTML='';n.textContent='The top number must be the bigger one. You cannot take away more than you have.';$('sexp').textContent='';return}
+ const s=steps[si],top=dg(a),bot=dg(b);
+ const botShow=bot.map((v,i)=>(b<100&&i===0)||(b<10&&i===1)?'':v);
+ const topShow=top.map((v,i)=>(a<100&&i===0)||(a<10&&i===1)?'':v);
+ let h='<thead><tr><td class="sign"></td>'+['H','T','O'].map(x=>`<th scope="col">${x}</th>`).join('')+'</tr></thead><tbody>';
+ h+='<tr class="carry"><td class="sign"></td>'+s.cur.map((v,i)=>`<td>${s.ch[i]?v:''}</td>`).join('')+'</tr>';
+ h+='<tr><td class="sign"></td>'+topShow.map((v,i)=>`<td class="${s.ch[i]?'x':''}${s.now===i?' now':''}">${v}</td>`).join('')+'</tr>';
+ h+='<tr><td class="sign">−</td>'+botShow.map((v,i)=>`<td class="${s.now===i?'now':''}">${v}</td>`).join('')+'</tr>';
+ h+='<tr class="res"><td class="sign"></td>'+s.res.map(v=>`<td>${v===null?'':v}</td>`).join('')+'</tr></tbody>';
+ $('hto').innerHTML=h;n.textContent=`Step ${si+1} of ${steps.length}. `+s.note;
+ const ex=x=>{const d=dg(x);return d.map((v,i)=>v*[100,10,1][i]).filter((v,i)=>v||i===2&&x<10).join(' + ')||'0'};
+ $('sexp').textContent=si===steps.length-1?`Expanded: (${ex(a)}) − (${ex(b)}) = ${ex(a-b)}`:'';
+ $('sback').disabled=si===0;$('snext').disabled=si===steps.length-1;
+}
+function resetSub(){const a=+$('sa').value,b=+$('sb').value;steps=(Number.isInteger(a)&&Number.isInteger(b)&&a>=b&&a<=999&&b>=0)?plan(a,b):[{cur:[0,0,0],ch:[0,0,0],res:[null,null,null],note:'',now:-1}];si=0;drawSub()}
+$('sa').addEventListener('input',resetSub);$('sb').addEventListener('input',resetSub);
+$('snext').addEventListener('click',()=>{if(si<steps.length-1){si++;drawSub()}});
+$('sback').addEventListener('click',()=>{if(si>0){si--;drawSub()}});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[+b.dataset.p];$('sa').value=p[0];$('sb').value=p[1];resetSub()});
+resetSub();
+
+/* ---------- groups builder ---------- */
+const SZ={2:['nests','eggs in each nest'],3:['traffic lights','bulbs on each'],4:['tables','legs on each'],5:['trays','cupcakes on each'],6:['insects','legs on each'],10:['bundles','sticks in each']};
+let gn=4,gs=3;
+$('sizes').innerHTML=Object.keys(SZ).map(k=>`<button class="ghost" data-s="${k}" aria-pressed="false">${k}</button>`).join('');
+function drawGroups(){
+ $('gn').textContent=gn;$('sizes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===gs));
+ const [w,e]=SZ[gs],p=gn*gs;
+ $('gstory').textContent=`${gn} ${gn===1?w.replace(/s$/,''):w}, ${gs} ${e}.`;
+ const cols=gs===10?5:gs===6||gs===4?2:gs===5?5:gs;
+ $('groups').innerHTML=gn?Array.from({length:gn},()=>`<div class="grp" style="--cols:${cols}">${'<i></i>'.repeat(gs)}</div>`).join(''):`<div class="empty">0 groups: there is nothing to count.</div>`;
+ $('radd').textContent=gn?'Repeated addition: '+Array(gn).fill(gs).join(' + ')+' = '+p:'Repeated addition: no groups, so nothing to add.';
+ $('sent').innerHTML=`${gn} × ${gs} = <span class="p">${p}</span>`;
+ // number line
+ const max=Math.max(gs*Math.max(gn,1),gs),W=600,L=20,R=580,x=v=>L+(R-L)*v/max;let svg='';
+ svg+=`<line x1="${L}" y1="70" x2="${R}" y2="70" stroke="currentColor" stroke-width="2"/>`;
+ const unitTicks=max<=40;
+ if(unitTicks)for(let v=0;v<=max;v++)svg+=`<line x1="${x(v)}" y1="65" x2="${x(v)}" y2="75" stroke="currentColor" stroke-width="1"/>`;
+ for(let k=0;k*gs<=max;k++){const v=k*gs;svg+=`<line x1="${x(v)}" y1="61" x2="${x(v)}" y2="79" stroke="currentColor" stroke-width="2"/><text x="${x(v)}" y="96" text-anchor="middle" font-size="14" font-family="Nunito,sans-serif" font-weight="700" fill="currentColor">${v}</text>`}
+ for(let k=0;k<gn;k++){const a=x(k*gs),b=x((k+1)*gs),m=(a+b)/2;svg+=`<path d="M${a} 62 Q${m} ${12} ${b} 62" fill="none" stroke="var(--mul)" stroke-width="2.5"/>`}
+ $('nl').innerHTML=`<svg class="nl" viewBox="0 0 ${W} 104" role="img" aria-label="Number line: ${gn} jumps of ${gs} from 0 land on ${p}">${svg}</svg><div class="sub">Start at 0 and make ${gn} jump${gn===1?'':'s'} of ${gs}: you land on ${p}.</div>`;
+}
+$('gm').addEventListener('click',()=>{if(gn>0){gn--;drawGroups()}});
+$('gp').addEventListener('click',()=>{if(gn<10){gn++;drawGroups()}});
+$('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gs=+b.dataset.s;drawGroups()});
+drawGroups();
+
+/* ---------- tables ---------- */
+$('tables').innerHTML=[2,3,4,5,6,10].map(t=>`<div class="tb"><h3>Table of ${t}</h3>${Array.from({length:10},(_,i)=>`<div><span>${i+1} × ${t}</span><button aria-label="${i+1} times ${t}">${(i+1)*t}</button></div>`).join('')}</div>`).join('');
+$('ttest').addEventListener('click',e=>{const on=$('tables').classList.toggle('test');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Show all answers':'Hide answers to test him';$('tables').querySelectorAll('button').forEach(b=>b.classList.remove('show'))});
+$('tables').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.classList.add('show')});
+
+/* ---------- clock ---------- */
+function clockSVG(h,m,size){
+ const C=100,ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;let s=`<circle cx="100" cy="100" r="94" fill="var(--bg)" stroke="var(--time)" stroke-width="6"/>`;
+ for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r0=i%5?84:79;s+=`<line x1="${C+r0*Math.sin(a)}" y1="${C-r0*Math.cos(a)}" x2="${C+88*Math.sin(a)}" y2="${C-88*Math.cos(a)}" stroke="currentColor" stroke-width="${i%5?1:2.5}"/>`}
+ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${C+66*Math.sin(a)}" y="${C-66*Math.cos(a)+7}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" font-weight="600" fill="currentColor">${i}</text>`}
+ s+=`<line x1="100" y1="100" x2="${C+44*Math.sin(ha)}" y2="${C-44*Math.cos(ha)}" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`;
+ s+=`<line x1="100" y1="100" x2="${C+74*Math.sin(ma)}" y2="${C-74*Math.cos(ma)}" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="currentColor"/>`;
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="Clock showing ${m?'half past '+h:h+" o'clock"}">${s}</svg>`}
+let ch=8,cm=0,cp='a.m.';
+$('mins').innerHTML=`<button class="ghost" data-m="0" style="--c:var(--time)">o'clock</button><button class="ghost" data-m="30" style="--c:var(--time)">half past</button>`;
+$('ampm').innerHTML=`<button class="ghost" data-a="a.m." style="--c:var(--time)">a.m.</button><button class="ghost" data-a="p.m." style="--c:var(--time)">p.m.</button>`;
+function doing(h,m,p){const t=(h%12+(p==='p.m.'?12:0))+m/60;
+ if(t<5.5)return'fast asleep (it is night, so this is a.m.)';if(t<7)return'waking up and brushing teeth';if(t<8)return'breakfast';if(t<9)return'the school bus and morning assembly';if(t<12)return'in class at school';if(t<13)return'lunch break at school';if(t<15)return'last classes, then going home';if(t<17)return'a snack and homework';if(t<19)return'playing in the park';if(t<20.5)return'dinner';if(t<21.5)return'bedtime story';return'fast asleep (it is night, so this is p.m.)'}
+function drawClock(){
+ $('hn').textContent=ch;$('mins').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===cm));$('ampm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===cp));
+ $('clock').innerHTML=clockSVG(ch,cm);const nx=ch%12+1;
+ $('dig').textContent=`${ch}:${cm?'30':'00'} ${cp}`;
+ $('wrd').textContent=cm?`half past ${ch}`:`${ch} o'clock`;
+ $('how').innerHTML=cm?`Long hand on <b>6</b> (30 minutes). Short hand <b>halfway between ${ch} and ${nx}</b>.`:`Long hand on <b>12</b>. Short hand <b>exactly on ${ch}</b>.`;
+ $('doing').innerHTML=`At ${ch}:${cm?'30':'00'} ${cp} Ayansh might be: <b>${doing(ch,cm,cp)}</b>`}
+$('hm').addEventListener('click',()=>{ch=ch===1?12:ch-1;drawClock()});
+$('hp').addEventListener('click',()=>{ch=ch===12?1:ch+1;drawClock()});
+$('mins').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cm=+b.dataset.m;drawClock()}});
+$('ampm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cp=b.dataset.a;drawClock()}});
+drawClock();
+$('mclock').innerHTML=clockSVG(7,30);
+
+/* ---------- calendar ---------- */
+{let h='<tr>'+'<td class="blank"></td>'.repeat(2);let col=2;const ex=[11,14,15,16,17,18];
+ for(let d=1;d<=31;d++){h+=`<td class="${d===16?'mx':ex.includes(d)?'ex':''}">${d}</td>`;col++;if(col===7&&d<31){h+='</tr><tr>';col=0}}
+ h+='<td class="blank"></td>'.repeat((7-col)%7)+'</tr>';$('cal').innerHTML=h}
+
+/* ---------- traps ---------- */
+const T=[
+ ['Paper 2','6 + 6 + 6 + 6 + 6 + 6 + 6 = 6 × 7 = 42. Spot the error.','There are seven 6s, so it is 7 × 6 = 42. Groups come first.'],
+ ['Paper 1','3 + 3 + 3 + 3 is which: 3 × 3, 4 × 3, 3 × 4 or 4 × 4?','4 × 3. Count how many 3s: four groups of 3.'],
+ ['Book','5 × 5 = 5 × 5 × 5 × 5 × 5 = 25. Spot the error.','It should be 5 + 5 + 5 + 5 + 5 = 25. Repeated addition uses +, not ×.'],
+ ['Paper 2','"Half past 8" is written as: 30:8, 8:30 or 8:00?','8:30. The hour comes first, then the minutes.'],
+ ['Book','The long hand is on 6, so it must be 6 o\'clock. True?','No. The long hand on 6 means half past. Look at the short hand for the hour.'],
+ ['Book','Sonu says "half past 12" and draws the short hand exactly on 12. Is it right?','No. At half past 12 the short hand is halfway between 12 and 1.'],
+ ['Paper 2','How many hours are there in a day: 12, 24 or 36?','24. The clock goes round twice: 12 a.m. hours + 12 p.m. hours.'],
+ ['Paper 2','Mira had 145 seashells and gave 114 away. The answer came out as 031.','That is fine: 031 is 31. Mira has 31 seashells left.'],
+ ['Paper 1','4 equal groups of zero objects. How many in all?','4 × 0 = 0. Groups of nothing make nothing.'],
+ ['Paper 1','A number in the table of 5, between 5 and 20, and odd. What is it?','15. The 5s table goes 5, 10, 15, 20; only 15 is between 5 and 20 and odd.']
+];
+$('traps').innerHTML=T.map(t=>`<div class="q"><div class="tag">${t[0]}</div><p>${esc(t[1])}</p><p class="a">${esc(t[2])}</p></div>`).join('');
+
+/* ---------- mock paper ---------- */
+const paper=$('paper'),tg=$('toggle');
+tg.addEventListener('click',()=>{const h=paper.classList.toggle('hide');tg.textContent=h?'Show answers':'Hide answers'});
+
+/* ---------- plan ---------- */
+const P=[
+ ['Wed 2 Dec','Book pages 7 to 13: subtraction without regrouping, expand and subtract. Use the H T O tool with 758 − 326.'],
+ ['Thu 3 Dec','Pages 14 to 22: regrouping by breaking, then subtraction with regrouping. Tool: 645 − 187 and 903 − 98.'],
+ ['Fri 4 Dec','Pages 23 to 27: subtraction word problems and the bar model. Underline the keywords.'],
+ ['Sat 5 Dec','Pages 28 to 38: equal groups, repeated addition, tables of 2, 5 and 10.'],
+ ['Sun 6 Dec','Pages 39 to 51: tables of 3, 4 and 6, number line jumps, multiplying by 0.'],
+ ['Mon 7 Dec','Pages 52 to 57: vertical format and RIDE word problems. Test the six tables with answers hidden.'],
+ ['Tue 8 Dec','Pages 58 to 64: o\'clock and half past. Set the clock tool to 10 times and say each one.'],
+ ['Wed 9 Dec','Pages 65 to 75: a.m. and p.m., minutes or hours, the calendar. Find dates on his real December.'],
+ ['Thu 10 Dec','School practice paper PP1 (40 minutes), then check with the answer key.'],
+ ['Fri 11 Dec','ICT exam day. Evening: 10 minutes of tables aloud only.',0,1],
+ ['Sat 12 Dec','School practice paper PP2 (45 minutes), then check with the key. Read the traps list.'],
+ ['Sun 13 Dec','Mock paper on this page, 40 minutes, then mark it together. (EVS is tomorrow, so keep it short.)'],
+ ['Mon 14 Dec','EVS exam day. Evening: 15 minutes of the quiz, coral patches only.',0,1],
+ ['Tue 15 Dec','English exam day. Evening: 5 subtraction sums with regrouping, 5 clock times, tables of 3, 4 and 6. Sleep early.',0,1],
+ ['Wed 16 Dec','Maths exam, 8:45 am. Pencil, eraser, scale. Show the working in H T O columns.',1]
+];
+let done={};try{done=JSON.parse(localStorage.getItem('mathplan')||'{}')}catch(e){}
+const pl=$('plan');
+pl.innerHTML=P.map((p,i)=>`<li class="${p[2]?'exam':''}${p[3]?' other':''}${done[i]?' done':''}"><input type="checkbox" id="p${i}" ${done[i]?'checked':''} aria-label="Done: ${p[0]}"><label class="d" for="p${i}">${p[0]}</label><span class="t">${esc(p[1])}</span></li>`).join('');
+pl.addEventListener('change',e=>{const i=+e.target.id.slice(1);done[i]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);try{localStorage.setItem('mathplan',JSON.stringify(done))}catch(err){}});
+const exam=new Date(2026,11,16),now=new Date();now.setHours(0,0,0,0);const d=Math.round((exam-now)/864e5);
+$('days').textContent=d>1?d+' days':d===1?'1 day':d===0?'Today':'Done';
+}
+</script>
+
+</body>
+</html>

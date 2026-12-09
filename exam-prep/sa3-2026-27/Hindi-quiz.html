@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh Hindi Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Baloo+2:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a quiz a 7-year-old does with a parent
+   IDEA a classroom sticker chart: every question is a numbered square that fills in when answered
+   COLOUR white ground, navy ink; purple story, amber words, pink gender, teal tense, red punctuation, blue pronouns, green prepositions, cyan joining words, slate reading
+   TYPE Fredoka display + Nunito text
+   LAYOUT title and score beside the grid on a laptop; on a phone title, grid, then questions; a slim sticky score bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);--patch:light-dark(#eceff4,#232c37);--good:light-dark(#0f8a5f,#34d399);--goodbg:light-dark(#e3f6ee,#123526);--bad:light-dark(#d9480f,#ff8a5c);--badbg:light-dark(#fdece4,#3a2016);--tux:light-dark(#0b6e99,#4cc3ee);--add:light-dark(#2563eb,#6b9bff);--sub:light-dark(#d1366c,#f06292);--det:light-dark(#7c3aed,#a78bfa);--warn:light-dark(#b45309,#fbbf24);--wr:light-dark(#c2410c,#fb923c);--time:light-dark(#7c3aed,#a78bfa);--st:light-dark(#7c3aed,#a78bfa);--wd:light-dark(#b45309,#fbbf24);--gn:light-dark(#d1366c,#f06292);--tn:light-dark(#0b6e99,#4cc3ee);--pu:light-dark(#dc2626,#f87171);--po:light-dark(#2563eb,#6b9bff);--pr:light-dark(#4d7c0f,#a3e635);--cj:light-dark(#0f766e,#2dd4bf);--rd:light-dark(#475569,#cbd5e1);--red:light-dark(#dc2626,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.3;font-family:Fredoka,'Baloo 2',Nunito,sans-serif;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);font-weight:600}
+.sub{color:var(--mute);margin:6px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:8px;border-radius:16px;border:2px solid var(--line);background:var(--panel)}
+.grid a{aspect-ratio:1.25;border-radius:6px;background:var(--bg);border:2px solid color-mix(in srgb,var(--c) 50%,transparent);display:flex;align-items:center;justify-content:center;font:600 13px Fredoka,'Baloo 2',sans-serif;color:var(--mute);text-decoration:none;font-variant-numeric:tabular-nums}
+.grid a.ok{background:var(--good);border-color:var(--good);color:#fff}
+.grid a.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.grid a:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.big{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.stat{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}
+.stat b{font-family:Fredoka,'Baloo 2',sans-serif;font-size:28px;display:block;line-height:1.1;white-space:nowrap}
+.stat span{font-size:13.5px;color:var(--mute)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line);padding-block:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.bar nav a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.bar .sc{font-family:Fredoka,'Baloo 2',sans-serif;font-size:18px;white-space:nowrap}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+section.qs{border-top:8px solid var(--c)}
+section.qs:nth-of-type(even){background:var(--panel)}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.shead h2{color:var(--c)}
+.shead small{color:var(--mute);font-weight:700}
+.q{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;background:var(--bg);scroll-margin-top:70px}
+.q.ok{border-color:var(--good);background:var(--goodbg)}
+.q.no{border-color:var(--bad);background:var(--badbg)}
+.q p{margin:0 0 10px}
+.q .n{font-weight:800;margin-right:6px}
+.pic{margin:0 0 10px}
+.pic svg{width:130px;height:auto;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input{font:700 16px Nunito,'Noto Sans Devanagari',sans-serif;border-radius:12px;min-height:44px}
+.opts button{padding:9px 16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--ink)}
+.opts button.pick-ok{border-color:var(--good);background:var(--good);color:#fff}
+.opts button.pick-no{border-color:var(--bad);background:var(--bad);color:#fff}
+.opts button.right{border-color:var(--good)}
+.opts button:disabled{cursor:default}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans input{width:12em;max-width:100%;padding:8px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
+.ans input.ok{border-color:var(--good)}
+.ans input.no{border-color:var(--bad)}
+.fb{margin-top:10px;font-weight:700}
+.fb.ok{color:var(--good)}
+.fb.no{color:var(--bad)}
+.why{color:var(--ink);font-weight:600;margin-top:4px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{padding:10px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.model{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--panel);border-left:5px solid var(--c)}
+.model svg{width:120px;height:auto;display:block;margin-top:6px}
+.write{width:100%;min-height:64px;font:16px Nunito,'Noto Sans Devanagari',sans-serif;border-radius:12px;border:2px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+.cal{border-collapse:separate;border-spacing:3px;margin:0 0 10px;font-size:14px}
+.cal th{font-size:12px;color:var(--mute);font-weight:800;padding:0 4px}
+.cal td{text-align:center;padding:3px 6px;border-radius:6px;background:var(--panel);font-weight:700;font-variant-numeric:tabular-nums}
+.cal td.b{background:transparent}
+.calcap{font-weight:800;margin:0 0 4px}
+.passage{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);border-left:6px solid var(--c);font-size:18px;line-height:1.6}
+.done{text-align:center}
+.done h2{font-size:clamp(28px,4vw,40px)}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.tip{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
+</style>
+</head>
+<body>
+<style>.allsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 Nunito,system-ui,sans-serif}.allsub a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent)}.allsub a:hover{border-color:var(--ink)}</style>
+<nav class="allsub"><a href="./">&larr; All subjects</a><a href="Hindi-prep.html">Hindi Prep &rarr;</a></nav>
+
+
+<section class="band"><div class="wrap head">
+  <div>
+    <h1>Hindi quiz</h1>
+    <p class="sub">Ayansh's practice for Thu 17 Dec. It covers the poem "कोयल" and the story "तेनाली राम की चतुराई" (book pages 7 to 42), the grammar on those pages, and every question type in the school's two practice papers of 30 Nov.</p>
+    <div class="big">
+      <div class="stat"><b id="sScore">0</b><span>correct</span></div>
+      <div class="stat"><b id="sDone">0 / 0</b><span>answered</span></div>
+      <div class="stat"><b id="sPct">0%</b><span>score so far</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="grid" id="grid" aria-label="Number grid of questions; tap a square to jump to it"></div>
+    <div class="legend"><span><i style="background:var(--patch)"></i>not yet</span><span><i style="background:var(--good)"></i>right</span><span><i style="background:var(--bad)"></i>practise again</span></div>
+  </div>
+</div></section>
+
+<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset">Start again</button></div></div>
+
+<main id="quiz"></main>
+
+<section class="band"><div class="wrap">
+  <div class="done" id="result"></div>
+  <div class="tips">
+    <div class="tip"><b>How to use</b><br>Read each question aloud in Hindi and let him say the answer before tapping. For the numbers, let him say the word aloud first.</div>
+    <div class="tip"><b>Writing answers</b><br>For section K, let him write the full sentence on paper, ending with ।, then open the model answer and mark it yourself.</div>
+    <div class="tip"><b>Practise again</b><br>Coral squares are the ones to revisit. "Start again" clears everything and shuffles the choices.</div>
+  </div>
+</div></section>
+
+<script>
+{
+const SECS=[
+{id:'poem',c:'--st',t:'A. कविता: कोयल',sub:'Book pages 7 to 13',type:'mcq',q:[
+ ['"कोयल" कविता के कवि कौन हैं?',['अयोध्या सिंह उपाध्याय \'हरिऔध\'','तेनालीराम','कृष्णदेवराय'],'कवि का नाम हरिऔध है (book page 7).'],
+ ['कोयल किस सुर में गाना गाती है?',['मीठे','कड़वे','तेज़'],'कोयल मीठे सुर में गाती है (paper 1).'],
+ ['कोयल कहाँ छिपकर बैठती है?',['हरे पत्तों में','घोंसले में','पानी में'],'हरे पत्तों में छिपकर बैठी (paper 1).'],
+ ['कविता में किस ऋतु के आगमन का वर्णन है?',['वसंत','सर्दी','बारिश'],'सर्दी जाने के बाद वसंत ऋतु आती है (paper 2).'],
+ ['कोयल किस मौसम में मतवाली होकर गाती है?',['वसंत में','सर्दी में','गर्मी में'],'Book page 12.'],
+ ['सर्दी का मौसम जाने पर चारों ओर क्या छा जाती है?',['हरियाली','धूप','ठंडक'],'चारों ओर हरियाली छाती (paper 2).'],
+ ['मतवाली होकर कोयल क्या करती है?',['कू-कू करती है','उड़ जाती है','घोंसला बनाती है'],'Paper 2.'],
+ ['सर्दी जाने पर सूरज कैसा हो जाता है?',['थोड़ा गरम','बहुत ठंडा','छोटा'],'सूरज थोड़ा गरम हो जाता है।'],
+ ['वसंत में हवा कैसी बहती है?',['सुगंधित','गंदी','बहुत ठंडी'],'सुगंधित हवा = खुशबूदार हवा.'],
+ ['कोयल की मीठी बोली सुनकर सबका मन कैसा हो जाता है?',['खुश','उदास','नाराज़'],'Paper 1.'],
+ ['कोयल की मीठी बोली हमें क्या सीख देती है?',['सबसे प्यार और मिठास से बात करना','ज़ोर-ज़ोर से बोलना','पेड़ पर चढ़ना'],'Paper 2.'],
+ ['कोयल का रंग कैसा होता है?',['काला','हरा','सफ़ेद'],'कोयल काले रंग की होती है (book picture).'],
+ ['कोयल अपने अंडे कहाँ रखती है?',['दूसरे पक्षी के घोंसले में','पानी में','ज़मीन पर'],'Book page 17: क्या आपको पता है?']
+]},
+{id:'words',c:'--wd',t:'B. शब्दों के अर्थ',sub:'पोटली शब्दों की, both chapters',type:'mcq',q:[
+ ['"सुर" का अर्थ है',['आवाज़ का मधुर स्वर','पेड़ की डाली','ठंडी हवा'],'Book page 8.'],
+ ['"दृश्य" का अर्थ है',['सुंदर नज़ारा','मीठा फल','बड़ा बक्सा'],'Book page 8.'],
+ ['"मतवाली" का अर्थ है',['बहुत खुश','बहुत दुखी','बहुत थकी'],'Book page 9.'],
+ ['"दिशा" का अर्थ है',['ओर','हवा','खुशबू'],'Book page 9.'],
+ ['"महकना" का अर्थ है',['खुशबू फैलना','गाना गाना','सूख जाना'],'Book page 9.'],
+ ['"मुरझाना" का अर्थ है',['सूखने लगना','खिल जाना','भाग जाना'],'Book page 25.'],
+ ['"अजनबी" का अर्थ है',['अनजान व्यक्ति','अपना दोस्त','राजा'],'Book page 25.'],
+ ['"तरकीब" का अर्थ है',['उपाय','गलती','खज़ाना'],'Book page 25.'],
+ ['"संदूक" का अर्थ है',['सामान रखने का बड़ा बक्सा','पानी की बाल्टी','छोटी नाली'],'Book page 25.'],
+ ['"खज़ाना" का अर्थ है',['धन-दौलत, कीमती चीज़ें','पत्थर','पौधे'],'Book page 25.'],
+ ['"नालियाँ" का अर्थ है',['पानी बहाने का छोटा रास्ता','बड़ा कुआँ','बगीचा'],'Book page 26.'],
+ ['"सहारे" का अर्थ है',['मदद से','डर से','जल्दी से'],'Book page 26.']
+]},
+{id:'syn',c:'--gn',t:'C. एक जैसे अर्थ वाले शब्द',sub:'पर्यायवाची, book page 18 and both papers',type:'mcq',q:[
+ ['🌸 फूल का दूसरा शब्द',['पुष्प','पत्ता','पेड़'],'Paper 1.'],
+ ['कोयल का दूसरा शब्द',['कोकिला','कोयला','कौआ'],'Paper 1. कोयला means coal!'],
+ ['☀️ सूरज का दूसरा शब्द',['सूर्य','चाँद','तारा'],'Paper 2.'],
+ ['🌳 पेड़ का दूसरा शब्द',['वृक्ष','फूल','घास'],'Paper 2.'],
+ ['हवा का दूसरा शब्द',['पवन','पानी','धूप'],'Book page 18.'],
+ ['मन का दूसरा शब्द',['हृदय','हाथ','मुँह'],'Book page 18.'],
+ ['मौसम का दूसरा शब्द',['ऋतु','दिन','रात'],'Book page 18.'],
+ ['पानी का दूसरा शब्द',['जल','दूध','रस'],'Real world: जल जीवन है.'],
+ ['आसमान का दूसरा शब्द',['आकाश','धरती','बादल'],'Both mean sky.'],
+ ['"बाग में पुष्प खिले हैं।" पुष्प का अर्थ है',['फूल','पेड़','फल'],'Book page 18.']
+]},
+{id:'count',c:'--tn',t:'D. गिनती १ से २०',sub:'Numbers in words, book pages 19 to 22',type:'mcq',q:[
+ ['७ को अक्षरों में लिखिए',['सात','छः','आठ'],'Paper 1.'],
+ ['१२ को अक्षरों में लिखिए',['बारह','बीस','ग्यारह'],'Paper 1.'],
+ ['११ को अक्षरों में लिखिए',['ग्यारह','बारह','एक'],'Paper 2.'],
+ ['२० को अक्षरों में लिखिए',['बीस','दो','बारह'],'Paper 2.'],
+ ['१५ को अक्षरों में लिखिए',['पंद्रह','पाँच','सोलह'],'१५ पंद्रह.'],
+ ['१८ को अक्षरों में लिखिए',['अठारह','आठ','अस्सी'],'१८ अठारह.'],
+ ['१९ को अक्षरों में लिखिए',['उन्नीस','नौ','बीस'],'१९ उन्नीस.'],
+ ['१४ को अक्षरों में लिखिए',['चौदह','चार','चालीस'],'१४ चौदह.'],
+ ['"सोलह" को अंकों में लिखिए',['१६','६','१७'],'सोलह = 16.'],
+ ['"तेरह" को अंकों में लिखिए',['१३','३','१४'],'तेरह = 13.'],
+ ['"सत्रह" को अंकों में लिखिए',['१७','७','१८'],'सत्रह = 17.'],
+ ['गिनती में १५ के बाद क्या आता है?',['सोलह','चौदह','सत्रह'],'Paper 1, सही या गलत.'],
+ ['🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟 कितनी मछलियाँ?',['पंद्रह','चौदह','सोलह'],'Book page 22: count the fish. 15.'],
+ ['छः की सही वर्तनी कौन सी है?',['छः','छह्','छा'],'The book and paper write छः.']
+]},
+{id:'story',c:'--pu',t:'E. कहानी: तेनाली राम की चतुराई',sub:'Book pages 24 to 31',type:'mcq',q:[
+ ['तेनालीराम किस राजा के दरबार में थे?',['कृष्णदेवराय','अकबर','विक्रमादित्य'],'Paper 1.'],
+ ['तेनालीराम किस राज्य के थे?',['विजयनगर','दिल्ली','मुंबई'],'Book page 27.'],
+ ['कहानी के शुरू में मौसम कैसा था?',['बहुत तेज़ गरमी, बारिश नहीं','बहुत ठंड','बहुत बारिश'],'Book page 24.'],
+ ['तेनालीराम के घर के पीछे क्या था?',['बाग','तालाब','जंगल'],'Paper 2.'],
+ ['बाग के पौधे क्यों मुरझाने लगे?',['पानी की कमी के कारण','बहुत सर्दी के कारण','मिट्टी खराब होने के कारण'],'Book page 30.'],
+ ['तेनालीराम ने घर की ओर देखते लोगों को क्या समझा?',['चोर','मेहमान','माली'],'वे अजनबी लोग चोर थे.'],
+ ['तेनालीराम ने ज़ोर से किससे बात की?',['अपने बेटे से','राजा से','चोरों से'],'Book page 25.'],
+ ['तेनालीराम ने संदूक में क्या भरा?',['पत्थर','गहने','पैसे'],'Book page 25.'],
+ ['पत्थरों से भरा संदूक कहाँ डाला गया?',['कुएँ में','तालाब में','बाग में'],'Paper 1.'],
+ ['चोरों को किस चीज़ के मिलने की आशा थी?',['खज़ाना','फल','पानी'],'Paper 2.'],
+ ['चोर कुएँ से क्या निकाल रहे थे?',['पानी','पत्थर','मछली'],'Paper 2: they pulled out water to reach the "treasure".'],
+ ['तेनालीराम ने पौधों तक पानी कैसे पहुँचाया?',['नालियों के सहारे','बाल्टी से फेंककर','बारिश से'],'Book page 26.'],
+ ['चोरों को संदूक में क्या मिला?',['पत्थर','सोना-चाँदी','गहने'],'Paper 1.'],
+ ['चोर डरकर क्यों भाग गए?',['वे अपनी गलती समझ गए','राजा आ गए','कुत्ता भौंका'],'Paper 1.'],
+ ['कहानी के अंत में बाग कैसा हो गया?',['हरा-भरा','सूखा','खाली'],'Book page 26.'],
+ ['कहानी की शिक्षा क्या है?',['समझदारी से बड़ी समस्या भी हल हो जाती है','ताकत से सब काम होते हैं','चोरी करना अच्छा है'],'Book page 26.']
+]},
+{id:'tf',c:'--po',t:'F. सही या गलत',sub:'Both practice papers ask this',type:'mcq',order:['सही','गलत'],q:[
+ ['कोयल हरे पत्तों में छिपकर बैठती है।',['सही','गलत'],'Paper 1.'],
+ ['कोयल तेज़ सुर में गाना गाती है।',['गलत','सही'],'मीठे सुर में (paper 2).'],
+ ['कोयल सर्दी के मौसम में कू-कू करती है।',['गलत','सही'],'वसंत ऋतु में (paper 2).'],
+ ['सर्दी जाने पर नई-नई पत्तियाँ आती हैं।',['सही','गलत'],'Book page 8.'],
+ ['तेनालीराम के बाग के पौधे पानी की कमी से मुरझाने लगे थे।',['सही','गलत'],'Paper 1.'],
+ ['संदूक में सोना-चाँदी भरा था।',['गलत','सही'],'Only stones (paper 1).'],
+ ['तेनालीराम कुएँ से पानी निकालते रहे।',['गलत','सही'],'The thieves did (paper 2).'],
+ ['चोरों को फल मिलने की आशा थी।',['गलत','सही'],'They hoped for treasure (paper 2).'],
+ ['तेनालीराम ने चोरों को पकड़कर राजा के पास भेजा।',['गलत','सही'],'They ran away (book page 31).'],
+ ['तेनालीराम ने नालियों के सहारे पौधों को पानी दिया।',['सही','गलत'],'Book page 31.'],
+ ['गिनती में १५ के बाद सोलह आता है।',['सही','गलत'],'Paper 1.'],
+ ['मोर हमारा राष्ट्रीय पक्षी है।',['सही','गलत'],'Paper 2.']
+]},
+{id:'kaisa',c:'--pr',t:'G. कौन, कैसा, कितना',sub:'Look at the picture and choose',type:'mcq',q:[
+ ['🦜 तोता कैसा है? (रंग)',['हरा','लाल','काला'],'Paper 1.'],
+ ['🍎 सेब कितना है?',['एक','दो','तीन'],'Paper 1.'],
+ ['🍎 सेब का रंग कैसा है?',['लाल','नीला','काला'],'Paper 2.'],
+ ['🍌🍌🍌🍌🍌🍌 केले कितने हैं?',['छः','पाँच','सात'],'Paper 2.'],
+ ['🍋 नींबू का स्वाद कैसा है?',['खट्टा','मीठा','कड़वा'],'Book page 37.'],
+ ['🌶️ मिर्च का स्वाद कैसा है?',['तीखा','मीठा','खट्टा'],'Book page 37.'],
+ ['☀️ सूरज कैसा है? (आकार)',['गोल','लंबा','चौकोर'],'Book page 37: गोल सूरज.'],
+ ['📚📚📚📚 किताबें कितनी हैं?',['चार','तीन','पाँच'],'Book page 37: चार किताबें.'],
+ ['🍬 जलेबी का स्वाद कैसा है?',['मीठा','खट्टा','तीखा'],'Book page 37.'],
+ ['"बीस पेड़" में कौन सा शब्द बताता है कितने?',['बीस','पेड़'],'Book page 38.'],
+ ['"कच्चे आम" में कौन सा शब्द बताता है कैसे?',['कच्चे','आम'],'Book page 38.'],
+ ['"कुआँ गहरा था।" कुआँ कैसा था?',['गहरा','छोटा','सूखा'],'Book page 39.'],
+ ['🐄 गाय का रंग कैसा है?',['काला और सफ़ेद','हरा','नीला'],'Paper 1.']
+]},
+{id:'kiki',c:'--cj',t:'H. की या कि',sub:'की joins words, कि joins sentences (book page 29)',type:'mcq',order:['की','कि'],q:[
+ ['ताले ___ चाबी खो गई है।',['की','कि'],'ताले की चाबी.'],
+ ['यह पुस्तक राजू ___ है।',['की','कि'],'Whose? राजू की.'],
+ ['उसने कहा ___ वह कल नहीं आएगा।',['कि','की'],'A full sentence follows.'],
+ ['वह इतना हँसा ___ गिर गया।',['कि','की'],'A full sentence follows.'],
+ ['मैं जानता हूँ ___ आप नितिन की माँ हैं।',['कि','की'],'A full sentence follows.'],
+ ['यह मेघा ___ किताब है।',['की','कि'],'मेघा की किताब.'],
+ ['सूर्य ___ रोशनी तेज़ है।',['की','कि'],'सूर्य की रोशनी.'],
+ ['माँ ने कहा ___ खाना खा लो।',['कि','की'],'A full sentence follows.']
+]},
+{id:'pic',c:'--rd',t:'I. चित्र के आधार पर',sub:'गाय (paper 1) and मोर (paper 2)',type:'mcq',q:[
+ ['🐄 गाय हमें क्या देती है?',['दूध','अंडा','ऊन'],'Paper 1.'],
+ ['🐄 गाय क्या खाती है?',['घास','मांस','मछली'],'Paper 1.'],
+ ['🦚 मोर कब नाचता है?',['आसमान में बादल छाने पर','रात को','तेज़ धूप में'],'Paper 2.'],
+ ['🦚 मोर की गर्दन कैसी होती है?',['लंबी','छोटी','मोटी'],'Paper 2.'],
+ ['🦚 मोर कैसा पक्षी है?',['रंग-बिरंगा','काला','छोटा'],'Paper 2.'],
+ ['हमारा राष्ट्रीय पक्षी कौन है?',['मोर','तोता','कोयल'],'Paper 2.'],
+ ['हमारा राष्ट्रीय पशु कौन है?',['बाघ','गाय','हाथी'],'Book page 41.'],
+ ['🐅 बाघ कहाँ रहता है?',['जंगल में','घर में','पानी में'],'Book page 41.']
+]},
+{id:'spell',c:'--wd',t:'J. शुद्ध वर्तनी',sub:'Pick the correct spelling (book pages 11 and 28)',type:'mcq',q:[
+ ['सही वर्तनी चुनिए',['हरियाली','हरीयाली','हरियालि'],'Book page 11.'],
+ ['सही वर्तनी चुनिए',['सुगंधित','सुगन्धीत','सूगंधित'],'Book page 11.'],
+ ['सही वर्तनी चुनिए',['मौसम','मोसम','मौसाम'],'Book page 11.'],
+ ['सही वर्तनी चुनिए',['मतवाली','मतवालि','मत्वाली'],'Book page 11.'],
+ ['सही वर्तनी चुनिए',['तरकीब','तरकिब','तर्कीब'],'Book page 28.'],
+ ['सही वर्तनी चुनिए',['खज़ाना','खजना','ख़ज़ना'],'Book page 28.'],
+ ['सही वर्तनी चुनिए',['पत्थर','पथर','पत्थार'],'Book page 28.'],
+ ['सही वर्तनी चुनिए',['सुंदर','सुनदर','सूंदर'],'Book page 28.']
+]},
+{id:'write',c:'--wr',t:'K. लिखिए',sub:'Write on paper first, then open the model answer',type:'open',q:[
+ ['एक वाक्य में उत्तर: तेनालीराम ने पत्थरों से भरा संदूक कहाँ डाल दिया?','तेनालीराम ने पत्थरों से भरा संदूक कुएँ में डाल दिया।'],
+ ['एक वाक्य में उत्तर: चोर डरकर वहाँ से क्यों भाग गए?','चोर अपनी गलती समझ गए और डरकर वहाँ से भाग गए।'],
+ ['एक वाक्य में उत्तर: कविता में किस ऋतु के आगमन का वर्णन किया गया है?','कविता में वसंत ऋतु के आगमन का वर्णन किया गया है।'],
+ ['एक वाक्य में उत्तर: कोयल की मीठी बोली हमें क्या सीख देती है?','कोयल की मीठी बोली हमें सबसे प्यार और मिठास से बात करना सिखाती है।'],
+ ['चित्र 🐄: गाय के बारे में चार वाक्य लिखिए।','यह गाय है। गाय हमें दूध देती है। गाय का रंग काला और सफ़ेद है। गाय घास खाती है।'],
+ ['अनुच्छेद: "मोर" पर पाँच वाक्य लिखिए।','मोर हमारा राष्ट्रीय पक्षी है। यह बहुत सुंदर और रंग-बिरंगा पक्षी है। इसकी गर्दन लंबी और नीली होती है। आसमान में बादल छाने पर मोर नाचता है। मुझे मोर बहुत अच्छा लगता है।'],
+ ['वाक्य पूरा कीजिए (book page 23): चारों ओर ___ छाई हुई है।','चारों ओर हरियाली छाई हुई है।']
+]}
+];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pic=()=>'';
+const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');
+let st={};try{st=JSON.parse(localStorage.getItem('hinquiz')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('hinquiz',JSON.stringify(st))}catch(e){}};
+let items=[];
+function build(){items=[];let html='',qn=0;
+SECS.forEach(s=>{
+ html+=`<section class="band qs" id="${s.id}" style="--c:var(${s.c})"><div class="wrap"><div class="shead"><h2>${s.t}</h2><small>${s.sub}</small></div>${s.intro?`<div class="passage">${s.intro}</div>`:''}`;
+ s.q.forEach((q,i)=>{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});
+  if(s.type==='mcq'){const opts=s.order?s.order:(q[4]||s.fixed?q[1]:shuf(q[1]));
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-ans="${esc(q[1][0])}"><p><span class="n">${qn}.</span>${esc(q[0])}</p>${pic(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
+  else if(s.type==='num'){
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-num="${esc(q[1])}"><p><span class="n">${qn}.</span>${esc(q[0])}</p><div class="ans"><input type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
+  else{
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-open="1"><p><span class="n">${qn}.</span>${esc(q[0])}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn ghost" data-show="${key}">Show model answer</button></div><div class="model" hidden><b>Model answer:</b> ${esc(q[1])}${q[2]?pic(q[2]):''}<div class="act"><button class="btn" data-mark="ok">Got it right</button><button class="btn ghost" data-mark="no">Practise again</button></div></div></div>`}
+ });
+ html+=`</div></section>`;
+});
+document.getElementById('quiz').innerHTML=html;
+document.getElementById('nav').innerHTML=SECS.map(s=>`<a href="#${s.id}" style="color:var(${s.c})">${s.t.split('.')[0]}</a>`).join('');
+document.getElementById('grid').innerHTML=items.map(it=>`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${it.n}</a>`).join('');
+}
+build();
+function paint(){
+ let ok=0,done=0;items.forEach(it=>{const v=st[it.key];const p=document.querySelector(`[data-p="${it.key}"]`);p.className=v===1?'ok':v===0?'no':'';if(v!==undefined){done++;if(v===1)ok++}});
+ const pct=done?Math.round(ok/done*100):0;
+ document.getElementById('sScore').textContent=ok;document.getElementById('sDone').textContent=done+' / '+items.length;document.getElementById('sPct').textContent=pct+'%';
+ document.getElementById('barScore').textContent=ok+' right of '+done;
+ const r=document.getElementById('result');
+ if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?'Good work. Redo the coral squares once more.':'Nice try. Use the prep pack tools, then redo the coral squares.';r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}else r.innerHTML=`<p class="sub">${items.length-done} questions left. Squares fill in as he answers.</p>`;
+}
+function showMcq(box){const key=box.dataset.key,ans=box.dataset.ans,v=st[key];if(v===undefined)return;const picked=st[key+'_p'];
+ box.classList.add(v?'ok':'no');box.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;const o=b.dataset.o;if(o===picked)b.classList.add(v?'pick-ok':'pick-no');if(o===ans&&!v)b.classList.add('right')});
+ const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is: '+ans;box.querySelector('.why').hidden=false}
+function showNum(box){const key=box.dataset.key,v=st[key];if(v===undefined)return;const inp=box.querySelector('input');inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
+ box.classList.add(v?'ok':'no');const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is "'+box.dataset.num+'".';box.querySelector('.why').hidden=false}
+function showOpen(box){const key=box.dataset.key,v=st[key];if(st[key+'_w']!==undefined)box.querySelector('textarea').value=st[key+'_w'];if(st[key+'_s']){box.querySelector('.model').hidden=false;box.querySelector('[data-show]').hidden=true}if(v!==undefined){box.classList.add(v?'ok':'no');box.querySelectorAll('[data-mark]').forEach(b=>b.hidden=true);const m=box.querySelector('.model');if(!m.querySelector('.fb')){const f=document.createElement('div');f.className='fb '+(v?'ok':'no');f.textContent=v?'Marked right.':'Marked to practise again.';m.appendChild(f)}}}
+function restore(){document.querySelectorAll('.q[data-ans]').forEach(showMcq);document.querySelectorAll('.q[data-num]').forEach(showNum);document.querySelectorAll('.q[data-open]').forEach(showOpen);paint()}
+function checkNum(box){const key=box.dataset.key;if(st[key]!==undefined)return;const inp=box.querySelector('input'),val=inp.value.trim();
+ if(!val){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Type an answer first.';return}
+ st[key]=norm(val)===norm(box.dataset.num)?1:0;st[key+'_p']=val;save();showNum(box);paint()}
+const quiz=document.getElementById('quiz');
+quiz.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const box=b.closest('.q');
+ if(b.dataset.o!==undefined&&box.dataset.ans!==undefined){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===box.dataset.ans?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
+ else if(b.hasAttribute('data-checknum'))checkNum(box);
+ else if(b.dataset.show){st[b.dataset.show+'_s']=1;save();showOpen(box)}
+ else if(b.dataset.mark){st[box.dataset.key]=b.dataset.mark==='ok'?1:0;save();showOpen(box);paint()}
+});
+quiz.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){e.preventDefault();checkNum(e.target.closest('.q'))}});
+quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();build();restore();window.scrollTo(0,0)});
+restore();
+}
+</script>
+
+</body>
+</html>

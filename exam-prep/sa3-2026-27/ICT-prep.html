@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh ICT Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a 7-year-old and a parent sitting beside him
+   IDEA the chapter is a game, so the pack is the game: Tux, falling snowballs, igloos, a keypad and Enter
+   PICTURE a playable Tux screen at the top, then flip cards for the one-line answers, then two detective tools for missing numbers
+   COLOUR white ground, navy ink; ice blue for Tux and the game, blue for adding, pink for taking away, purple for the detective, green for right answers
+   TYPE Fredoka display + Nunito text, tabular numbers
+   LAYOUT laptop: game screen with the keypad on its right; phone: screen, then keypad below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);--tux:light-dark(#0b6e99,#4cc3ee);--add:light-dark(#2563eb,#6b9bff);--sub:light-dark(#d1366c,#f06292);--det:light-dark(#7c3aed,#a78bfa);--warn:light-dark(#c2410c,#fb923c);--ok:light-dark(#047857,#34d399);--red:light-dark(#dc2626,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:600}
+p{margin:.4em 0}
+.sub{color:var(--mute);margin:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}
+.pill b{font-family:Fredoka,sans-serif;font-size:26px;display:block;line-height:1.1;white-space:nowrap}
+.pill span{font-size:13.5px;color:var(--mute)}
+.shape{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.shape div{border-radius:14px;padding:10px 14px;background:var(--panel);border-left:6px solid var(--c)}
+.shape b{font-family:Fredoka,sans-serif;font-size:18px;display:block}
+.shape span{font-size:14px;color:var(--mute)}
+.chap{border-top:10px solid var(--c)}
+.chap h2{color:var(--c)}
+.kicker{font-family:Fredoka,sans-serif;font-size:15px;color:var(--mute);margin-bottom:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:18px}
+.tool{border:2px solid var(--c);border-radius:22px;padding:18px 20px;background:var(--bg)}
+.tool h3{color:var(--c)}
+.rules{display:grid;gap:10px}
+.rule{border-radius:16px;padding:12px 16px;background:var(--panel)}
+.rule b{color:var(--c)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg);border-top:8px solid var(--c)}
+.tile h3{color:var(--c)}
+.tile ul,.tile ol{margin:8px 0 0;padding-left:20px}
+.tile li{margin:3px 0}
+.src{font-size:13.5px;color:var(--mute);margin-top:8px}
+.tinted{background:var(--panel)}
+.tinted .tile,.tinted .tool{background:var(--bg)}
+.tinted .rule{background:var(--bg)}
+button{font:700 15px Nunito,sans-serif;border-radius:12px;padding:9px 14px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--add);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:14px;font-weight:700;color:var(--mute)}
+input[type=number]{font:700 20px Nunito,sans-serif;width:4.6em;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.note{min-height:3.2em;border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--c) 10%,var(--bg));margin-top:10px}
+/* ---------- game ---------- */
+.game{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;margin-top:16px;align-items:stretch}
+.screen{position:relative;height:clamp(300px,38vw,400px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 30% 20%,#2b3f8f 0%,#141d4a 45%,#070b22 100%);color:#fff;isolation:isolate}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 40%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 55%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 62%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 70%,#cde 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 48%,#fff 50%,transparent 51%);opacity:.8}
+.ground{position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(#dfe9f5,#b9cbe0)}
+.igloo{position:absolute;bottom:20px;width:64px;transform:translateX(-50%);transition:opacity .4s,filter .4s}
+.igloo.gone{filter:grayscale(1) brightness(.55);opacity:.7}
+.tuxp{position:absolute;bottom:14px;left:50%;width:54px;transform:translateX(-50%)}
+.ball{position:absolute;top:0;transform:translate(-50%,0);background:#fff;color:#14213d;border-radius:999px;padding:6px 14px;font:600 21px Fredoka,sans-serif;white-space:nowrap;box-shadow:0 0 0 4px rgba(255,255,255,.35),0 0 18px 6px rgba(160,200,255,.55);font-variant-numeric:tabular-nums}
+.ball.boom{animation:boom .45s ease-out forwards}
+@keyframes boom{to{transform:translate(-50%,0) scale(1.8);opacity:0;filter:blur(4px)}}
+.laser{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.laser line{stroke:#5ef2ff;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px #5ef2ff)}
+.hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;font:600 15px Fredoka,sans-serif;z-index:2}
+.hud span{background:rgba(0,0,0,.35);border-radius:999px;padding:3px 10px}
+.badge{position:absolute;z-index:3;width:24px;height:24px;border-radius:50%;background:#ffd34d;color:#14213d;font:700 14px Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:rgba(7,11,34,.62);z-index:4}
+.overlay h3{font-size:26px}
+.overlay p{margin:0;max-width:30em}
+.overlay button{background:#ffd34d;color:#14213d;border-color:#ffd34d}
+.pad{border-radius:20px;background:#1d2747;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative}
+.pad .disp{background:#0b1126;color:#fff;border-radius:12px;min-height:52px;display:flex;align-items:center;justify-content:center;font:600 30px Fredoka,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.keys button{background:#f6c9a0;color:#14213d;border:0;font:600 22px Fredoka,sans-serif;min-height:48px;border-radius:10px;padding:0}
+.keys button.del{background:#e25b5b;color:#fff;font-size:17px}
+.keys button.enter{grid-column:1/-1;background:#22a559;color:#fff;font-size:20px}
+.keys button:active{transform:translateY(1px)}
+.pad.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.msg{min-height:3em;border-radius:14px;padding:10px 14px;margin-top:10px;background:color-mix(in srgb,var(--tux) 10%,var(--bg));font-weight:700}
+.msg.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
+.msg.no{background:color-mix(in srgb,var(--red) 12%,var(--bg));color:var(--red)}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;padding:0;list-style:none}
+.legend li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px}
+.legend i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;background:#ffd34d;color:#14213d;font:700 13px Fredoka,sans-serif;display:flex;align-items:center;justify-content:center}
+/* menu */
+.menu{border-radius:18px;padding:14px;background:linear-gradient(135deg,#16224f,#2e4a8a);display:grid;gap:6px;margin-top:10px}
+.menu div{border-radius:8px;padding:6px 12px;background:rgba(255,255,255,.12);color:#e8eeff;font-weight:700;font-size:15px}
+.menu div.hi{background:#ffd34d;color:#14213d}
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:14px 16px;min-height:118px;border:2px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.card:focus-visible{outline:3px solid var(--tux);outline-offset:2px}
+.card small{font-size:12.5px;font-weight:800;color:var(--tux);text-transform:uppercase;letter-spacing:.04em}
+.card .qq{font-weight:700}
+.card .aa{font-family:Fredoka,sans-serif;font-size:20px;color:var(--ok);display:none}
+.card.open{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+.card.open .aa{display:block}
+.card .hint{font-size:13px;color:var(--mute)}
+.card.open .hint{display:none}
+/* doubles */
+.dbl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.dbl button{background:var(--bg);color:var(--ink);border:2px solid var(--add);font:600 17px Fredoka,sans-serif;padding:6px 4px;font-variant-numeric:tabular-nums}
+.dbl button.show{background:var(--add);color:#fff}
+/* number line */
+.nl{width:100%;height:auto;display:block;margin-top:10px}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(26px,3.4vw,34px);margin-top:8px;font-variant-numeric:tabular-nums}
+.big .q{color:var(--det)}
+/* family */
+.fam{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
+.fam svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.facts div{border-radius:12px;padding:8px 12px;background:var(--panel);font:600 21px Fredoka,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+.tinted .facts div{background:var(--panel)}
+/* traps, paper, plan, table */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.qx{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.qx .tag{font-size:13.5px;font-weight:700;color:var(--warn)}
+.qx p.a{color:var(--ok);font-weight:700}
+.paper{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin-top:16px;background:var(--bg)}
+.sec{padding:16px 20px;border-top:1.5px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h3{display:flex;justify-content:space-between;gap:10px}
+.sec h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);white-space:nowrap}
+.sec ol{margin:8px 0 0;padding-left:22px}
+.sec li{margin:10px 0}
+.wbox{display:inline-flex;gap:16px;flex-wrap:wrap;border:1.5px solid var(--ink);padding:4px 14px;border-radius:8px;margin-top:6px;font-weight:700}
+.ans{color:var(--ok);font-weight:700}
+.paper.hide .ans{visibility:hidden}
+.plan{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:auto 8.5em minmax(0,1fr);gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.plan li.exam{border-color:var(--tux);background:color-mix(in srgb,var(--tux) 10%,var(--bg))}
+.plan li.done .t{text-decoration:line-through;color:var(--mute)}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok)}
+.plan .d{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+table.tt{border-collapse:collapse;width:100%;margin-top:14px}
+.tt th,.tt td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+.tt th{font-size:14px;color:var(--mute)}
+.tt td.n{white-space:nowrap;font-weight:700}
+.foot{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.shape{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.keys button{min-height:50px}}
+@media(max-width:700px){.two,.why,.grid3{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.shape{grid-template-columns:repeat(2,minmax(0,1fr))}.plan li{grid-template-columns:auto minmax(0,1fr)}.plan .t{grid-column:2}.fam{grid-template-columns:110px minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tt{font-size:13.5px}.tt th,.tt td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1.5px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.igloo{width:50px}.tuxp{width:44px}.ball{font-size:18px;padding:5px 10px}.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<style>.allsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 Nunito,system-ui,sans-serif}.allsub a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent)}.allsub a:hover{border-color:var(--ink)}</style>
+<nav class="allsub"><a href="./">&larr; All subjects</a><a href="ICT-quiz.html">ICT Quiz &rarr;</a></nav>
+
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>ICT: Tux Math, the World of Numbers</h1>
+      <p class="sub">Ayansh, Grade 2 ICT, Assessment 3. Built from the book (Chapter 6, pages 26 to 43) and the school's two practice papers of 30 Nov.</p>
+    </div>
+    <div class="count">
+      <div class="pill"><b>Fri 11 Dec</b><span>ICT exam, 8:45 am</span></div>
+      <div class="pill"><b id="days">4 days</b><span>to go</span></div>
+      <div class="pill"><b>10 marks</b><span>about 20 minutes</span></div>
+    </div>
+  </div>
+  <div class="shape" aria-label="How the practice papers are set out">
+    <div style="--c:var(--add)"><b>Q1 Circle, 2 marks</b><span>Two sums with 4 choices, like 8 + 7 or 12 − ? = 5</span></div>
+    <div style="--c:var(--tux)"><b>Q2 Fill in, 2 marks</b><span>Words from a box: laser, penguin, sky, adding and subtracting</span></div>
+    <div style="--c:var(--det)"><b>Q3 Tick, 2 marks</b><span>What happens in the game, which key, which is a double</span></div>
+    <div style="--c:var(--sub)"><b>Q4 True or false, 2 marks</b><span>About the laser, the igloo, subtraction, speed</span></div>
+    <div style="--c:var(--warn)"><b>Q5 Read and answer, 2 marks</b><span>One line about the game and one subtraction sentence</span></div>
+  </div>
+</div></section>
+
+<!-- GAME -->
+<section class="band chap tinted" style="--c:var(--tux)"><div class="wrap">
+  <div class="kicker">Book pages 26 to 29, 39 and 40</div>
+  <h2>Play it like Tux</h2>
+  <p class="sub">This works like the real game in the book. A snowball with a sum falls from the sky. Type the answer on the keypad and press Enter. Right answer: Tux's laser destroys the snowball. Wrong or too slow: the snowball hits an igloo.</p>
+  <div class="row" style="margin-top:14px" id="modes" role="group" aria-label="Game type">
+    <span class="lbl">Game:</span>
+    <button class="ghost" data-m="add" aria-pressed="true">Additions</button>
+    <button class="ghost" data-m="sub" aria-pressed="false">Subtractions</button>
+    <button class="ghost" data-m="miss" aria-pressed="false">Missing numbers</button>
+    <button class="ghost" data-m="mix" aria-pressed="false">Mixed, 0 to 20</button>
+  </div>
+  <div class="row" style="margin-top:8px" id="speeds" role="group" aria-label="Speed">
+    <span class="lbl">Speed:</span>
+    <button class="ghost" data-s="14" aria-pressed="true">Slow</button>
+    <button class="ghost" data-s="9" aria-pressed="false">Normal</button>
+    <button class="ghost" data-s="6" aria-pressed="false">Fast</button>
+  </div>
+  <div class="game">
+    <div class="screen" id="screen" aria-label="Game screen">
+      <div class="stars"></div>
+      <div class="hud"><span id="hSaved">Destroyed 0</span><span id="hLeft">Igloos 4</span></div>
+      <span class="badge" style="top:46px;left:12px">1</span>
+      <div class="ground"></div>
+      <div id="igloos"></div>
+      <svg class="tuxp" viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="40" rx="20" ry="26" fill="#111"/><ellipse cx="30" cy="45" rx="13" ry="19" fill="#fff"/><circle cx="24" cy="24" r="4" fill="#fff"/><circle cx="36" cy="24" r="4" fill="#fff"/><circle cx="25" cy="25" r="2" fill="#111"/><circle cx="35" cy="25" r="2" fill="#111"/><path d="M25 31 L35 31 L30 37 Z" fill="#f4a21b"/><ellipse cx="21" cy="66" rx="7" ry="3.5" fill="#f4a21b"/><ellipse cx="39" cy="66" rx="7" ry="3.5" fill="#f4a21b"/></svg>
+      <span class="badge" style="bottom:70px;left:calc(50% + 26px)">3</span>
+      <span class="badge" style="bottom:72px;left:calc(10% + 22px)">2</span>
+      <svg class="laser" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line id="beam" x1="50" y1="86" x2="50" y2="86" vector-effect="non-scaling-stroke" visibility="hidden"/></svg>
+      <div class="ball" id="ball" hidden></div>
+      <div class="overlay" id="over"><h3>Help Tux save the igloos!</h3><p>Choose a game and a speed, then press Start. You can use the keypad or your computer's number keys and Enter.</p><button id="start">Start</button></div>
+    </div>
+    <div class="pad" id="pad">
+      <span class="badge" style="top:-8px;right:-6px">4</span>
+      <div class="disp" id="disp" aria-live="polite" aria-label="Your answer">&nbsp;</div>
+      <div class="keys" id="keys">
+        <button>7</button><button>8</button><button>9</button>
+        <button>4</button><button>5</button><button>6</button>
+        <button>1</button><button>2</button><button>3</button>
+        <button class="del" data-k="del" aria-label="Delete">Del</button><button>0</button><button class="del" data-k="stop" aria-label="Stop the game">Stop</button>
+        <button class="enter" data-k="enter">Enter</button>
+      </div>
+    </div>
+  </div>
+  <div class="msg" id="msg" aria-live="polite">Press Start to play.</div>
+  <ul class="legend" aria-label="What the numbers on the screen show (book page 28)">
+    <li><i>1</i>Sums falling from the sky</li>
+    <li><i>2</i>Igloos that need to be saved</li>
+    <li><i>3</i>Tux the penguin</li>
+    <li><i>4</i>Number keypad to type answers</li>
+  </ul>
+
+  <div class="grid3">
+    <div class="tile">
+      <h3>How to play (book page 29)</h3>
+      <ol>
+        <li>Read the sum falling from the sky, like 3 + 3.</li>
+        <li>Think of the answer in your head.</li>
+        <li>Type the answer on the number keys (type 6) and press <b>Enter</b>.</li>
+        <li>Watch Tux's laser destroy the snowball!</li>
+      </ol>
+    </div>
+    <div class="tile">
+      <h3>What happens</h3>
+      <ul>
+        <li><b>Correct answer:</b> Tux shoots a laser to destroy the math snowball.</li>
+        <li><b>Wrong answer or too slow:</b> the snowball hits the igloo.</li>
+        <li>Save the igloos by answering quickly <b>and</b> correctly.</li>
+      </ul>
+    </div>
+    <div class="tile">
+      <h3>Myth or reality? (page 39)</h3>
+      <p><b>Myth:</b> to win, just smash the number keys as fast as you can.</p>
+      <p><b>Reality:</b> a wrong answer means the laser won't fire, and the snowball comes closer. Getting the right answer is the skill. Speed is only the bonus.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- MEET TUX -->
+<section class="band chap" style="--c:var(--tux)"><div class="wrap">
+  <div class="kicker">Book pages 26 to 28</div>
+  <h2>Meet Tux: say it in one line</h2>
+  <p class="sub">The fill-in, tick and true-or-false questions all come from these facts. Ask Ayansh the question on each card, let him answer, then tap the card to check.</p>
+  <div class="two">
+    <div>
+      <div class="cards" id="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      <div class="row" style="margin-top:12px"><button class="ghost" id="flipAll">Open all cards</button></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>The story.</b> Tux is a brave and friendly penguin who lives in a snowy land. Numbers fall from the sky, and they are maths problems. Ayansh's job is to help Tux solve them before they hit the igloos.</div>
+      <div class="rule"><b>Starting a game.</b> Open the Tux Math window and you see the main menu. Click <b>Additions</b> or <b>Subtractions</b>, then choose a game from the list.
+        <div class="menu" aria-label="The Tux Math main menu">
+          <div class="hi">+ Additions</div><div class="hi">− Subtractions</div><div>× Multiplications</div><div>÷ Divisions</div><div>Relative numbers</div><div>Options</div><div>Help and information</div>
+        </div>
+      </div>
+      <div class="rule"><b>Missing number games.</b> Additions, then "Add with missing numbers". Subtractions, then "Subtract with missing numbers". The "?" or empty box is the number to find.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ADD AND SUBTRACT -->
+<section class="band chap tinted" style="--c:var(--add)"><div class="wrap">
+  <div class="kicker">Book pages 28 to 33</div>
+  <h2>Add and take away, fast and right</h2>
+  <p class="sub">The papers ask sums up to 20, like 8 + 7, 7 + 9 and 13 − 5. The book's tips make them quicker.</p>
+  <div class="grid3">
+    <div class="tile">
+      <h3>Tip 1: easiest first</h3>
+      <p>Solve the easy snowballs first: adding 1, 2 or 10.</p>
+      <p>14 + 1 = 15 &nbsp; 9 + 2 = 11 &nbsp; 5 + 10 = 15</p>
+      <p class="src">Real world: when you have a pile of homework, finish the quick pages first so you have time for the hard one.</p>
+    </div>
+    <div class="tile">
+      <h3>Tip 2: remember your doubles</h3>
+      <p>A double is the same number added twice, like 6 + 6 = 12. So 5 + 3 is <b>not</b> a double. Tap each to check.</p>
+      <div class="dbl" id="dbl"></div>
+      <p class="src">Real world: 2 hands with 5 fingers each, 5 + 5 = 10.</p>
+    </div>
+    <div class="tile" style="--c:var(--sub)">
+      <h3>Taking away</h3>
+      <p>Subtraction means taking away numbers to make a smaller number. We use the "−" sign.</p>
+      <p>For 7 − 2, think: "What is left when you take 2 away from 7?" Type 5.</p>
+      <p class="src">Real world (book page 32): you buy something for ₹8 and pay with a ₹10 note. The shopkeeper gives back ₹10 − ₹8 = ₹2 change.</p>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="tile" style="--c:var(--warn)">
+      <h3>Old game, same skill</h3>
+      <p>In Gitti (five stones), your grandparents tossed one pebble up and scooped the others in groups like 2 + 2 or 3 + 1 before it fell. Quick maths in the head, just like Tux.</p>
+    </div>
+    <div class="tile" style="--c:var(--ok)">
+      <h3>Counting saves paper</h3>
+      <p>The class has 20 sheets of drawing paper. 6 are used. 20 − 6 = 14 are left. Using only what we need saves trees.</p>
+    </div>
+    <div class="tile" style="--c:var(--sub)">
+      <h3>Snowball word problem</h3>
+      <p>13 snowballs are rolling towards Tux's igloo. The laser destroys 5. How many are left?</p>
+      <p><b>13 − 5 = 8</b>. Always write the full sentence, not only 8 (practice paper 1).</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- DETECTIVE -->
+<section class="band chap" style="--c:var(--det)"><div class="wrap">
+  <div class="kicker">Book pages 33 to 38</div>
+  <h2>Maths detective: find the missing number</h2>
+  <p class="sub">The papers ask 12 − ? = 5 and 12 − ? = 8. The book gives four ways to crack it. Addition and subtraction are best friends: if you know 8 + 5 = 13, you also know 13 − 5 = 8 and 13 − 8 = 5.</p>
+  <div class="two">
+    <div class="tool">
+      <h3>Count on the number line</h3>
+      <div class="row" id="nlp" style="margin-top:10px"></div>
+      <div class="big" id="nlq"></div>
+      <svg class="nl" id="nl" viewBox="0 0 640 120" role="img" aria-label="Number line"></svg>
+      <div class="row" style="margin-top:8px"><button id="nlgo">Count the hops</button></div>
+      <div class="note" id="nln"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>1. Count up.</b> 3 + ? = 7. Start at 3 and count up to 7: "4, 5, 6, 7". You counted 4 numbers, so ? = 4.</div>
+      <div class="rule"><b>2. Use your fingers.</b> 6 + ? = 10. Hold up 6 fingers, then count more fingers until you reach 10. You added 4 more, so ? = 4.</div>
+      <div class="rule"><b>3. Count backwards.</b> 8 − ? = 5. Start at 8 and count back to 5: "7, 6, 5". You counted back 3, so ? = 3.</div>
+      <div class="rule"><b>4. Think addition.</b> 9 − ? = 6. Think "6 plus what equals 9?" 6 + 3 = 9, so ? = 3. This is the fastest way for hard ones like 18 − 9: think 9 + 9 = 18.</div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="tool">
+      <h3>Number family maker</h3>
+      <p class="exp" style="margin:4px 0 0;color:var(--mute)">Three numbers make four facts. Pick a family or type two numbers.</p>
+      <div class="row" id="famp" style="margin-top:10px"></div>
+      <div class="row" style="margin-top:8px"><input type="number" id="fa" min="0" max="20" value="8" aria-label="First number"><span class="lbl">and</span><input type="number" id="fb" min="0" max="20" value="6" aria-label="Second number"></div>
+      <div class="fam"><svg id="tri" viewBox="0 0 150 130" role="img" aria-label="Number family triangle"></svg><div class="facts" id="facts"></div></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Check with subtraction.</b> Practice paper 2: a snowball says 8 + 6 = 14. To check, start with the big number and take one part away: 14 − 6 = 8. If you get back the other part, the sum was right.</div>
+      <div class="rule"><b>The big number goes first</b> in a take-away fact. 6 − 14 is not a fact Ayansh can use; 14 − 6 is.</div>
+      <div class="rule"><b>Real world.</b> 5 red crayons and 7 blue crayons make 12. If 7 blue ones are lent to a friend, 12 − 7 = 5 are left.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Watch out: the traps</h2>
+  <p class="sub">Each of these is a real question from the school papers. The trick is in the green line.</p>
+  <div class="why" id="traps"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Mock paper (10 marks, 20 minutes)</h2>
+  <p class="sub">New questions in the school-paper pattern, using only what the book and papers teach. Let Ayansh write on paper first, then show the answers and mark it together.</p>
+  <div class="row" style="margin-top:14px"><button id="toggle">Show answers</button></div>
+  <div class="paper hide" id="paper">
+    <div class="sec"><h3>1. Circle the correct answer <small>2 marks</small></h3><ol type="a">
+      <li>9 + 6 = ? &nbsp; (14, 15, 16, 13) &nbsp;<span class="ans">15</span></li>
+      <li>14 − ? = 9 &nbsp; (4, 5, 6, 7) &nbsp;<span class="ans">5</span></li>
+    </ol></div>
+    <div class="sec"><h3>2. Fill in the blanks <small>2 marks</small></h3>
+      <div class="wbox"><span>igloo</span><span>Enter</span><span>Additions</span></div><ol type="a">
+      <li>After typing the answer on the keypad, press the ________ key. <span class="ans">Enter</span></li>
+      <li>If Tux does not stop a snowball, it hits the ________. <span class="ans">igloo</span></li>
+    </ol></div>
+    <div class="sec"><h3>3. Tick the correct answer <small>2 marks</small></h3><ol type="a">
+      <li>To play an adding game, click on: &nbsp;☐ Additions &nbsp;☐ Options <span class="ans">✓ Additions</span></li>
+      <li>Which of these is a double? &nbsp;☐ 7 + 4 &nbsp;☐ 7 + 7 <span class="ans">✓ 7 + 7</span></li>
+    </ol></div>
+    <div class="sec"><h3>4. Write true or false <small>2 marks</small></h3><ol type="a">
+      <li>Tux lives in a hot desert. <span class="ans">False. He lives in a snowy land.</span></li>
+      <li>We use the "−" sign when we subtract. <span class="ans">True</span></li>
+    </ol></div>
+    <div class="sec"><h3>5. Read and answer <small>2 marks</small></h3><ol type="a">
+      <li>How can you help Tux save the igloo? <span class="ans">Give the correct answer quickly, so Tux's laser destroys the snowball.</span></li>
+      <li>16 snowballs fall from the sky. Tux's laser destroys 9 of them. How many are left? Write the subtraction sentence and solve it. <span class="ans">16 − 9 = 7</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Study plan, 7 to 11 December</h2>
+  <p class="sub">About 15 minutes a day, before the Maths plan. Tick a day when it is done (ticks are saved on this device only).</p>
+  <ol class="plan" id="plan"></ol>
+  <p class="foot">Book: Argus, ICT, Chapter 6 "Tux Math: The World of Numbers" (Flipbook). School papers: Message Center, Subject Group, ICT, Files tab (Gr2ICTSA3PP1 and PP2, QP and AK, 30 Nov).</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Whole SA3 timetable and syllabus</h2>
+  <p class="sub">Each paper is out of 20 marks, except ICT (10). Exams run 8:45 to 9:30 am.</p>
+  <div class="scroll"><table class="tt stack">
+    <thead><tr><th>Date</th><th>Subject</th><th>Portion</th></tr></thead>
+    <tbody>
+      <tr><td class="n" data-l="Date">Fri 11 Dec</td><td data-l="Subject"><b>ICT</b></td><td data-l="Portion">Tux Math: The World of Numbers</td></tr>
+      <tr><td class="n" data-l="Date">Mon 14 Dec</td><td data-l="Subject">EVS</td><td data-l="Portion">Seasons and Lifestyle</td></tr>
+      <tr><td class="n" data-l="Date">Tue 15 Dec</td><td data-l="Subject">English</td><td data-l="Portion">Prose: The Wonderful Toymaker. Grammar: masculine and feminine nouns, past and present tense, capital letters and question marks, irregular verbs, possessive pronouns, prepositions, conjunctions (and, but, or), comprehension or picture composition</td></tr>
+      <tr><td class="n" data-l="Date">Wed 16 Dec</td><td data-l="Subject">Math</td><td data-l="Portion">Subtraction of 3-digit numbers; multiplication (tables of 2, 3, 4, 5, 6, 10, multiplying by 0); time (half past, a.m. and p.m., duration, calendar)</td></tr>
+      <tr><td class="n" data-l="Date">Thu 17 Dec</td><td data-l="Subject">Hindi</td><td data-l="Portion">कविता: कोयल; एक जैसे शब्द (पर्यायवाची); गिनती; कहानी: तेनालीराम की चतुराई; कौन, कैसा, कितना; चित्र वर्णन; अनुच्छेद लेखन</td></tr>
+      <tr><td class="n" data-l="Date">Fri 18 Dec</td><td data-l="Subject">Marathi</td><td data-l="Portion">मात्रा: ऐ, ओ, औ, अं; भाज्या: पालेभाज्या, फळभाज्या (home worksheet)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+/* ---------- game ---------- */
+const IGX=[10,28,72,90];
+const iglooSVG='<svg viewBox="0 0 70 44" aria-hidden="true"><path d="M3 42 A32 32 0 0 1 67 42 Z" fill="#f4f8ff" stroke="#7aa0c8" stroke-width="2"/><path d="M12 30 H58 M7 38 H63 M20 22 H50 M25 22 V30 M45 22 V30 M18 30 V38 M35 30 V38 M52 30 V38" stroke="#9bb8d8" stroke-width="1.5" fill="none"/><path d="M27 42 V34 A8 8 0 0 1 43 34 V42 Z" fill="#33415c"/></svg>';
+$('igloos').innerHTML=IGX.map((x,i)=>`<div class="igloo" id="ig${i}" style="left:${x}%">${iglooSVG}</div>`).join('');
+const G={mode:'add',speed:14,run:false,alive:[1,1,1,1],saved:0,cur:null,typed:'',t0:0,raf:0,busy:false};
+const ball=$('ball'),screen=$('screen'),beam=$('beam'),disp=$('disp'),msg=$('msg');
+function problem(m){
+ if(m==='mix')m=Math.random()<.5?'add':'sub';
+ if(m==='add'){const a=R(1,10),b=R(1,10);return{t:`${a} + ${b}`,a:a+b}}
+ if(m==='sub'){const a=R(4,18),b=R(1,Math.min(9,a-1));return{t:`${a} − ${b}`,a:a-b}}
+ const a=R(2,9),b=R(1,9),k=R(0,2);
+ if(k===0)return{t:`${a} + ? = ${a+b}`,a:b};
+ if(k===1)return{t:`? + ${b} = ${a+b}`,a:a};
+ return{t:`${a+b} − ? = ${a}`,a:b};
+}
+function say(t,c){msg.textContent=t;msg.className='msg'+(c?' '+c:'')}
+function hud(){$('hSaved').textContent='Destroyed '+G.saved;$('hLeft').textContent='Igloos '+G.alive.reduce((s,v)=>s+v,0)}
+function show(){disp.textContent=G.typed||' '}
+function spawn(){
+ const live=G.alive.map((v,i)=>v?i:-1).filter(i=>i>=0);
+ if(!live.length){end();return}
+ const ig=live[R(0,live.length-1)],p=problem(G.mode);
+ G.cur={...p,ig};G.typed='';show();G.busy=false;
+ ball.textContent=p.t;ball.className='ball';ball.hidden=false;ball.style.left=IGX[ig]+'%';ball.style.top='34px';
+ G.t0=performance.now();cancelAnimationFrame(G.raf);G.raf=requestAnimationFrame(step);
+}
+function bottomY(){return screen.clientHeight-62-ball.offsetHeight-30}
+function step(now){
+ if(!G.run||G.busy)return;
+ const p=(now-G.t0)/(G.speed*1000),y=34+p*(bottomY()-34);
+ ball.style.top=y+'px';
+ if(p>=1){hit();return}
+ G.raf=requestAnimationFrame(step);
+}
+function hit(){
+ G.busy=true;const c=G.cur;G.alive[c.ig]=0;$('ig'+c.ig).classList.add('gone');ball.hidden=true;hud();
+ say(`Too slow or not right: the snowball hit the igloo. ${c.t.includes('?')?'The missing number was':'The answer was'} ${c.a}.`,'no');
+ setTimeout(()=>{if(G.run)spawn()},1600);
+}
+function enter(){
+ if(!G.run||G.busy||!G.cur)return;
+ if(G.typed===''){say('Type the answer on the keypad first, then press Enter.');return}
+ if(+G.typed===G.cur.a){
+  G.busy=true;G.saved++;hud();
+  const r=screen.getBoundingClientRect(),b=ball.getBoundingClientRect();
+  beam.setAttribute('x2',((b.left+b.width/2-r.left)/r.width*100).toFixed(1));beam.setAttribute('y2',((b.top+b.height/2-r.top)/r.height*100).toFixed(1));
+  beam.setAttribute('visibility','visible');ball.classList.add('boom');
+  say(`Correct! ${G.cur.t.replace('?',G.typed)}${G.cur.t.includes('=')?'':' = '+G.cur.a}. Tux's laser destroyed the snowball.`,'ok');
+  setTimeout(()=>{beam.setAttribute('visibility','hidden');ball.hidden=true},450);
+  setTimeout(()=>{if(G.run)spawn()},1100);
+ }else{
+  say(`${G.typed} is not right, so the laser won't fire. The snowball is still falling. Try again!`,'no');
+  G.typed='';show();$('pad').classList.remove('shake');void $('pad').offsetWidth;$('pad').classList.add('shake');
+ }
+}
+function key(k){
+ if(k==='stop'){stop('Game stopped.');return}
+ if(!G.run){if(k==='enter')start();return}
+ if(k==='del'){G.typed=G.typed.slice(0,-1);show();return}
+ if(k==='enter'){enter();return}
+ if(G.typed.length<2){G.typed+=k;show()}
+}
+function start(){
+ G.run=true;G.alive=[1,1,1,1];G.saved=0;document.querySelectorAll('.igloo').forEach(e=>e.classList.remove('gone'));hud();
+ $('over').hidden=true;say('Go! Read the sum, type the answer, press Enter.');spawn();
+}
+function stop(t){
+ G.run=false;cancelAnimationFrame(G.raf);ball.hidden=true;G.typed='';show();
+ const o=$('over');o.hidden=false;o.innerHTML=`<h3>${t}</h3><p>Tux destroyed ${G.saved} snowball${G.saved===1?'':'s'}. Igloos left: ${G.alive.reduce((s,v)=>s+v,0)}.</p><button id="start">Play again</button>`;
+ $('start').onclick=start;
+}
+function end(){stop('All the igloos were hit!')}
+$('start').onclick=start;
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;key(b.dataset.k||b.textContent.trim())});
+document.addEventListener('keydown',e=>{
+ if(!G.run||e.target.matches('input,textarea'))return;
+ if(/^[0-9]$/.test(e.key)){key(e.key);e.preventDefault()}
+ else if(e.key==='Enter'){key('enter');e.preventDefault()}
+ else if(e.key==='Backspace'){key('del');e.preventDefault()}
+});
+function group(id,attr,fn){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
+group('modes','m',m=>{G.mode=m;if(G.run)stop('New game chosen.')});
+group('speeds','s',s=>{G.speed=+s});
+
+/* ---------- flip cards ---------- */
+const C=[
+ ['Fill in','Tux is a brave and friendly ________.','penguin'],
+ ['Fill in','Tux lives in a ________ land.','snowy'],
+ ['Fill in','In Tux Math, snowballs fall from the ________.','sky'],
+ ['Fill in','A correct answer makes Tux shoot a ________ to destroy the snowball.','laser'],
+ ['Fill in','Tux helps us practise ________ numbers in a fun way.','adding and subtracting'],
+ ['Tick','Which key do you press after typing the answer?','Enter (not Options)'],
+ ['Tick','What happens if you type a wrong answer or take too long?','The snowball hits the igloo'],
+ ['Tick','What happens when we give the correct answer?','Tux shoots a laser (he does not sleep)'],
+ ['Answer','What happens when Tux shoots a laser?','Tux destroys the snowball with a laser.'],
+ ['Answer','What happens when we give a wrong answer?','A wrong answer may allow the snowball to hit the igloo.'],
+ ['Answer','Where do you type the answer?','On the number keypad'],
+ ['Answer','What do you need to save in the game?','The igloos']
+];
+const cards=$('cards');
+cards.innerHTML=C.map((c,i)=>`<button class="card" aria-expanded="false" data-i="${i}"><small>${c[0]}</small><span class="qq">${esc(c[1])}</span><span class="aa">${esc(c[2])}</span><span class="hint">Tap to check</span></button>`).join('');
+cards.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+$('flipAll').addEventListener('click',e=>{const all=[...cards.children],open=!all.every(c=>c.classList.contains('open'));all.forEach(c=>{c.classList.toggle('open',open);c.setAttribute('aria-expanded',open)});e.currentTarget.textContent=open?'Close all cards':'Open all cards'});
+
+/* ---------- doubles ---------- */
+$('dbl').innerHTML=Array.from({length:10},(_,i)=>`<button data-n="${i+1}">${i+1} + ${i+1}</button>`).join('');
+$('dbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,s=b.classList.toggle('show');b.textContent=s?`${n} + ${n} = ${2*n}`:`${n} + ${n}`});
+
+/* ---------- number line ---------- */
+const NP=[['add',3,7],['add',6,10],['add',7,13],['sub',8,5],['sub',12,5],['sub',12,8],['sub',9,4]];
+let nlc=NP[0],timer=0;
+$('nlp').innerHTML=NP.map((p,i)=>`<button class="ghost" data-i="${i}" aria-pressed="${i===0}">${p[0]==='add'?`${p[1]} + ? = ${p[2]}`:`${p[1]} − ? = ${p[2]}`}</button>`).join('');
+let s0=0,s1=20;const X=n=>20+(n-s0)*600/(s1-s0);
+function drawNL(hops){
+ const [k,a,c]=nlc,lo=Math.min(a,c),hi=Math.max(a,c);s0=Math.max(0,lo-2);s1=Math.min(20,Math.max(hi+2,s0+10));let s=`<line x1="10" y1="90" x2="630" y2="90" stroke="currentColor" stroke-width="2"/>`;
+ for(let n=s0;n<=s1;n++){const hl=n>=lo&&n<=hi;s+=`<line x1="${X(n)}" y1="84" x2="${X(n)}" y2="96" stroke="currentColor" stroke-width="2"/><text x="${X(n)}" y="117" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="${hl?700:500}" fill="${hl?'var(--det)':'currentColor'}">${n}</text>`}
+ s+=`<circle cx="${X(a)}" cy="90" r="7" fill="var(--det)"/>`;
+ const dir=k==='add'?1:-1;
+ for(let i=0;i<hops;i++){const f=a+dir*i,t=f+dir;s+=`<path d="M${X(f)} 86 Q${(X(f)+X(t))/2} 50 ${X(t)} 86" fill="none" stroke="${k==='add'?'var(--add)':'var(--sub)'}" stroke-width="3"/><text x="${(X(f)+X(t))/2}" y="58" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="currentColor">${i+1}</text>`}
+ if(hops===Math.abs(c-a))s+=`<circle cx="${X(c)}" cy="90" r="7" fill="var(--ok)"/>`;
+ $('nl').innerHTML=s;
+}
+function setNL(){
+ clearTimeout(timer);const [k,a,c]=nlc,ans=Math.abs(c-a);
+ $('nlq').innerHTML=k==='add'?`${a} + <span class="q">?</span> = ${c}`:`${a} − <span class="q">?</span> = ${c}`;
+ $('nln').textContent=k==='add'?`Start at ${a}. Count up until you reach ${c}. How many hops?`:`Start at ${a}. Count back until you reach ${c}. How many hops?`;
+ drawNL(0);
+}
+$('nlp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('nlp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));nlc=NP[+b.dataset.i];setNL()});
+$('nlgo').addEventListener('click',()=>{
+ clearTimeout(timer);const [k,a,c]=nlc,n=Math.abs(c-a),dir=k==='add'?1:-1,said=[];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const go=i=>{drawNL(i);if(i>0)said.push(a+dir*i);$('nln').textContent=i<n?`Counting: ${said.join(', ')}${said.length?'…':''}`:`"${said.join(', ')}". That is ${n} hops, so ? = ${n}. Check: ${k==='add'?`${a} + ${n} = ${c}`:`${a} − ${n} = ${c}`}.`;if(i<n)timer=setTimeout(()=>go(i+1),reduce?0:550)};
+ if(reduce){for(let i=1;i<=n;i++)said.push(a+dir*i);drawNL(n);$('nln').textContent=`"${said.join(', ')}". That is ${n} hops, so ? = ${n}. Check: ${k==='add'?`${a} + ${n} = ${c}`:`${a} − ${n} = ${c}`}.`}else go(0);
+});
+setNL();
+
+/* ---------- number family ---------- */
+const FP=[[8,6],[8,5],[9,4],[5,7],[10,5],[20,4]];
+$('famp').innerHTML=FP.map(p=>`<button class="ghost" data-a="${p[0]}" data-b="${p[1]}">${p[0]}, ${p[1]}, ${p[0]+p[1]}</button>`).join('');
+$('famp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fa').value=b.dataset.a;$('fb').value=b.dataset.b;fam()});
+function fam(){
+ let a=Math.round(+$('fa').value),b=Math.round(+$('fb').value);
+ if(!(a>=0&&a<=20&&b>=0&&b<=20)){$('facts').innerHTML='<div style="grid-column:1/-1;font-size:16px">Use numbers from 0 to 20.</div>';$('tri').innerHTML='';return}
+ const s=a+b;
+ $('tri').innerHTML=`<path d="M75 8 L142 122 L8 122 Z" fill="color-mix(in srgb,var(--det) 12%,transparent)" stroke="var(--det)" stroke-width="3" stroke-linejoin="round"/><circle cx="75" cy="40" r="21" fill="var(--det)"/><text x="75" y="48" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="600" fill="#fff">${s}</text><circle cx="38" cy="100" r="18" fill="var(--bg)" stroke="var(--det)" stroke-width="2"/><text x="38" y="107" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="19" font-weight="600" fill="currentColor">${a}</text><circle cx="112" cy="100" r="18" fill="var(--bg)" stroke="var(--det)" stroke-width="2"/><text x="112" y="107" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="19" font-weight="600" fill="currentColor">${b}</text>`;
+ const F=[`${a} + ${b} = ${s}`,`${b} + ${a} = ${s}`,`${s} − ${b} = ${a}`,`${s} − ${a} = ${b}`];
+ $('facts').innerHTML=(a===b?[F[0],F[2]]:F).map(f=>`<div>${f}</div>`).join('');
+}
+$('fa').addEventListener('input',fam);$('fb').addEventListener('input',fam);fam();
+
+/* ---------- traps ---------- */
+const T=[
+ ['Practice paper 1, Q3','Tick: what happens if you type a wrong answer or take too long? "Tux wins the game" or "Snowball hits the igloo"?','Snowball hits the igloo. Tux only wins snowballs you answer correctly.'],
+ ['Practice paper 1, Q3','Tick: which key do you press after typing the answer? "Enter" or "Options"?','Enter. Options is a menu item, not the answer key.'],
+ ['Practice paper 1, Q4','True or false: pressing number keys quickly is enough to win, even if the answer is wrong.','False. The laser only fires for a right answer. Speed is just the bonus.'],
+ ['Practice paper 2, Q4','True or false: wrong answers help save the igloo.','False. Wrong answers let the snowball hit the igloo.'],
+ ['Practice paper 2, Q3','Tick the double: 5 + 3 or 6 + 6?','6 + 6. A double adds the same number twice.'],
+ ['Practice paper 1, Q1','12 − ? = 5. Choices 6, 8, 7, 5.','7. Think "5 + what = 12?" Do not pick 5 just because it is in the sum.'],
+ ['Practice paper 1, Q5','13 snowballs, the laser destroys 5. Write the subtraction sentence.','13 − 5 = 8. Write the whole sentence, not only "8".'],
+ ['Practice paper 2, Q5','A snowball says 8 + 6 = 14. Write a subtraction fact to check it.','14 − 6 = 8 (or 14 − 8 = 6). The big number, 14, comes first.']
+];
+$('traps').innerHTML=T.map(t=>`<div class="qx"><div class="tag">${t[0]}</div><p>${esc(t[1])}</p><p class="a">${esc(t[2])}</p></div>`).join('');
+
+/* ---------- mock paper ---------- */
+const paper=$('paper'),tg=$('toggle');
+tg.addEventListener('click',()=>{const h=paper.classList.toggle('hide');tg.textContent=h?'Show answers':'Hide answers'});
+
+/* ---------- plan ---------- */
+const P=[
+ ['Mon 7 Dec','Meet Tux: open each card and say the answer aloud. Play "Additions" on Slow until 10 snowballs are destroyed.'],
+ ['Tue 8 Dec','Doubles and "easiest first". Play "Subtractions". Quiz sections A to D.'],
+ ['Wed 9 Dec','Maths detective: the number line and number family tools. Play "Missing numbers". Quiz sections E to G.'],
+ ['Thu 10 Dec','Mock paper on this page in 20 minutes, then mark it. Read the traps. Quiz sections H and I, then redo the coral squares.'],
+ ['Fri 11 Dec','ICT exam, 8:45 am. At breakfast, 5 minutes of the flip cards only.',1]
+];
+let done={};try{done=JSON.parse(localStorage.getItem('ictplan')||'{}')}catch(e){}
+const pl=$('plan');
+pl.innerHTML=P.map((p,i)=>`<li class="${p[2]?'exam':''}${done[i]?' done':''}"><input type="checkbox" id="p${i}" ${done[i]?'checked':''} aria-label="Done: ${p[0]}"><label class="d" for="p${i}">${p[0]}</label><span class="t">${esc(p[1])}</span></li>`).join('');
+pl.addEventListener('change',e=>{const i=+e.target.id.slice(1);done[i]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);try{localStorage.setItem('ictplan',JSON.stringify(done))}catch(err){}});
+const exam=new Date(2026,11,11),now=new Date();now.setHours(0,0,0,0);const d=Math.round((exam-now)/864e5);
+$('days').textContent=d>1?d+' days':d===1?'1 day':d===0?'Today':'Done';
+}
+</script>
+
+</body>
+</html>

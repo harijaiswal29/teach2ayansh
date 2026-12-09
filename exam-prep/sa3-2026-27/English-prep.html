@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh English Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a 7-year-old and a parent sitting beside him
+   IDEA a storybook with a grammar toy box: the Toymaker's story first, then one small toy per grammar rule
+   PICTURE the story as a numbered trail, then a toy per rule: flip pairs for gender, a today/yesterday switch, a sentence fixer, a whose-is-it maker, a picture scene for prepositions, a joiner for and/but/or
+   COLOUR white ground, navy ink; one colour per topic (purple story, pink gender, teal tense, orange punctuation, blue pronouns, lime prepositions, amber conjunctions), green for right answers
+   TYPE Fredoka display + Nunito text
+   LAYOUT laptop: tool left, rules right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);--story:light-dark(#7c3aed,#a78bfa);--gen:light-dark(#db2777,#f472b6);--tense:light-dark(#0e7490,#22d3ee);--punc:light-dark(#c2410c,#fb923c);--pos:light-dark(#2563eb,#6b9bff);--prep:light-dark(#4d7c0f,#a3e635);--conj:light-dark(#b45309,#fbbf24);--warn:light-dark(#c2410c,#fb923c);--ok:light-dark(#047857,#34d399);--red:light-dark(#dc2626,#f87171)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:600}
+p{margin:.4em 0}
+.sub{color:var(--mute);margin:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}
+.pill b{font-family:Fredoka,sans-serif;font-size:26px;display:block;line-height:1.1;white-space:nowrap}
+.pill span{font-size:13.5px;color:var(--mute)}
+.shape{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.shape div{border-radius:14px;padding:10px 14px;background:var(--panel);border-left:6px solid var(--c)}
+.shape b{font-family:Fredoka,sans-serif;font-size:17px;display:block}
+.shape span{font-size:14px;color:var(--mute)}
+.chap{border-top:10px solid var(--c)}
+.chap h2{color:var(--c)}
+.kicker{font-family:Fredoka,sans-serif;font-size:15px;color:var(--mute);margin-bottom:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:18px}
+.tool{border:2px solid var(--c);border-radius:22px;padding:18px 20px;background:var(--bg)}
+.tool h3{color:var(--c)}
+.rules{display:grid;gap:10px}
+.rule{border-radius:16px;padding:12px 16px;background:var(--panel)}
+.rule b{color:var(--c)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg);border-top:8px solid var(--c)}
+.tile h3{color:var(--c)}
+.tile ul,.tile ol{margin:8px 0 0;padding-left:20px}
+.tile li{margin:3px 0}
+.src{font-size:13.5px;color:var(--mute);margin-top:8px}
+.tinted{background:var(--panel)}
+.tinted .tile,.tinted .tool{background:var(--bg)}
+.tinted .rule{background:var(--bg)}
+button{font:700 15px Nunito,sans-serif;border-radius:12px;padding:9px 14px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+button:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:14px;font-weight:700;color:var(--mute)}
+.note{min-height:3em;border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--c) 10%,var(--bg));margin-top:10px}
+.note.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok);font-weight:700}
+.note.no{background:color-mix(in srgb,var(--red) 12%,var(--bg));color:var(--red);font-weight:700}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(22px,3vw,28px);line-height:1.3;margin-top:12px}
+.big mark{background:color-mix(in srgb,var(--c) 22%,transparent);color:inherit;border-radius:6px;padding:0 4px}
+/* story trail */
+.trail{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.trail li{border-radius:16px;padding:12px 14px 12px 14px;background:var(--bg);border:1.5px solid var(--line);position:relative;counter-increment:s}
+.trail li::before{content:counter(s);position:absolute;top:-10px;left:12px;width:26px;height:26px;border-radius:50%;background:var(--story);color:#fff;font:600 15px Fredoka,sans-serif;display:flex;align-items:center;justify-content:center}
+.trail h3{font-size:17px;margin:8px 0 4px;color:var(--story)}
+.trail p{margin:0;font-size:15px}
+.trail.hide p{visibility:hidden}
+.words{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.word{border-radius:14px;padding:10px 12px;background:var(--bg);border:1.5px solid var(--line)}
+.word b{font-family:Fredoka,sans-serif;font-size:19px;color:var(--story);display:block}
+.word span{font-size:14.5px}
+.match{display:grid;gap:10px;margin-top:10px}
+.mrow{border-radius:14px;padding:10px 12px;background:var(--panel)}
+.mrow p{margin:0 0 6px;font-weight:700}
+.mrow .row button{padding:6px 12px;min-height:40px;font-size:14px}
+.mrow.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.mrow .fb{font-size:14px;font-weight:700;margin-top:4px}
+/* flip cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:14px 16px;min-height:110px;border:2px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.card:focus-visible{outline:3px solid var(--story);outline-offset:2px}
+.card .qq{font-weight:700}
+.card .aa{font-family:Fredoka,sans-serif;font-size:18px;color:var(--ok);display:none;line-height:1.3}
+.card.open{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--bg))}
+.card.open .aa{display:block}
+.card .hint{font-size:13px;color:var(--mute)}
+.card.open .hint{display:none}
+/* gender */
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.pair{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 10px;display:flex;justify-content:space-between;gap:6px;font-weight:700;color:var(--ink);min-height:44px;align-items:center}
+.pair:focus-visible{outline:3px solid var(--gen)}
+.pair .m{color:var(--pos)}
+.pair .f{color:var(--gen)}
+.pairs.test .pair:not(.show) .f{color:transparent;background:var(--panel);border-radius:6px;min-width:5ch}
+/* tense */
+.verbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.verbs button{padding:6px 12px;min-height:40px}
+.verbs button.irr{border-style:dashed}
+.tt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tt2 div{border-radius:14px;padding:12px 14px;background:var(--panel)}
+.tt2 small{display:block;font-weight:800;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tt2 .s{font-family:Fredoka,sans-serif;font-size:21px;line-height:1.3}
+.tt2 .s b{color:var(--tense)}
+.tinted .tt2 div{background:var(--panel)}
+/* punctuation */
+.fix{display:grid;gap:10px;margin-top:12px}
+.fx{border-radius:14px;padding:10px 14px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.fx .t{font-family:Fredoka,sans-serif;font-size:20px;line-height:1.3}
+.fx mark{background:color-mix(in srgb,var(--punc) 25%,transparent);color:var(--punc);border-radius:4px;padding:0 2px;font-weight:700}
+.fx .why{grid-column:1/-1;font-size:14px;color:var(--mute);margin:0}
+.fx button{padding:6px 12px;min-height:40px}
+/* possessive */
+.owner{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.owner button{padding:6px 12px;min-height:40px}
+table.pt{border-collapse:collapse;width:100%;margin-top:8px;font-size:15.5px}
+.pt th,.pt td{text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+.pt th{font-size:13px;color:var(--mute)}
+.pt td b{color:var(--pos)}
+/* prepositions */
+.scene{width:100%;height:auto;display:block;margin-top:12px;border-radius:16px}
+.ring{fill:none;stroke:var(--prep);stroke-width:4;stroke-dasharray:8 6}
+/* conjunctions */
+.join{display:grid;gap:10px;margin-top:12px}
+.jn{border-radius:14px;padding:10px 14px;background:var(--panel)}
+.jn p{margin:0 0 6px;font-family:Fredoka,sans-serif;font-size:19px;line-height:1.35}
+.jn .gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--conj);text-align:center;color:var(--conj)}
+.jn button{padding:4px 14px;min-height:40px}
+.jn .fb{font-size:14px;font-weight:700;margin-top:4px}
+.jn.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+/* traps, paper, plan, table */
+.why2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.qx{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.qx .tag{font-size:13.5px;font-weight:700;color:var(--warn)}
+.qx p.a{color:var(--ok);font-weight:700}
+.paper{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin-top:16px;background:var(--bg)}
+.sec{padding:16px 20px;border-top:1.5px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h3{display:flex;justify-content:space-between;gap:10px}
+.sec h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);white-space:nowrap}
+.sec ol{margin:8px 0 0;padding-left:22px}
+.sec li{margin:10px 0}
+.pass{border-left:4px solid var(--line);padding:6px 12px;margin:8px 0;font-style:italic}
+.ans{color:var(--ok);font-weight:700}
+.paper.hide .ans{visibility:hidden}
+.plan{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:auto 8.5em minmax(0,1fr);gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.plan li.exam{border-color:var(--story);background:color-mix(in srgb,var(--story) 10%,var(--bg))}
+.plan li.other{border-style:dashed}
+.plan li.done .t{text-decoration:line-through;color:var(--mute)}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok)}
+.plan .d{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+table.tt{border-collapse:collapse;width:100%;margin-top:14px}
+.tt th,.tt td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+.tt th{font-size:14px;color:var(--mute)}
+.tt td.n{white-space:nowrap;font-weight:700}
+.foot{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:980px){.trail{grid-template-columns:repeat(2,minmax(0,1fr))}.words{grid-template-columns:repeat(3,minmax(0,1fr))}.pairs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.grid3,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.shape{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two,.why2,.grid3,.cards{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:auto minmax(0,1fr)}.plan .t{grid-column:2}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tt{font-size:13.5px}.tt th,.tt td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1.5px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.trail{grid-template-columns:minmax(0,1fr)}.tt2{grid-template-columns:minmax(0,1fr)}.shape{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<style>.allsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 Nunito,system-ui,sans-serif}.allsub a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent)}.allsub a:hover{border-color:var(--ink)}</style>
+<nav class="allsub"><a href="./">&larr; All subjects</a><a href="English-quiz.html">English Quiz &rarr;</a></nav>
+
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>English: The Wonderful Toymaker and grammar</h1>
+      <p class="sub">Ayansh, Grade 2 English, Assessment 3. Built from the book (Chapter 6 "The Wonderful Toymaker", pages 29 to 55, and the grammar pages of Chapter 5, pages 13 to 20) and the school's two practice papers of 30 Nov.</p>
+    </div>
+    <div class="count">
+      <div class="pill"><b>Tue 15 Dec</b><span>English exam, 8:45 am</span></div>
+      <div class="pill"><b id="days">8 days</b><span>to go</span></div>
+      <div class="pill"><b>20 marks</b><span>about 30 minutes</span></div>
+    </div>
+  </div>
+  <div class="shape" aria-label="What the practice papers ask">
+    <div style="--c:var(--story)"><b>Story passage, 2 marks</b><span>Two questions on a Toymaker paragraph, answered in one sentence</span></div>
+    <div style="--c:var(--conj)"><b>and, but, or, 3 marks</b><span>Underline or choose the joining word</span></div>
+    <div style="--c:var(--punc)"><b>Punctuation, 2 marks</b><span>Rewrite with capital letters, full stop or question mark</span></div>
+    <div style="--c:var(--tense)"><b>Tense, 2 to 3 marks</b><span>Present or past; circle the right verb; one sentence each from a picture</span></div>
+    <div style="--c:var(--pos)"><b>Possessive pronouns, 3 to 4 marks</b><span>my, his, its, our, their; mine, hers, ours</span></div>
+    <div style="--c:var(--gen)"><b>Gender, 2 marks</b><span>Underline the gender word and name its type, or write the opposite</span></div>
+    <div style="--c:var(--prep)"><b>Prepositions, 3 marks</b><span>Fill in from a picture: on, under, behind, inside, in, above</span></div>
+    <div style="--c:var(--warn)"><b>Unseen passage, 2 to 3 marks</b><span>A short new story with a picture; answer in full sentences</span></div>
+  </div>
+</div></section>
+
+<!-- STORY -->
+<section class="band chap tinted" style="--c:var(--story)"><div class="wrap">
+  <div class="kicker">Chapter 6, book pages 29 to 35</div>
+  <h2>The story: The Wonderful Toymaker</h2>
+  <p class="sub">By <b>Evelyn Sharp</b>. A fairy tale (fantasy). Read the trail with Ayansh, then hide the text and ask him to tell each step in his own words.</p>
+  <div class="row" style="margin-top:12px"><button class="ghost" id="hideTrail" aria-pressed="false">Hide the text to retell it</button></div>
+  <ol class="trail" id="trail">
+    <li><h3>A very unhappy princess</h3><p>Princess Petulant had every toy in the world but was still not happy. "I want a new toy!" The King could not find one.</p></li>
+    <li><h3>Martin's promise</h3><p>The Prime Minister said, "Ask my son, Martin." Martin promised to find a toy, but said the Princess must be <b>patient and kind</b>.</p></li>
+    <li><h3>The journey</h3><p>Martin could talk to fairies. He set off on a long journey to find the Wonderful Toymaker in Fairyland. Bobolink, the Purple Enchanter, told him how to find the pine dwarves.</p></li>
+    <li><h3>Stay silent!</h3><p>The pine dwarves showed him the secret way. He had to stay silent in the Land of Noisy Conversation, but talking fish and loud voices made him forget.</p></li>
+    <li><h3>Captured</h3><p>The voices captured Martin and took him to a noisy glass palace, where even the chairs and spoons talked.</p></li>
+    <li><h3>The Princess helps</h3><p>The Princess missed Martin. A kind pine dwarf helped her fly to him. She plugged her ears with cotton wool and stayed silent, so the voices let them both go.</p></li>
+    <li><h3>The Toymaker's valley</h3><p>The Toymaker gave them two special spinning tops that made beautiful music, and magical rocking horses to ride back home.</p></li>
+    <li><h3>Happily ever after</h3><p>Everyone was delighted. Years later Martin and the Princess got married, and Martin became a King.</p></li>
+  </ol>
+
+  <div class="two">
+    <div class="tool">
+      <h3>Who did it? (book page 33)</h3>
+      <p class="sub">Tap the character who did each thing.</p>
+      <div class="match" id="match"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Characters (page 34).</b> Martin is <b>brave</b>: he went on a long journey. The Princess is <b>caring</b>: she flew to rescue Martin. The Toymaker is <b>kind</b>: he shared his magical toys.</div>
+      <div class="rule"><b>The Princess changes.</b> At the beginning she is impatient, unhappy and demanding. At the end she is patient, cheerful and kind. Real world: like a child who shouts for a toy in a shop, then learns to wait for a birthday and feels happier.</div>
+      <div class="rule"><b>How to answer "in one sentence".</b> Use the words of the question. "Why was Princess Petulant unhappy?" becomes "Princess Petulant was unhappy because she wanted a new toy and no one could find one for her."</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:26px;color:var(--story)">New words from the story</h3>
+  <div class="words">
+    <div class="word"><b>petulant</b><span>often unhappy and difficult to please</span></div>
+    <div class="word"><b>patient</b><span>able to wait calmly without complaining, like waiting your turn on the slide</span></div>
+    <div class="word"><b>captured</b><span>caught and not allowed to leave</span></div>
+    <div class="word"><b>delighted</b><span>very happy and pleased</span></div>
+    <div class="word"><b>thrilled / thrilling</b><span>excited / very exciting (from practice paper 2)</span></div>
+  </div>
+
+  <h3 style="margin-top:26px;color:var(--story)">Story questions: say the full sentence</h3>
+  <div class="cards" id="cards"></div>
+  <div class="row" style="margin-top:12px"><button class="ghost" id="flipAll">Open all cards</button></div>
+</div></section>
+
+<!-- GENDER -->
+<section class="band chap" style="--c:var(--gen)"><div class="wrap">
+  <div class="kicker">Chapter 5, book pages 13 to 15</div>
+  <h2>Masculine and feminine nouns</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Gender pairs</h3>
+      <p class="sub">Blue is masculine, pink is feminine. Hide the pink words, then tap each card when Ayansh has said its partner.</p>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="gtest" aria-pressed="false">Hide the feminine words</button></div>
+      <div class="pairs" id="pairs"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Masculine</b> nouns name male people or male animals: king, uncle, stallion, gander.</div>
+      <div class="rule"><b>Feminine</b> nouns name female people or female animals: queen, aunt, mare, goose.</div>
+      <div class="rule"><b>Paper questions.</b> "The <u>queen</u> arrived at the palace." Underline queen, write Feminine. "A loud goose" becomes "A loud <b>gander</b>". Real world: in Ayansh's own family, grandfather and grandmother, uncle and aunt, nephew and niece.</div>
+      <div class="rule"><b>Watch the animals.</b> Goose is the <i>female</i> and gander the male. Peacock is male, peahen female. Ram is male, ewe female.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- TENSE -->
+<section class="band chap tinted" style="--c:var(--tense)"><div class="wrap">
+  <div class="kicker">Chapter 5 pages 18 to 20, Chapter 6 pages 53 and 54</div>
+  <h2>Present and past tense, and irregular verbs</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Today or yesterday?</h3>
+      <p class="sub">Pick a verb. Dashed buttons are irregular verbs: they do not just add -ed.</p>
+      <div class="verbs" id="verbs"></div>
+      <div class="tt2"><div><small>Present: now or every day</small><span class="s" id="vNow"></span></div><div><small>Past: yesterday or before</small><span class="s" id="vPast"></span></div></div>
+      <div class="note" id="vNote"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Present tense</b> tells what is happening now or what happens every day. "The gardener waters the plants every morning." "My mother is cooking dinner."</div>
+      <div class="rule"><b>Past tense</b> tells what happened before or yesterday. "Yesterday I scanned the night sky." "My mother cooked dinner last night."</div>
+      <div class="rule"><b>Clue words.</b> now, every day, every morning, always: present. yesterday, last Saturday, last night, ago: past. Paper 1: "Yesterday I fell over." Fell has no -ed, but "yesterday" tells us it is past.</div>
+      <div class="rule"><b>Regular verbs</b> add -ed: play, played; jump, jumped; walk, walked. <b>Irregular verbs</b> change in a different way: go, went; see, saw; write, wrote; fly, flew.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PUNCTUATION -->
+<section class="band chap" style="--c:var(--punc)"><div class="wrap">
+  <div class="kicker">Chapter 5, book pages 16 and 17</div>
+  <h2>Capital letters, full stops and question marks</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Sentence fixer</h3>
+      <p class="sub">Ask Ayansh what is wrong, then tap "Fix it" to check. The orange marks show every change.</p>
+      <div class="fix" id="fix"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>1. Begin with a capital letter.</b> what is your name → <b>W</b>hat is your name?</div>
+      <div class="rule"><b>2. "I" is always capital,</b> and so are names of people, places and days: Riya, Mumbai, Sunday.</div>
+      <div class="rule"><b>3. Telling sentence: full stop (.)</b> Let us meet tomorrow<b>.</b></div>
+      <div class="rule"><b>4. Asking sentence: question mark (?)</b> Questions often start with what, where, who, why, how, did, do, can or is. "Did she come on time<b>?</b>" Real world: when you ask Mummy "Can I play outside?", your voice goes up at the end. That is where the ? goes.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- POSSESSIVE -->
+<section class="band chap tinted" style="--c:var(--pos)"><div class="wrap">
+  <div class="kicker">Chapter 6, book pages 42 to 46</div>
+  <h2>Possessive pronouns: whose is it?</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Whose is it?</h3>
+      <p class="sub">Pick who owns it and what it is.</p>
+      <div class="lbl" style="margin-top:10px">It belongs to</div>
+      <div class="owner" id="owners"></div>
+      <div class="lbl" style="margin-top:10px">The thing</div>
+      <div class="owner" id="things"></div>
+      <div class="big" id="posOut"></div>
+      <div class="note" id="posNote"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Ask "Who does it belong to?"</b>
+        <table class="pt"><thead><tr><th>If it belongs to</th><th>before the thing</th><th>on its own</th></tr></thead><tbody>
+          <tr><td>me</td><td><b>my</b> bag</td><td>It is <b>mine</b>.</td></tr>
+          <tr><td>you</td><td><b>your</b> bag</td><td>It is <b>yours</b>.</td></tr>
+          <tr><td>a boy</td><td><b>his</b> bag</td><td>It is <b>his</b>.</td></tr>
+          <tr><td>a girl</td><td><b>her</b> bag</td><td>It is <b>hers</b>.</td></tr>
+          <tr><td>an animal or thing</td><td><b>its</b> tail</td><td></td></tr>
+          <tr><td>us</td><td><b>our</b> bag</td><td>It is <b>ours</b>.</td></tr>
+          <tr><td>them</td><td><b>their</b> bag</td><td>It is <b>theirs</b>.</td></tr>
+        </tbody></table>
+      </div>
+      <div class="rule"><b>its or it's?</b> "The dog wagged <b>its</b> tail" (belongs to the dog, no apostrophe). "It's" means "it is", so it never shows ownership.</div>
+      <div class="rule"><b>Me or my?</b> "<b>My</b> brother is a good singer", never "Me brother". Real world: the name label on Ayansh's water bottle says whose it is: it is <b>his</b> bottle; he says "It is <b>mine</b>."</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PREPOSITIONS -->
+<section class="band chap" style="--c:var(--prep)"><div class="wrap">
+  <div class="kicker">Chapter 6, book pages 36, 44 to 46</div>
+  <h2>Prepositions: where is it?</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Picture hunt (like practice paper 1)</h3>
+      <p class="sub">Tap a word. The dashed ring shows where that thing is in the picture.</p>
+      <div class="row" id="preps" style="margin-top:10px"></div>
+      <svg class="scene" id="scene" viewBox="0 0 640 300" role="img" aria-label="A garden with a palm tree, a sun, a treasure chest, a table, a teddy, a rocking horse, a vase of flowers and a bee"></svg>
+      <div class="big" id="prepOut"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>Prepositions tell us where something is</b> (place) <b>or when something happens</b> (time).</div>
+      <div class="rule"><b>Place words:</b> in, on, under, over, behind, in front of, between, next to, near, above, below, inside, outside. "The penguin is on the iceberg." "The fox is behind the rock."</div>
+      <div class="rule"><b>Time words:</b> at, on, in, before, after. "The class begins <b>at</b> 8 o'clock." "We visited our grandparents <b>on</b> Sunday." "We go to school <b>in</b> the morning."</div>
+      <div class="rule"><b>Real world.</b> Play "Where is it?" at home: the shoes are <b>under</b> the bed, the clock is <b>above</b> the door, the remote is <b>next to</b> the TV.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONJUNCTIONS -->
+<section class="band chap tinted" style="--c:var(--conj)"><div class="wrap">
+  <div class="kicker">Chapter 6, book pages 36 to 40</div>
+  <h2>Joining words: and, but, or</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Join it</h3>
+      <p class="sub">Tap the joining word that fits.</p>
+      <div class="join" id="join"></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>and</b> adds similar ideas. "The drone delivered the medicine <b>and</b> the doctors cheered." "I like tea <b>and</b> biscuits."</div>
+      <div class="rule"><b>but</b> shows a difference or an opposite idea. "The penguin cannot fly, <b>but</b> it is an excellent swimmer." "He is poor <b>but</b> honest."</div>
+      <div class="rule"><b>or</b> gives a choice. "Would you like an apple <b>or</b> a banana?" "Do you want milk <b>or</b> juice?"</div>
+      <div class="rule"><b>Real world.</b> At breakfast: "Do you want idli <b>or</b> dosa?" "I want to play <b>but</b> it is raining." "I brushed my teeth <b>and</b> went to bed."</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- READING -->
+<section class="band chap" style="--c:var(--warn)"><div class="wrap">
+  <div class="kicker">Practice papers Q8, book pages 51 and 52</div>
+  <h2>Unseen passages and pictures</h2>
+  <div class="grid3">
+    <div class="tile">
+      <h3>Reading a new passage</h3>
+      <ol><li>Read the passage twice, slowly.</li><li>Read the question and find the line that has the answer. Underline it.</li><li>Answer in a full sentence that starts with words from the question.</li></ol>
+      <p class="src">Paper 1: "Where does Snowball live?" "Snowball lives in a burrow."</p>
+    </div>
+    <div class="tile">
+      <h3>Picture questions</h3>
+      <p>Look for four things: <b>Who</b> is there? <b>What</b> are they doing? <b>Where</b> are they? <b>How</b> do they feel?</p>
+      <p class="src">Paper 2 shows a mother cooking. Present: "My mother is cooking dinner for me." Past: "My mother cooked dinner last night."</p>
+    </div>
+    <div class="tile">
+      <h3>Feeling words</h3>
+      <p>Papers ask how someone felt: happy, sad, excited (thrilled), scared, worried, delighted. In paper 2, Sarah could not find her library book, so she felt <b>very sad</b>.</p>
+      <p class="src">Real world: how did Ayansh feel when he lost his eraser and then found it?</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Watch out: the traps</h2>
+  <p class="sub">Each of these is a real question from the school papers. The trick is in the green line.</p>
+  <div class="why2" id="traps"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Mock paper (20 marks, 30 minutes)</h2>
+  <p class="sub">New questions in the school-paper pattern, using only what the book and papers teach. Let Ayansh write on paper first, then show the answers and mark it together. Q7 uses the picture hunt above.</p>
+  <div class="row" style="margin-top:14px"><button id="toggle">Show answers</button></div>
+  <div class="paper hide" id="paper">
+    <div class="sec"><h3>1. Read the passage and answer in one sentence <small>2 marks</small></h3>
+      <p class="pass">At last, they found the Wonderful Toymaker's valley, filled with magical toys. He gave Martin and the Princess two special spinning tops that made beautiful music. The Toymaker gave them magical rocking horses to ride back.</p><ol type="a">
+      <li>What did the Toymaker give Martin and the Princess? <span class="ans">The Toymaker gave them two special spinning tops that made beautiful music.</span></li>
+      <li>How did they go back home? <span class="ans">They rode back home on magical rocking horses.</span></li>
+    </ol></div>
+    <div class="sec"><h3>2. Choose the correct conjunction (and, but, or) <small>3 marks</small></h3><ol type="a">
+      <li>I wanted to play outside ____ it was raining. <span class="ans">but</span></li>
+      <li>Would you like tea ____ coffee? <span class="ans">or</span></li>
+      <li>Meera sang ____ danced at the party. <span class="ans">and</span></li>
+    </ol></div>
+    <div class="sec"><h3>3. Use the correct punctuation and rewrite <small>2 marks</small></h3><ol type="a">
+      <li>where is my school bag <span class="ans">Where is my school bag?</span></li>
+      <li>riya and i went to pune on sunday <span class="ans">Riya and I went to Pune on Sunday.</span></li>
+    </ol></div>
+    <div class="sec"><h3>4. Write the tense of the verb <small>3 marks</small></h3><ol type="a">
+      <li>Ayansh plays cricket every evening. <span class="ans">Present tense</span></li>
+      <li>We saw a rainbow yesterday. <span class="ans">Past tense</span></li>
+      <li>The baby is sleeping now. <span class="ans">Present tense</span></li>
+    </ol></div>
+    <div class="sec"><h3>5. Write the correct possessive pronoun <small>3 marks</small></h3><ol type="a">
+      <li>This toy belongs to me. It is ____. (my, mine) <span class="ans">mine</span></li>
+      <li>The cat licked ____ paw. (it's, its) <span class="ans">its</span></li>
+      <li>The children packed ____ bags. (them, their) <span class="ans">their</span></li>
+    </ol></div>
+    <div class="sec"><h3>6. Write the opposite gender <small>2 marks</small></h3><ol type="a">
+      <li>The <u>uncle</u> brought sweets. <span class="ans">aunt</span></li>
+      <li>The <u>peacock</u> danced in the rain. <span class="ans">peahen</span></li>
+    </ol></div>
+    <div class="sec"><h3>7. Look at the picture hunt and fill in <small>3 marks</small></h3><ol type="a">
+      <li>The teddy is ____ the table. <span class="ans">on</span></li>
+      <li>The cat is ____ the chest. <span class="ans">inside</span></li>
+      <li>The bee is ____ the flowers. <span class="ans">above</span></li>
+    </ol></div>
+    <div class="sec"><h3>8. Read the passage and answer <small>2 marks</small></h3>
+      <p class="pass">Moti is a small brown puppy. He lives with Anu in a red house. Every morning, Moti runs in the garden and chases butterflies. He loves to eat biscuits. When it rains, Moti hides under the bed.</p><ol type="a">
+      <li>Where does Moti live? <span class="ans">Moti lives with Anu in a red house.</span></li>
+      <li>What does Moti do when it rains? <span class="ans">When it rains, Moti hides under the bed.</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Study plan, 8 to 15 December</h2>
+  <p class="sub">About 20 minutes a day, alongside the other subjects. Tick a day when it is done (ticks are saved on this device only).</p>
+  <ol class="plan" id="plan"></ol>
+  <p class="foot">Book: Argus, English, Chapter 6 "The Wonderful Toymaker" and Chapter 5 "Queen Mab" grammar pages (Flipbook). School papers: Message Center, Subject Group, English, Files tab (G2SA3EngPP1 and PP2, QP and AK, 30 Nov).</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Whole SA3 timetable and syllabus</h2>
+  <p class="sub">Each paper is out of 20 marks, except ICT (10). Exams run 8:45 to 9:30 am.</p>
+  <div class="scroll"><table class="tt stack">
+    <thead><tr><th>Date</th><th>Subject</th><th>Portion</th></tr></thead>
+    <tbody>
+      <tr><td class="n" data-l="Date">Fri 11 Dec</td><td data-l="Subject">ICT</td><td data-l="Portion">Tux Math: The World of Numbers</td></tr>
+      <tr><td class="n" data-l="Date">Mon 14 Dec</td><td data-l="Subject">EVS</td><td data-l="Portion">Seasons and Lifestyle</td></tr>
+      <tr><td class="n" data-l="Date">Tue 15 Dec</td><td data-l="Subject"><b>English</b></td><td data-l="Portion">Prose: The Wonderful Toymaker. Grammar: masculine and feminine nouns, past and present tense, capital letters and question marks, irregular verbs, possessive pronouns, prepositions, conjunctions (and, but, or), comprehension or picture composition</td></tr>
+      <tr><td class="n" data-l="Date">Wed 16 Dec</td><td data-l="Subject">Math</td><td data-l="Portion">Subtraction of 3-digit numbers; multiplication (tables of 2, 3, 4, 5, 6, 10, multiplying by 0); time (half past, a.m. and p.m., duration, calendar)</td></tr>
+      <tr><td class="n" data-l="Date">Thu 17 Dec</td><td data-l="Subject">Hindi</td><td data-l="Portion">कविता: कोयल; एक जैसे शब्द (पर्यायवाची); गिनती; कहानी: तेनालीराम की चतुराई; कौन, कैसा, कितना; चित्र वर्णन; अनुच्छेद लेखन</td></tr>
+      <tr><td class="n" data-l="Date">Fri 18 Dec</td><td data-l="Subject">Marathi</td><td data-l="Portion">मात्रा: ऐ, ओ, औ, अं; भाज्या: पालेभाज्या, फळभाज्या (home worksheet)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function group(id,fn){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g.contains(b))return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+
+/* ---------- story ---------- */
+$('hideTrail').addEventListener('click',e=>{const h=$('trail').classList.toggle('hide');e.currentTarget.setAttribute('aria-pressed',h);e.currentTarget.textContent=h?'Show the text again':'Hide the text to retell it'});
+const WHO=['Martin','Princess Petulant','The pine dwarf','The Toymaker'];
+const M=[['wanted a new toy.','Princess Petulant'],['went on a journey to find a new toy.','Martin'],['helped the Princess find Martin.','The pine dwarf'],['made special spinning tops.','The Toymaker'],['told Martin how to find the pine dwarves.','Bobolink'],['plugged her ears with cotton wool.','Princess Petulant']];
+const WHO2=[...WHO,'Bobolink'];
+$('match').innerHTML=M.map((m,i)=>`<div class="mrow" data-i="${i}"><p>Who ${esc(m[0].replace(/\.$/,"?"))}</p><div class="row">${WHO2.map(w=>`<button class="ghost" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+$('match').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.mrow'),m=M[+r.dataset.i],ok=b.dataset.w===m[1],fb=r.querySelector('.fb');
+ r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r.classList.toggle('ok',ok);fb.style.color=ok?'var(--ok)':'var(--red)';fb.textContent=ok?`Yes! ${m[1]} ${m[0]}`:'Not this one. Try again.'});
+const C=[
+ ['Who is the author of "The Wonderful Toymaker"?','Evelyn Sharp is the author of The Wonderful Toymaker.'],
+ ['Why was Princess Petulant unhappy?','She was unhappy because she wanted a new toy and no one could find one for her.'],
+ ['What did Martin say the Princess must be?','Martin said the Princess must be patient and kind.'],
+ ['Where did Martin go to find the Toymaker?','Martin went to Fairyland to find the Wonderful Toymaker.'],
+ ['Who told Martin how to find the pine dwarves?','Bobolink, the Purple Enchanter, told him.'],
+ ['Where did the voices take Martin?','The voices took Martin to a noisy glass palace.'],
+ ['Who helped the Princess reach Martin?','A kind pine dwarf helped the Princess reach Martin.'],
+ ['What did the Princess do to avoid the noisy voices?','She plugged her ears with cotton wool and stayed silent.'],
+ ['What did the Toymaker give Martin and the Princess?','He gave them two special spinning tops that made beautiful music.'],
+ ['How did they ride back home?','They rode back home on magical rocking horses.'],
+ ['Were the noisy voices friendly? Why?','No. They captured Martin and did not let him leave.'],
+ ['What did Martin become when he grew up?','Martin became a King.']
+];
+const cards=$('cards');
+cards.innerHTML=C.map(c=>`<button class="card" aria-expanded="false"><span class="qq">${esc(c[0])}</span><span class="aa">${esc(c[1])}</span><span class="hint">Tap to check</span></button>`).join('');
+cards.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+$('flipAll').addEventListener('click',e=>{const all=[...cards.children],open=!all.every(c=>c.classList.contains('open'));all.forEach(c=>{c.classList.toggle('open',open);c.setAttribute('aria-expanded',open)});e.currentTarget.textContent=open?'Close all cards':'Open all cards'});
+
+/* ---------- gender ---------- */
+const GP=[['king','queen'],['prince','princess'],['father','mother'],['husband','wife'],['uncle','aunt'],['nephew','niece'],['grandfather','grandmother'],['son','daughter'],['chairman','chairwoman'],['steward','stewardess'],['stallion','mare'],['gander','goose'],['stag','doe'],['boar','sow'],['peacock','peahen'],['ram','ewe']];
+$('pairs').innerHTML=GP.map(p=>`<button class="pair"><span class="m">${p[0]}</span><span class="f">${p[1]}</span></button>`).join('');
+$('pairs').addEventListener('click',e=>{const b=e.target.closest('.pair');if(b)b.classList.toggle('show')});
+$('gtest').addEventListener('click',e=>{const on=$('pairs').classList.toggle('test');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Show all words':'Hide the feminine words';$('pairs').querySelectorAll('.pair').forEach(p=>p.classList.remove('show'))});
+
+/* ---------- tense ---------- */
+const V=[
+ ['go','I *go* to the park every evening.','I *went* to the park yesterday.',1],
+ ['see','I *see* birds in the garden every morning.','I *saw* a rainbow yesterday.',1],
+ ['write','I *write* in my diary every night.','I *wrote* a letter to Dadi yesterday.',1],
+ ['eat','I *eat* an apple every day.','I *ate* a mango yesterday.',1],
+ ['come','Papa *comes* home at 7 o\'clock every day.','Papa *came* home early yesterday.',1],
+ ['run','I *run* in the park every evening.','I *ran* in the race last Saturday.',1],
+ ['take','Mummy *takes* my photo on every birthday.','Mummy *took* my photo yesterday.',1],
+ ['buy','We *buy* vegetables every Sunday.','We *bought* a new kite last week.',1],
+ ['swim','Ducks *swim* in the pond every day.','I *swam* in the pool yesterday.',1],
+ ['fly','Birds *fly* over the trees every evening.','The birds *flew* over the trees yesterday.',1],
+ ['give','I *give* food to the dog every day.','I *gave* food to the dog yesterday.',1],
+ ['fall','Leaves *fall* from the trees in autumn.','Yesterday I *fell* over.',1],
+ ['play','I *play* cricket every evening.','I *played* cricket yesterday.',0],
+ ['jump','The frog *jumps* over the puddle.','The frog *jumped* over the puddle yesterday.',0],
+ ['walk','I *walk* to the bus stop every day.','I *walked* to the bus stop yesterday.',0],
+ ['cook','My mother *is cooking* dinner now.','My mother *cooked* dinner last night.',0],
+ ['clean','I *clean* my room every Sunday.','I *cleaned* my room yesterday.',0],
+ ['water','The gardener *waters* the plants every morning.','The gardener *watered* the plants yesterday.',0]
+];
+const bold=t=>esc(t).replace(/\*(.+?)\*/,'<b>$1</b>');
+$('verbs').innerHTML=V.map((v,i)=>`<button class="ghost${v[3]?' irr':''}" data-i="${i}" aria-pressed="${i===0}">${v[0]}</button>`).join('');
+function showV(i){const v=V[i],past=v[2].match(/\*(.+?)\*/)[1];
+ $('vNow').innerHTML=bold(v[1]);$('vPast').innerHTML=bold(v[2]);
+ $('vNote').textContent=v[3]?`${v[0]} → ${past} is irregular: it changes in a different way, so learn it by heart.`:`${v[0]} → ${past} is regular: just add -ed.`}
+group('verbs',b=>showV(+b.dataset.i));showV(0);
+
+/* ---------- punctuation ---------- */
+const F=[['what is your name','What is your name?','A question, so it ends with ?'],['let us meet tomorrow','Let us meet tomorrow.','A telling sentence, so it ends with a full stop.'],['i am going to mumbai tomorrow','I am going to Mumbai tomorrow.','"I" and the city name Mumbai take capitals.'],['did she come on time','Did she come on time?','Starts with "did", so it is a question.'],['riya and i play on sunday','Riya and I play on Sunday.','Names of people and days take capitals.'],['where is my red pencil','Where is my red pencil?','Starts with "where", so it is a question.']];
+function marked(a,b){let s='';for(let i=0;i<b.length;i++){const c=b[i];s+=(a[i]!==c)?`<mark>${esc(c)}</mark>`:esc(c)}return s}
+$('fix').innerHTML=F.map((f,i)=>`<div class="fx" data-i="${i}"><span class="t">${esc(f[0])}</span><button class="ghost" data-fix>Fix it</button><p class="why" hidden>${esc(f[2])}</p></div>`).join('');
+$('fix').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;const r=b.closest('.fx'),f=F[+r.dataset.i],t=r.querySelector('.t'),w=r.querySelector('.why');
+ if(w.hidden){t.innerHTML=marked(f[0],f[1]);w.hidden=false;b.textContent='Undo'}else{t.textContent=f[0];w.hidden=true;b.textContent='Fix it'}});
+
+/* ---------- possessive ---------- */
+const OW=[['me','I','my','mine'],['you','You','your','yours'],['Rahul (a boy)','He','his','his'],['Riya (a girl)','She','her','hers'],['us','We','our','ours'],['them','They','their','theirs']];
+const TH=['ball','lunch box','school bag','kite'];
+let ow=0,th=0;
+$('owners').innerHTML=OW.map((o,i)=>`<button class="ghost" data-i="${i}" aria-pressed="${i===0}">${o[0]}</button>`).join('')+`<button class="ghost" data-i="6" aria-pressed="false">the dog (an animal)</button>`;
+$('things').innerHTML=TH.map((t,i)=>`<button class="ghost" data-i="${i}" aria-pressed="${i===0}">${t}</button>`).join('');
+function showPos(){const t=TH[th];
+ if(ow===6){$('posOut').innerHTML=`The dog wagged <mark>its</mark> tail.`;$('posNote').textContent='For an animal or a thing, use "its" (no apostrophe). "It\'s" means "it is".';return}
+ const o=OW[ow];$('posOut').innerHTML=`This is <mark>${o[2]}</mark> ${t}.<br>The ${t} is <mark>${o[3]}</mark>.`;
+ $('posNote').textContent=o[2]===o[3]?`"${o[2]}" works both before the thing and on its own.`:`"${o[2]}" comes before the thing. "${o[3]}" stands on its own at the end.`}
+group('owners',b=>{ow=+b.dataset.i;showPos()});group('things',b=>{th=+b.dataset.i;showPos()});showPos();
+
+/* ---------- prepositions scene ---------- */
+const sc=$('scene');
+sc.innerHTML=`<rect x="0" y="0" width="640" height="300" fill="light-dark(#e6f4ff,#13263a)"/>
+<circle cx="150" cy="70" r="34" fill="#ffc83d"/>
+<rect x="0" y="238" width="640" height="62" fill="light-dark(#9fd68a,#2f5a2a)"/>
+<rect x="118" y="88" width="18" height="160" rx="6" fill="#8a5a2b"/>
+<g fill="#2f9e44"><ellipse cx="100" cy="88" rx="46" ry="14" transform="rotate(-20 100 88)"/><ellipse cx="155" cy="88" rx="46" ry="14" transform="rotate(20 155 88)"/><ellipse cx="127" cy="72" rx="14" ry="40"/><ellipse cx="96" cy="104" rx="40" ry="11" transform="rotate(25 96 104)"/><ellipse cx="160" cy="104" rx="40" ry="11" transform="rotate(-25 160 104)"/></g>
+<rect x="180" y="200" width="84" height="50" rx="6" fill="#9c5b25" stroke="#6b3d16" stroke-width="3"/><path d="M180 200 L190 176 L272 176 L264 200 Z" fill="#b8742f" stroke="#6b3d16" stroke-width="3"/>
+<circle cx="222" cy="194" r="15" fill="#f59f00"/><path d="M210 186 L212 172 L220 182 Z M234 186 L232 172 L224 182 Z" fill="#f59f00"/><circle cx="217" cy="192" r="2" fill="#222"/><circle cx="227" cy="192" r="2" fill="#222"/>
+<rect x="180" y="200" width="84" height="12" fill="#9c5b25"/>
+<circle cx="290" cy="236" r="12" fill="#e03131"/>
+<rect x="320" y="164" width="170" height="12" rx="3" fill="#7a4b22"/><rect x="330" y="176" width="10" height="72" fill="#7a4b22"/><rect x="470" y="176" width="10" height="72" fill="#7a4b22"/>
+<g><circle cx="405" cy="140" r="22" fill="#b07a3e"/><circle cx="405" cy="110" r="16" fill="#b07a3e"/><circle cx="393" cy="98" r="6" fill="#b07a3e"/><circle cx="417" cy="98" r="6" fill="#b07a3e"/><circle cx="400" cy="108" r="2" fill="#222"/><circle cx="410" cy="108" r="2" fill="#222"/><ellipse cx="405" cy="144" rx="12" ry="10" fill="#e2c08d"/></g>
+<g><path d="M370 246 Q405 260 440 246" fill="none" stroke="#c92a2a" stroke-width="5"/><rect x="383" y="214" width="40" height="18" rx="8" fill="#e8590c"/><rect x="415" y="200" width="14" height="20" rx="5" fill="#e8590c"/><rect x="388" y="230" width="5" height="16" fill="#e8590c"/><rect x="413" y="230" width="5" height="16" fill="#e8590c"/></g>
+<path d="M550 250 L536 250 Q528 220 540 205 L560 205 Q572 220 564 250 Z" fill="#4dabf7" stroke="#1c7ed6" stroke-width="2"/>
+<g stroke="#2f9e44" stroke-width="3"><line x1="550" y1="205" x2="540" y2="178"/><line x1="550" y1="205" x2="552" y2="172"/><line x1="550" y1="205" x2="564" y2="180"/></g>
+<g fill="#f06595"><circle cx="540" cy="176" r="8"/><circle cx="552" cy="170" r="8"/><circle cx="564" cy="178" r="8"/></g>
+<g><ellipse cx="556" cy="118" rx="13" ry="9" fill="#ffd43b"/><rect x="551" y="110" width="3" height="16" fill="#222"/><rect x="558" y="110" width="3" height="16" fill="#222"/><ellipse cx="552" cy="106" rx="7" ry="5" fill="light-dark(#fff,#cde)" opacity=".85"/><ellipse cx="561" cy="106" rx="7" ry="5" fill="light-dark(#fff,#cde)" opacity=".85"/></g>
+<circle class="ring" id="ring" cx="0" cy="0" r="0" visibility="hidden"/>`;
+const P=[['on','The teddy is sitting on the table.',405,128,42],['under','The rocking horse is under the table.',405,232,36],['inside','The cat is inside the treasure chest.',222,190,28],['behind','The sun is shining behind the palm tree.',145,75,48],['in','The flowers are in the vase.',552,195,40],['above','The bee is buzzing above the flowers.',556,116,24],['next to','The red ball is next to the chest.',290,236,20]];
+$('preps').innerHTML=P.map((p,i)=>`<button class="ghost" data-i="${i}" aria-pressed="false">${p[0]}</button>`).join('');
+group('preps',b=>{const p=P[+b.dataset.i],r=$('ring');r.setAttribute('cx',p[2]);r.setAttribute('cy',p[3]);r.setAttribute('r',p[4]);r.setAttribute('visibility','visible');$('prepOut').innerHTML=esc(p[1]).replace(new RegExp('\\b'+p[0]+'\\b'),`<mark>${p[0]}</mark>`)});
+$('prepOut').textContent='Tap a word above.';
+
+/* ---------- conjunctions ---------- */
+const J=[['I like tea','biscuits.','and','Tea and biscuits go together: and adds.'],['He is poor','honest.','but','Poor is a problem, honest is good: but shows the difference.'],['Do you want milk','juice?','or','You pick one: or gives a choice.'],['Riya wanted to play outside','it started raining.','but','She wanted to play, rain stopped her: a difference.'],['You can plant a mango tree','a neem tree.','or','A choice between two trees.'],['Aarav planted seeds','watered them every day.','and','Two similar things he did: and.'],['The penguin cannot fly,','it is an excellent swimmer.','but','Cannot fly versus can swim: opposite ideas.'],['Would you like to ride the bicycle','play with the dog?','or','A choice.']];
+$('join').innerHTML=J.map((j,i)=>`<div class="jn" data-i="${i}"><p>${esc(j[0])} <span class="gap">?</span> ${esc(j[1])}</p><div class="row">${['and','but','or'].map(w=>`<button class="ghost" data-w="${w}">${w}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+$('join').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.jn'),j=J[+r.dataset.i],ok=b.dataset.w===j[2],fb=r.querySelector('.fb');
+ r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r.querySelector('.gap').textContent=b.dataset.w;r.classList.toggle('ok',ok);fb.style.color=ok?'var(--ok)':'var(--red)';fb.textContent=ok?'Right! '+j[3]:'Read it again. Does it add, show a difference, or give a choice?'});
+
+/* ---------- traps ---------- */
+const T=[
+ ['Practice paper 1, Q5','____ brother is a good singer. (Me, My, Mine)','My. "Me brother" is wrong; my comes before the thing or person.'],
+ ['Practice paper 1, Q5','The dog wagged ____ tail. (its, it\'s, itself)','its. "It\'s" means "it is".'],
+ ['Practice paper 2, Q5','This book belongs to me. It is ____. (mine / yours)','mine. At the end of the sentence, on its own, use mine, not my.'],
+ ['Practice paper 1, Q4','Yesterday I fell over. Which tense?','Past tense. Fell is irregular (fall, fell), and "yesterday" is the clue.'],
+ ['Practice paper 1, Q3','let us meet tomorrow','Let us meet tomorrow. It sounds like a request, but it is not a question, so it gets a full stop.'],
+ ['Practice paper 2, Q4','i am going to mumbai tomorrow','I am going to Mumbai tomorrow. Three fixes: capital I, capital M for the city, full stop.'],
+ ['Practice paper 2, Q2','A loud goose chased the children. Use the opposite noun.','gander. Goose is the female; gander is the male.'],
+ ['Practice paper 1, Q7','The flowers are ____ the vase. The cat is ____ the treasure chest.','in the vase; inside the chest. The paper gives both words, so use each once.'],
+ ['Practice paper 1, Q1','Why was Princess Petulant unhappy?','Answer in a full sentence: "Princess Petulant was unhappy because she wanted a new toy and no one could find one for her."'],
+ ['Practice paper 2, Q7','Rahul (write / wrote) a letter to his friend.','wrote. The paper wants the past form in these story sentences: flew, saw, went, wrote.']
+];
+$('traps').innerHTML=T.map(t=>`<div class="qx"><div class="tag">${t[0]}</div><p>${esc(t[1])}</p><p class="a">${esc(t[2])}</p></div>`).join('');
+
+/* ---------- mock paper ---------- */
+const paper=$('paper'),tg=$('toggle');
+tg.addEventListener('click',()=>{const h=paper.classList.toggle('hide');tg.textContent=h?'Show answers':'Hide answers'});
+
+/* ---------- plan ---------- */
+const PL=[
+ ['Tue 8 Dec','Story trail and new words. Retell the story with the text hidden. "Who did it?" tool.'],
+ ['Wed 9 Dec','Story question cards (say full sentences). Gender pairs with the feminine words hidden. Quiz sections A to C.'],
+ ['Thu 10 Dec','Today or yesterday tool and irregular verbs. Sentence fixer. Quiz sections D to F. Keep it short: ICT is tomorrow.'],
+ ['Fri 11 Dec','ICT exam day. Evening: "Whose is it?" tool, 10 minutes.',0,1],
+ ['Sat 12 Dec','Picture hunt for prepositions and the "Join it" tool. Quiz sections G to I.'],
+ ['Sun 13 Dec','Mock paper on this page in 30 minutes, then mark it. Read the traps. (EVS is tomorrow.)'],
+ ['Mon 14 Dec','EVS exam day. Evening: quiz sections J and K, then redo the coral squares. Open all story cards once.',0,1],
+ ['Tue 15 Dec','English exam, 8:45 am. Remember: full sentences, capital letters, and a full stop or question mark at the end.',1]
+];
+let done={};try{done=JSON.parse(localStorage.getItem('engplan')||'{}')}catch(e){}
+const pl=$('plan');
+pl.innerHTML=PL.map((p,i)=>`<li class="${p[2]?'exam':''}${p[3]?' other':''}${done[i]?' done':''}"><input type="checkbox" id="p${i}" ${done[i]?'checked':''} aria-label="Done: ${p[0]}"><label class="d" for="p${i}">${p[0]}</label><span class="t">${esc(p[1])}</span></li>`).join('');
+pl.addEventListener('change',e=>{const i=+e.target.id.slice(1);done[i]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);try{localStorage.setItem('engplan',JSON.stringify(done))}catch(err){}});
+const exam=new Date(2026,11,15),now=new Date();now.setHours(0,0,0,0);const d=Math.round((exam-now)/864e5);
+$('days').textContent=d>1?d+' days':d===1?'1 day':d===0?'Today':'Done';
+}
+</script>
+
+</body>
+</html>
