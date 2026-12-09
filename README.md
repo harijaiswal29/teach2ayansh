@@ -2,6 +2,12 @@
 
 Learning games for Ayansh, made from his school books. Each game is a single HTML file: open it in any browser (phone, tablet or laptop) and play. Progress is saved in that browser.
 
+**Website:** https://harijaiswal29.github.io/teach2ayansh/ (GitHub Pages, served from the default branch). The home page is `index.html`; add a link there when you add a game.
+
+## SA3 exam prep (December 2026)
+
+[`exam-prep/sa3-2026-27/`](exam-prep/sa3-2026-27/) has a prep page and a quiz for each SA3 subject (ICT, EVS, English, Maths, Hindi, Marathi), plus an `index.html` that lists them with exam dates. Quiz answers are saved in the browser.
+
 ## How the repo is organised
 
 One folder per subject, then one folder per topic. Each topic folder holds the game, a short README, and (for games built from a book chapter) `book-notes.md` with page-by-page notes and answers.

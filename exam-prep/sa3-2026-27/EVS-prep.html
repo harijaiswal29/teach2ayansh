@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh EVS Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a 7-year-old and a parent helping him
+   IDEA the Indian year as a wheel of six ritus, like the book's own season chart
+   PICTURE a clickable six-colour season wheel; the chosen ritu's card sits beside it
+   COLOUR white ground, ink navy, one colour per ritu (pink, orange, blue, gold, purple, teal)
+   TYPE Fredoka display + Nunito text
+   LAYOUT laptop: title row with exam countdown, then wheel left and season card right; phone: title, wheel, card stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);--vasant:#e0457b;--grishma:#ea580c;--varsha:#2563eb;--sharad:#b7791f;--hemant:#7c3aed;--shishir:#0e8fa8;--ok:light-dark(#047857,#34d399)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;margin-bottom:6px}
+h3{font-size:20px;font-weight:600}
+p{margin:.4em 0}
+.sub{color:var(--mute);margin:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel)}
+.pill b{font-family:Fredoka,sans-serif;font-size:26px;display:block;line-height:1.1;white-space:nowrap}
+.pill span{font-size:13.5px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:24px}
+.wheel{width:100%;max-width:470px;margin:0 auto;aspect-ratio:1}
+.wheel svg{width:100%;height:100%;display:block}
+.wheel g.seg{cursor:pointer}
+.wheel g.seg:focus{outline:none}
+.wheel g.seg:focus-visible path{stroke:var(--ink);stroke-width:3}
+.card{border-radius:22px;padding:22px 24px;color:#fff;background:var(--c)}
+.card .hi{font-family:Fredoka,sans-serif;font-size:15px;opacity:.9}
+.card h3{font-size:34px;font-weight:700;margin:2px 0 4px}
+.card .book{margin-top:12px;font-size:17px;font-weight:700}
+.card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:12px 0 0}
+.card dt{font-weight:800}
+.card dd{margin:0}
+.card .eg{margin-top:14px;background:rgba(255,255,255,.17);border-radius:14px;padding:10px 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.tile{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg);border-top:8px solid var(--c)}
+.tile h3{color:var(--c)}
+.tile ul{margin:8px 0 0;padding-left:18px}
+.tile .src{font-size:13.5px;color:var(--mute);margin-top:8px}
+.tinted{background:var(--panel)}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.q{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.q .tag{font-size:13.5px;font-weight:700;color:var(--mute)}
+.q p.a{color:var(--ok);font-weight:700}
+.paper{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin-top:16px;background:var(--bg)}
+.sec{padding:16px 20px;border-top:1.5px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec h3{display:flex;justify-content:space-between;gap:10px}
+.sec h3 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);white-space:nowrap}
+.sec ol{margin:8px 0 0;padding-left:22px}
+.sec li{margin:8px 0}
+.ans{color:var(--ok);font-weight:700}
+.paper.hide .ans{visibility:hidden}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:700 15px Nunito,sans-serif;border-radius:12px;padding:11px 16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--varsha);outline-offset:2px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;margin-top:8px}
+.plan{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:auto 8.5em minmax(0,1fr);gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.plan li.exam{border-color:var(--grishma);background:color-mix(in srgb,var(--grishma) 10%,var(--bg))}
+.plan li.done .t{text-decoration:line-through;color:var(--mute)}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok)}
+.plan .d{font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+td.n{white-space:nowrap;font-weight:700}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero,.why,.grid3{grid-template-columns:minmax(0,1fr)}.plan li{grid-template-columns:auto minmax(0,1fr)}.plan .t{grid-column:2}.match{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1.5px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}}
+</style>
+</head>
+<body>
+<style>.allsub{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font:700 15px/1.3 Nunito,system-ui,sans-serif}.allsub a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel,transparent)}.allsub a:hover{border-color:var(--ink)}</style>
+<nav class="allsub"><a href="./">&larr; All subjects</a><a href="EVS-quiz.html">EVS Quiz &rarr;</a></nav>
+
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Seasons and Lifestyle</h1>
+      <p class="sub">Ayansh, Grade 2 EVS, Assessment 3. Checked against the book (Chapter 8, pages 29 to 44) and the school's two practice papers of 30 Nov.</p>
+    </div>
+    <div class="count">
+      <div class="pill"><b>Mon 14 Dec</b><span>EVS exam, 8:45 am</span></div>
+      <div class="pill"><b id="days">12 days</b><span>to go</span></div>
+      <div class="pill"><b>20 marks</b><span>40 minutes</span></div>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="wheel" id="wheel" aria-label="Season wheel: tap a season"></div>
+    <div id="card"></div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>All six seasons at a glance</h2>
+  <p class="sub">The book: "They divided the year into six seasons called ritus." Spellings below follow the book. The months are a rough guide only; the book does not give them.</p>
+  <div class="grid3" id="tiles"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Nature changes, so we change too</h2>
+  <p class="sub">The book's big idea: as seasons change, people change their food, clothes, festivals and homes.</p>
+  <div class="grid3">
+    <div class="tile" style="--c:var(--hemant)"><h3>Clothes: the fabric test</h3><ul><li><b>Cotton</b> lets air pass through; water soaks in. Best for hot weather.</li><li><b>Wool</b> keeps warm air near the body; water sits a bit but does not soak in. Best for cold weather.</li><li><b>Waterproof fabric</b> stops rainwater; water beads up. Best for rain.</li></ul><p class="src">Try it at home: sprinkle water on a cotton T-shirt, a sweater and a raincoat.</p></div>
+    <div class="tile" style="--c:var(--grishma)"><h3>Food</h3><ul><li><b>Summer</b> (to cool down): mangoes, watermelon, buttermilk (chaas), coconut water, aam panna</li><li><b>Winter</b>: sesame laddoos and jaggery, which are filling and warming; hot soup</li><li><b>Rainy season</b>: fresh, hot food, because food spoils faster in wet weather</li></ul><p class="src">Seasons decide what grows, and what grows decides what we eat.</p></div>
+    <div class="tile" style="--c:var(--vasant)"><h3>Festivals</h3><ul><li><b>Holi</b> comes when spring brings flowers and colour</li><li><b>Onam</b> comes when the land is green after the rains and harvest is near</li><li><b>Pongal, Lohri, Bihu, Makar Sankranti</b> thank nature and farmers for the harvest</li></ul><p class="src">A festival can be a way of saying thank you to nature.</p></div>
+    <div class="tile" style="--c:var(--varsha)"><h3>Homes</h3><ul><li><b>Sloping roof</b>: rainwater slides off in rainy places</li><li><b>Stilts</b>: house stays above floodwater in flood-prone areas</li><li><b>Thick walls, courtyards, shaded verandas</b>: keep homes cool in hot places</li><li><b>Small cosy rooms, fireplaces</b>: keep people warm in cold places</li><li><b>Steep roof</b>: stops snow piling up</li><li><b>Strong houses</b>: stand up to strong winds near the coast</li></ul></div>
+    <div class="tile" style="--c:var(--sharad)"><h3>A season trail across India</h3><ul><li><b>Rajasthan (hot)</b>: loose cotton, water, chaas, aam panna; havelis with thick walls and a courtyard</li><li><b>Kerala, Meghalaya (rainy)</b>: umbrellas, raincoats, sloping roofs; raised bamboo houses in Meghalaya</li><li><b>Kashmir, Himachal (cold)</b>: woollens, warm food; Kashmir houseboats; mountain homes with sloping roofs and strong walls</li></ul></div>
+    <div class="tile" style="--c:var(--shishir)"><h3>From the school papers</h3><ul><li><b>Punjab</b>: makki ki roti (with sarson ka saag)</li><li><b>West Bengal</b>: Durga Puja; rasogulla, mishti doi</li><li><b>Kashmir</b>: pashmina shawls, wooden handicrafts, houseboats</li><li><b>Assam</b>: tea gardens, the Brahmaputra river, Bihu</li></ul><p class="src">These four are not in the book chapter, but both practice papers ask about them.</p></div>
+  </div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Three more ideas from the book</h2>
+  <div class="grid3">
+    <div class="tile" style="--c:var(--varsha)"><h3>Nature gives us clues</h3><ul><li>Mangoes come to the market at about the same time every year.</li><li>Before rain: dark clouds, wind, the smell of wet soil, birds and ants.</li><li>Weather can change in one day. A season stays for many weeks.</li></ul></div>
+    <div class="tile" style="--c:var(--hemant)"><h3>Weather scientists</h3><ul><li>A weather scientist studies the Sun, wind, clouds, rain and seasons.</li><li>Tools: satellites, ocean buoys, weather stations.</li><li>A <b>climatologist</b> studies weather over many years. <b>Dr. Roxy Mathew Koll</b> studies how the Indian Ocean and the monsoon are connected; he found the Indian Ocean is warming.</li></ul></div>
+    <div class="tile" style="--c:var(--ok)"><h3>When nature's clues change</h3><ul><li>Some summers feel hotter. Rain can come too much, too little, or late. Snow and ice may melt faster.</li><li>This affects food, water, homes, clothes and festivals.</li><li><b>We can help</b>: plant trees, save water, reduce waste, do not waste electricity.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>"What would you choose, and why?"</h2>
+  <p class="sub">The trick: say the choice, then "because" and the reason. The first 8 are from the school papers, and the last 4 are the book's own Checkpoint questions.</p>
+  <div class="why" id="why"></div>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Mock paper (20 marks, 40 minutes)</h2>
+  <p class="sub">New questions in the school-paper pattern, using only what the book and papers teach. Let Ayansh write first, then show the answers and mark it together.</p>
+  <div class="tools"><button id="toggle">Show answers</button></div>
+  <div class="paper hide" id="paper">
+    <div class="sec"><h3>1. Fill in the blanks <small>5 marks</small></h3><ol type="a">
+      <li>India has ______ seasons called ritus. <span class="ans">six</span></li>
+      <li>Shishir is the ______ season. <span class="ans">winter</span></li>
+      <li>______ lets air pass through, so it is good for hot weather. <span class="ans">Cotton</span></li>
+      <li>The sky often becomes clearer after the rains in ______ (autumn). <span class="ans">Sharad</span></li>
+      <li>Houses built on ______ stay above floodwater. <span class="ans">stilts</span></li>
+    </ol></div>
+    <div class="sec"><h3>2. Match the following <small>6 marks</small></h3>
+      <div class="match">
+        <div>a. Vasant<br>b. Grishm<br>c. Varsha<br>d. Sharad<br>e. Hemanta<br>f. Shishir</div>
+        <div>1. Clouds bring rain, land turns green<br>2. Cold or foggy mornings<br>3. Flowers bloom, air feels fresh<br>4. Early winter, air begins to feel cool<br>5. Strong Sun, people look for shade<br>6. Sky clearer after the rains</div>
+      </div>
+      <p class="ans">a-3, b-5, c-1, d-6, e-4, f-2</p>
+    </div>
+    <div class="sec"><h3>3. What would you choose? Why? <small>4 marks</small></h3><ol type="a">
+      <li>A hot afternoon in Rajasthan: a woollen sweater or a loose cotton kurta?<br><span class="ans">Loose cotton kurta, because cotton lets air pass and keeps us cool.</span></li>
+      <li>A cold, foggy winter evening: watermelon or sesame laddoos with jaggery?<br><span class="ans">Sesame laddoos and jaggery, because they are filling and warming.</span></li>
+      <li>Lunch on a wet, rainy day: food kept out since morning or fresh, hot food?<br><span class="ans">Fresh, hot food, because food spoils faster in wet weather.</span></li>
+      <li>A house in a snowy place: flat roof or steep roof?<br><span class="ans">Steep roof, because it stops snow from piling up.</span></li>
+    </ol></div>
+    <div class="sec"><h3>4. Read the clue and identify <small>2 marks</small></h3><ol type="a">
+      <li>Mangoes in the market and a strong Sun. Which season is it? <span class="ans">Summer (Grishm)</span></li>
+      <li>I study the Sun, wind, clouds and rain using satellites, ocean buoys and weather stations. Who am I? <span class="ans">A weather scientist</span></li>
+    </ol></div>
+    <div class="sec"><h3>5. Answer the following <small>3 marks</small></h3><ol>
+      <li>Why do we wear woollen clothes in winter?<br><span class="ans">Wool keeps warm air near the body, so it keeps us warm.</span></li>
+      <li>Why do people celebrate harvest festivals like Pongal, Lohri and Bihu?<br><span class="ans">To thank nature and farmers for the harvest.</span></li>
+      <li>Write two ways we can help when nature's clues change.<br><span class="ans">Plant trees and save water. (Also: reduce waste, do not waste electricity.)</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Study plan, 2 to 14 December</h2>
+  <p class="sub">About 20 minutes a day. Tick a day when it is done (ticks are saved on this device only).</p>
+  <ol class="plan" id="plan"></ol>
+  <p class="note">Book: Argus, Curriculum, EVS, Seasons and Lifestyle flipbook. School papers: Message Center, Subject Group, EVS, Files tab (G2EVSSA3PP1 and PP2, QP and AK).</p>
+</div></section>
+
+<section class="band tinted"><div class="wrap">
+  <h2>Whole SA3 timetable and syllabus</h2>
+  <p class="sub">Each paper is out of 20 marks, except ICT (10). Exams run 8:45 to 9:30 am.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Date</th><th>Subject</th><th>Portion</th></tr></thead>
+    <tbody>
+      <tr><td class="n" data-l="Date">Fri 11 Dec</td><td data-l="Subject">ICT</td><td data-l="Portion">Tux Math: The World of Numbers</td></tr>
+      <tr><td class="n" data-l="Date">Mon 14 Dec</td><td data-l="Subject"><b>EVS</b></td><td data-l="Portion">Seasons and Lifestyle</td></tr>
+      <tr><td class="n" data-l="Date">Tue 15 Dec</td><td data-l="Subject">English</td><td data-l="Portion">Prose: The Wonderful Toymaker. Grammar: masculine and feminine nouns, past and present tense, capital letters and question marks, irregular verbs, possessive pronouns, prepositions, conjunctions (and, but, or), comprehension or picture composition</td></tr>
+      <tr><td class="n" data-l="Date">Wed 16 Dec</td><td data-l="Subject">Math</td><td data-l="Portion">Subtraction of 3-digit numbers (with and without regrouping, word problems); multiplication (tables of 2, 3, 4, 5, 6, 10, multiplying by 0, word problems); time (clock, half past, a.m. and p.m., estimating duration, calendar)</td></tr>
+      <tr><td class="n" data-l="Date">Thu 17 Dec</td><td data-l="Subject">Hindi</td><td data-l="Portion">कविता: कोयल; एक जैसे शब्द (पर्यायवाची); गिनती; कहानी: तेनालीराम की चतुराई; कौन, कैसा, कितना; चित्र वर्णन; अनुच्छेद लेखन</td></tr>
+      <tr><td class="n" data-l="Date">Fri 18 Dec</td><td data-l="Subject">Marathi</td><td data-l="Portion">मात्रा: ऐ, ओ, औ, अं; भाज्या: पालेभाज्या, फळभाज्या (home worksheet)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+const S=[
+ {k:'vasant',n:'Vasant',e:'Spring',m:'about March and April',b:'Flowers bloom and the air feels fresh.',c:'Light, comfortable clothes',fe:'Holi, when spring brings flowers and colour',eg:'Look for the clue patch "flowers and butterflies": that is spring. The colours we throw at Holi match the colours in the garden.'},
+ {k:'grishma',n:'Grishm',e:'Summer',m:'about May and June',b:'The Sun is strong, so people look for shade and water.',c:'Loose cotton clothes (cotton lets air pass through)',f:'Mangoes, watermelon, buttermilk (chaas), coconut water, aam panna',eg:'Mangoes in the market and a strong Sun are summer clues. In hot Rajasthan, people wear loose cotton and drink chaas and aam panna.'},
+ {k:'varsha',n:'Varsha',e:'Rainy season',m:'about July and August',b:'Clouds bring rain and the land turns green.',c:'Raincoat, umbrella, waterproof fabric',f:'Fresh, hot food, because food spoils faster in wet weather',fe:'Onam, when the land is green after the rains',eg:'Sprinkle water on a raincoat: the drops bead up. On a cotton T-shirt, they soak in. That is why raincoats are waterproof.'},
+ {k:'sharad',n:'Sharad',e:'Autumn',m:'about September and October',b:'The sky often becomes clearer after the rains.',eg:'After the monsoon in Pune, look up on an October afternoon: fewer clouds and a clear blue sky. That is Sharad.'},
+ {k:'hemant',n:'Hemanta',e:'Pre-winter (early winter)',m:'about November and December',b:'Early winter. The air begins to feel cool.',c:'A light sweater on cool mornings',eg:'Right now in Pune it is Hemanta: cool air at the school bus stop in the morning. Winter is coming next.'},
+ {k:'shishir',n:'Shishir',e:'Winter',m:'about January and February',b:'Mornings may be cold or foggy in many places.',c:'Woollen clothes (wool keeps warm air near the body)',f:'Sesame laddoos and jaggery, which are filling and warming; hot soup',fe:'Lohri, Pongal, Makar Sankranti (harvest festivals in January)',eg:'"Fog and woollen clothes" is the book\'s clue for winter. At Makar Sankranti we eat til-gul laddoos, made of sesame and jaggery.'}
+];
+const W=[
+ ['School paper','Days are getting shorter and colder. What change in lifestyle is best?','Wear warm clothes and enjoy warm food and drinks.'],
+ ['School paper','A family trip to the desert in summer. What helps you stay comfortable?','Wear light-coloured, loose clothes and drink water regularly.'],
+ ['School paper','A traditional celebration in West Bengal. Which festival and food?','Durga Puja, and Bengali sweets like rasogulla and mishti doi.'],
+ ['School paper','A scrapbook about Kashmir. What shows its culture?','Pashmina shawls, wooden handicrafts and houseboats.'],
+ ['School paper','Spring festival: Diwali or Holi?','Holi, because it comes when spring brings flowers and colours.'],
+ ['School paper','Jacket for heavy rain: cotton or waterproof fabric?','Waterproof, because water beads up and does not soak in.'],
+ ['School paper','Cold winter day: aam panna, watermelon, or sesame laddoos and jaggery?','Sesame laddoos and jaggery, because they are filling and keep us warm.'],
+ ['School paper','Heavy rainfall: flat roof or sloping roof?','Sloping roof, because rainwater slides off easily.'],
+ ['Book checkpoint','Look at each clue and write the season: mangoes and strong Sun; dark clouds and puddles; fog and woollen clothes; flowers and butterflies.','Summer; rainy season; winter; spring.'],
+ ['Book checkpoint','A child in Finland and a child in Chennai both say it is a cold morning. Would they wear the same clothes?','No. A cold morning in Finland is much colder than in Chennai, so that child needs heavy woollens. In Chennai, a light layer is enough.'],
+ ['Book checkpoint','If very little rain falls in your town one year, what might change first?','Less water to drink and use, plants and crops dry up, and it may feel hotter.'],
+ ['Book checkpoint','Picture A: thick walls, shaded veranda, cactus. Picture B: sloping roof, house on stilts, umbrella. What is the weather in each?','A is a hot, dry place. B is a rainy place.']
+];
+const P=[
+ ['Wed 2 Dec','Read book pages 29 to 31 together (nature\'s clues, the six ritus). Learn the names in order with the wheel.'],
+ ['Thu 3 Dec','Pages 32 to 35: clothes and food. Do the fabric test with cotton, wool and a raincoat.'],
+ ['Fri 4 Dec','Pages 36 to 38: festivals and homes. Then the four states from the school papers.'],
+ ['Sat 5 Dec','Pages 39 to 44: checkpoints, weather scientists, and how we can help nature.'],
+ ['Sun 6 Dec','School practice paper PP1, 40 minutes, then check it with the answer key.'],
+ ['Mon 7 Dec','Fix PP1 mistakes. Say the "why" answers aloud, then write three of them.'],
+ ['Tue 8 Dec','School practice paper PP2, then check with the key.'],
+ ['Wed 9 Dec','Mock paper on this page, 40 minutes, then mark it together.'],
+ ['Thu 10 Dec','Only 10 minutes of EVS: the book\'s clue game. Focus on ICT for tomorrow.'],
+ ['Fri 11 Dec','ICT exam day. Evening: quick oral quiz on the six ritus.'],
+ ['Sat 12 Dec','Write the spellings: Vasant, Grishm, Varsha, Sharad, Hemanta, Shishir. Redo any wrong answers.'],
+ ['Sun 13 Dec','Light revision with the wheel, pack a transparent pouch, sleep early.'],
+ ['Mon 14 Dec','EVS exam, 8:45 am. Reach school by 8:10.',1]
+];
+const card=document.getElementById('card');
+const wheel=document.getElementById('wheel');
+let sel=4;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function showCard(){const s=S[sel];const rows=[['Clothes',s.c],['Food',s.f],['Festival',s.fe]].filter(r=>r[1]);card.innerHTML=`<div class="card" style="--c:var(--${s.k})"><div class="hi">Season ${sel+1} of 6, ${esc(s.m)}</div><h3>${esc(s.n)}</h3><div style="font-family:Fredoka,sans-serif;font-size:20px">${esc(s.e)}</div><p class="book">Book: ${esc(s.b)}</p>${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}<div class="eg"><b>Real-life example:</b> ${esc(s.eg)}</div></div>`}
+function arc(cx,cy,r0,r1,a0,a1){const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const[a,b]=p(r1,a0),[c,d]=p(r1,a1),[e,f]=p(r0,a1),[g,h]=p(r0,a0);return`M${a} ${b}A${r1} ${r1} 0 0 1 ${c} ${d}L${e} ${f}A${r0} ${r0} 0 0 0 ${g} ${h}Z`}
+function drawWheel(){const C=200,step=Math.PI*2/6;let out='';S.forEach((s,i)=>{const a0=-Math.PI/2+i*step+.015,a1=a0+step-.03,mid=(a0+a1)/2,on=i===sel,r1=on?192:178,dx=on?8*Math.cos(mid):0,dy=on?8*Math.sin(mid):0;const tx=C+128*Math.cos(mid),ty=C+128*Math.sin(mid);const lab=s.e.replace(' (early winter)','').replace(' season','');out+=`<g class="seg" tabindex="0" role="button" aria-label="${s.n}, ${s.e}" data-i="${i}" transform="translate(${dx} ${dy})"><path d="${arc(C,C,78,r1,a0,a1)}" fill="var(--${s.k})" opacity="${on?1:.82}"/><text x="${tx}" y="${ty-4}" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-size="21" font-weight="600">${s.n}</text><text x="${tx}" y="${ty+17}" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif" font-size="14" font-weight="700">${lab}</text></g>`});
+ out+=`<circle cx="${C}" cy="${C}" r="70" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="${C}" y="${C-8}" text-anchor="middle" fill="var(--ink)" font-family="Fredoka,sans-serif" font-size="20" font-weight="600">6 ritus</text><text x="${C}" y="${C+16}" text-anchor="middle" fill="var(--mute)" font-family="Nunito,sans-serif" font-size="14" font-weight="700">tap a season</text>`;
+ wheel.innerHTML=`<svg viewBox="-6 -6 412 412">${out}</svg>`;
+ wheel.querySelectorAll('g.seg').forEach(g=>{const go=()=>{sel=+g.dataset.i;drawWheel();showCard();const n=wheel.querySelector(`g[data-i="${sel}"]`);n&&n.focus()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
+drawWheel();showCard();
+document.getElementById('tiles').innerHTML=S.map(s=>`<div class="tile" style="--c:var(--${s.k})"><h3>${s.n}: ${s.e}</h3><ul><li>${esc(s.b)}</li>${s.c?`<li><b>Wear:</b> ${esc(s.c)}</li>`:''}${s.f?`<li><b>Eat:</b> ${esc(s.f)}</li>`:''}${s.fe?`<li><b>Festival:</b> ${esc(s.fe)}</li>`:''}</ul></div>`).join('');
+document.getElementById('why').innerHTML=W.map(w=>`<div class="q"><div class="tag">${w[0]}</div><p>${esc(w[1])}</p><p class="a">${esc(w[2])}</p></div>`).join('');
+const paper=document.getElementById('paper'),tg=document.getElementById('toggle');
+tg.addEventListener('click',()=>{const h=paper.classList.toggle('hide');tg.textContent=h?'Show answers':'Hide answers'});
+let done={};try{done=JSON.parse(localStorage.getItem('evsplan')||'{}')}catch(e){}
+const plan=document.getElementById('plan');
+plan.innerHTML=P.map((p,i)=>`<li class="${p[2]?'exam':''}${done[i]?' done':''}"><input type="checkbox" id="p${i}" ${done[i]?'checked':''} aria-label="Done: ${p[0]}"><label class="d" for="p${i}">${p[0]}</label><span class="t">${esc(p[1])}</span></li>`).join('');
+plan.addEventListener('change',e=>{const i=+e.target.id.slice(1);done[i]=e.target.checked;e.target.closest('li').classList.toggle('done',e.target.checked);try{localStorage.setItem('evsplan',JSON.stringify(done))}catch(err){}});
+const exam=new Date(2026,11,14),now=new Date();now.setHours(0,0,0,0);const d=Math.round((exam-now)/864e5);
+document.getElementById('days').textContent=d>1?d+' days':d===1?'1 day':d===0?'Today':'Done';
+}
+</script>
+
+</body>
+</html>

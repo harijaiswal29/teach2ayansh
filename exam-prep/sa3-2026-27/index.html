@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ayansh SA3 Prep, December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#14213d,#eef2f7);--mute:light-dark(#4b5568,#a9b3c2);--line:light-dark(#e3e7ee,#2a323d);--panel:light-dark(#f6f8fb,#18202a);
+--ict:#0e8fa8;--evs:#16a34a;--eng:#2563eb;--math:#ea580c;--hin:#7c3aed;--mar:#e0457b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px,env(safe-area-inset-left,0px))}
+h1{font:700 clamp(30px,6vw,48px)/1.1 Fredoka,system-ui,sans-serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;font-weight:600}
+.next{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:800;margin-bottom:24px}
+.next b{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:18px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.card.done{opacity:.6}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h2{font:600 26px/1.1 Fredoka,system-ui,sans-serif;margin:0;color:var(--c)}
+.date{font-weight:800;font-size:15px}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--c);color:#fff;white-space:nowrap}
+.topics{margin:0;color:var(--mute);font-size:15px}
+.topics [lang]{font-family:"Noto Sans Devanagari",Nunito,sans-serif}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.btns a{display:block;text-align:center;text-decoration:none;font:600 18px/1 Fredoka,system-ui,sans-serif;padding:14px 8px;border-radius:12px;border:2px solid var(--c);color:var(--c);background:var(--bg)}
+.btns a.quiz{background:var(--c);color:#fff}
+.btns a:hover,.btns a:focus-visible{filter:brightness(1.1);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent)}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+.games{margin:0;font-size:15px;font-weight:700}.games a{color:var(--c)}
+.home{display:inline-block;margin-bottom:14px;color:var(--mute);font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="home" href="../../">&larr; All of Ayansh's games</a>
+  <h1>Ayansh's SA3 Prep</h1>
+  <p class="sub">Grade 2, Assessment 3, December 2026. Read the Prep page first, then try the Quiz.</p>
+  <div class="next" id="next">Exams run 11 to 18 December</div>
+  <ul class="grid" id="grid">
+    <li class="card" style="--c:var(--ict)" data-date="2026-12-11">
+      <div class="head"><h2>ICT</h2><span class="date">Fri 11 Dec</span></div>
+      <p class="topics">Tux Math (book chapter 6)</p>
+      <div class="btns"><a href="ICT-prep.html">Prep</a><a class="quiz" href="ICT-quiz.html">Quiz</a></div>
+    </li>
+    <li class="card" style="--c:var(--evs)" data-date="2026-12-14">
+      <div class="head"><h2>EVS</h2><span class="date">Mon 14 Dec</span></div>
+      <p class="topics">Seasons and Lifestyle</p>
+      <p class="games">Game: <a href="../../evs/seasons-and-lifestyle/season-quilt-trail.html">Season Quilt Trail</a></p>
+      <div class="btns"><a href="EVS-prep.html">Prep</a><a class="quiz" href="EVS-quiz.html">Quiz</a></div>
+    </li>
+    <li class="card" style="--c:var(--eng)" data-date="2026-12-15">
+      <div class="head"><h2>English</h2><span class="date">Tue 15 Dec</span></div>
+      <p class="topics">The Wonderful Toymaker, plus grammar</p>
+      <div class="btns"><a href="English-prep.html">Prep</a><a class="quiz" href="English-quiz.html">Quiz</a></div>
+    </li>
+    <li class="card" style="--c:var(--math)" data-date="2026-12-16">
+      <div class="head"><h2>Maths</h2><span class="date">Wed 16 Dec</span></div>
+      <p class="topics">3-digit subtraction, multiplication tables, time and calendar</p>
+      <p class="games">Games: <a href="../../maths/subtraction/take-away-bazaar.html">Take-Away Bazaar</a>, <a href="../../maths/multiplication/multiplication-fair.html">Multiplication Fair</a>, <a href="../../maths/multiplication/times-quest.html">Times Quest</a>, <a href="../../maths/time/tick-tock-town.html">Tick-Tock Town</a></p>
+      <div class="btns"><a href="Maths-prep.html">Prep</a><a class="quiz" href="Maths-quiz.html">Quiz</a></div>
+    </li>
+    <li class="card" style="--c:var(--hin)" data-date="2026-12-17">
+      <div class="head"><h2>Hindi</h2><span class="date">Thu 17 Dec</span></div>
+      <p class="topics"><span lang="hi">कोयल, तेनालीराम की चतुराई, पर्यायवाची, गिनती, कौन/कैसा/कितना, चित्र वर्णन, अनुच्छेद</span></p>
+      <div class="btns"><a href="Hindi-prep.html">Prep</a><a class="quiz" href="Hindi-quiz.html">Quiz</a></div>
+    </li>
+    <li class="card" style="--c:var(--mar)" data-date="2026-12-18">
+      <div class="head"><h2>Marathi</h2><span class="date">Fri 18 Dec</span></div>
+      <p class="topics"><span lang="mr">मात्रा ऐ ओ औ अं, भाज्या</span></p>
+      <div class="btns"><a href="Marathi-prep.html">Prep</a><a class="quiz" href="Marathi-quiz.html">Quiz</a></div>
+    </li>
+  </ul>
+  <p class="foot">Quiz answers are saved on this device, so Ayansh can stop and come back later.</p>
+</main>
+<script>
+(function(){
+  var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var next=null;
+  document.querySelectorAll('.card').forEach(function(c){
+    var p=c.dataset.date.split('-'), d=new Date(+p[0],+p[1]-1,+p[2]);
+    var days=Math.round((d-today)/864e5), tag=document.createElement('span');
+    tag.className='tag';
+    if(days<0){c.classList.add('done');tag.textContent='Done';}
+    else{
+      tag.textContent=days===0?'Today':days===1?'Tomorrow':'In '+days+' days';
+      if(!next)next={name:c.querySelector('h2').textContent,days:days};
+    }
+    c.querySelector('.head').appendChild(tag);
+  });
+  var n=document.getElementById('next');
+  if(next){n.innerHTML='Next exam: <b>'+next.name+'</b> '+(next.days===0?'is today. Good luck!':next.days===1?'is tomorrow':'in '+next.days+' days');}
+  else{n.textContent='All SA3 exams are done. Well done, Ayansh!';}
+})();
+</script>
+</body>
+</html>
