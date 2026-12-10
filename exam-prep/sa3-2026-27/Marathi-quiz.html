@@ -89,6 +89,19 @@ button,select,input{font:700 16px Nunito,'Noto Sans Devanagari',sans-serif;borde
 .tip{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
 .q .emo{font-size:34px;line-height:1.1;vertical-align:middle;font-family:system-ui,sans-serif}
+
+[hidden]{display:none!important}
+.fb.key{color:var(--ink);background:var(--panel);border:1.5px dashed var(--ink);border-radius:10px;padding:6px 10px;display:inline-block}
+.fb.wait{color:var(--mute)}
+.q.waiting{border-style:dashed}
+.pinbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+.pinbox form{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:340px;width:100%;display:grid;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.pinbox h3{margin:0;font:600 22px/1.2 Fredoka,system-ui,sans-serif}
+.pinbox p{margin:0;color:var(--mute);font-size:15px}
+.pinbox input{font:600 26px Fredoka,system-ui,sans-serif;letter-spacing:.35em;text-align:center;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%;background:var(--bg);color:var(--ink)}
+.pinbox .pinmsg{color:var(--bad);font-weight:800}
+body.parent .bar{background:color-mix(in srgb,#f59e0b 22%,var(--bg))}
+body.parent #pbtn{border-color:#b45309;color:#b45309}
 </style>
 </head>
 <body>
@@ -112,166 +125,192 @@ button,select,input{font:700 16px Nunito,'Noto Sans Devanagari',sans-serif;borde
   </div>
 </div></section>
 
-<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset">Start again</button></div></div>
+<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset" type="button" hidden>Start again</button><button class="btn ghost" id="pbtn" type="button">🔒 Parent</button></div></div>
 
 <main id="quiz"></main>
+<div class="pinbox" id="pinbox" hidden><form autocomplete="off"><h3>Parents only</h3><p>Enter the parent PIN to see answers, mark written answers, or start again.</p><input type="password" inputmode="numeric" maxlength="8" aria-label="Parent PIN"><p class="pinmsg" hidden></p><div class="act"><button class="btn" type="submit">Unlock</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form></div>
+
 
 <section class="band"><div class="wrap">
   <div class="done" id="result"></div>
   <div class="tips">
     <div class="tip"><b>How to use</b><br>Let him read each word aloud before tapping. For sections B, C and F, ask him to point at the flags or the dot first.</div>
-    <div class="tip"><b>Writing answers</b><br>For section I, let him write the words on paper, then open the model answer and mark it yourself.</div>
-    <div class="tip"><b>Practise again</b><br>Coral squares are the ones to revisit. "Start again" clears everything and shuffles the choices.</div>
+    <div class="tip"><b>Writing answers</b><br>For section I, let him write the words on paper, then tap "Done, lock my answer". A parent taps 🔒 Parent, enters the PIN and marks it against the model answer.</div>
+    <div class="tip"><b>Practise again</b><br>Every question gets one try, and the answers stay hidden. Coral squares are the ones to go over together in parent mode. Only a parent can "Start again".</div>
   </div>
 </div></section>
 
 <script>
 {
-const SECS=[
-{id:'which',c:'--st',t:'A. कोणती मात्रा?',sub:'Which of the four new matras is in the word? Count the flags or look for a dot',type:'mcq',order:['ऐ','ओ','औ','अं'],q:[
- ['बैल (bullock)',['ऐ','ओ','औ','अं'],'Two flags on top: बै.'],
- ['घोडा (horse)',['ओ','ऐ','औ','अं'],'A standing line and one flag: घो.'],
- ['चौक (road crossing)',['औ','ऐ','ओ','अं'],'A standing line and two flags: चौ.'],
- ['उंट (camel)',['अं','ऐ','ओ','औ'],'A dot on उ.'],
- ['पैसा (money)',['ऐ','ओ','औ','अं'],'पै has two flags.'],
- ['मोर (peacock)',['ओ','ऐ','औ','अं'],'मो has one flag.'],
- ['नौका (boat)',['औ','ऐ','ओ','अं'],'नौ has two flags.'],
- ['घंटा (bell)',['अं','ऐ','ओ','औ'],'A dot on घ.'],
- ['मैना (myna)',['ऐ','ओ','औ','अं'],'मै has two flags.'],
- ['टोपी (cap)',['ओ','ऐ','औ','अं'],'टो has one flag.'],
- ['औषध (medicine)',['औ','ऐ','ओ','अं'],'The word starts with the letter औ.'],
- ['पतंग (kite)',['अं','ऐ','ओ','औ'],'A dot on त.'],
- ['कैरी (raw mango)',['ऐ','ओ','औ','अं'],'कै has two flags.'],
- ['ओठ (lips)',['ओ','ऐ','औ','अं'],'The word starts with the letter ओ.'],
- ['दौत (ink pot)',['औ','ऐ','ओ','अं'],'दौ has two flags (paper Q1).'],
- ['शंभर (hundred)',['अं','ऐ','ओ','औ'],'A dot on श (paper Q3).']
-]},
-{id:'fix',c:'--wd',t:'B. योग्य मात्रा जोडा',sub:'The word has lost its matra. Pick the right word for the picture (paper Q1)',type:'mcq',q:[
- ['🐪 उट',['उंट','ऊट','उट'],'Camel: the dot sits on उ (paper Q1).'],
- ['🖋️ दत',['दौत','दोत','दैत'],'Ink pot: two flags (paper Q1).'],
- ['👄 आठ',['ओठ','औठ','आंठ'],'Lips: आ with one flag is ओ. आठ means eight (paper Q1).'],
- ['🪔 अक्षण',['औक्षण','ओक्षण','अंक्षण'],'The aarti with a lamp: अ becomes औ (paper Q1).'],
- ['🪀 भवरा',['भोवरा','भौवरा','भैवरा'],'Spinning top: one flag on भ (paper Q1).'],
- ['🐂 बल',['बैल','बेल','बौल'],'Bullock: two flags. बेल is a creeper.'],
- ['💰 पसा',['पैसा','पोसा','पौसा'],'Money: two flags on प.'],
- ['🦚 मर',['मोर','मौर','मैर'],'Peacock: one flag.'],
- ['🔔 घटा',['घंटा','घैटा','घौटा'],'Bell: a dot on घ.'],
- ['🚣 नका',['नौका','नोका','नैका'],'Boat: two flags.'],
- ['🍊 सत्रे',['संत्रे','सैत्रे','सोत्रे'],'Orange: a dot on स.'],
- ['🧢 टपी',['टोपी','टौपी','टैपी'],'Cap: one flag.']
-]},
-{id:'build',c:'--gn',t:'C. शब्द तयार करा',sub:'Join the blocks into a word (paper Q2)',type:'mcq',q:[
- ['घ + अं + टा =',['घंटा','घैटा','घोटा'],'The dot goes on घ (paper Q2).'],
- ['घ + ओ + डा =',['घोडा','घौडा','घैडा'],'One flag on घ (paper Q2).'],
- ['म + अं + ग + ल =',['मंगल','मैगल','मौगल'],'The dot goes on म (paper Q2).'],
- ['न + औ + द + ल =',['नौदल','नोदल','नैदल'],'Two flags on न. नौदल is the navy (paper Q2).'],
- ['ब + ऐ + ल =',['बैल','बेल','बौल'],'Two flags on ब.'],
- ['च + औ + क =',['चौक','चोक','चैक'],'Two flags on च.'],
- ['प + अं + खा =',['पंखा','पैखा','पोखा'],'Fan: the dot goes on प.'],
- ['ट + ओ + पी =',['टोपी','टौपी','टैपी'],'Cap: one flag on ट.'],
- ['प + त + अं + ग =',['पतंग','पंतग','पतैग'],'The dot goes on त, the letter just before it.'],
- ['स + ऐ + नि + क =',['सैनिक','सेनिक','सौनिक'],'Soldier: two flags on स.']
-]},
-{id:'pic',c:'--tn',t:'D. चित्र ओळखा',sub:'What is in the picture?',type:'mcq',q:[
- ['🦚',['मोर','मैना','पोपट'],'Peacock, our national bird.'],
- ['🐴',['घोडा','बैल','उंट'],'Horse.'],
- ['🐪',['उंट','घोडा','बैल'],'Camel.'],
- ['🔔',['घंटा','पंखा','हंडा'],'Bell.'],
- ['🪁',['पतंग','पंखा','होडी'],'Kite.'],
- ['🦜',['पोपट','मोर','मैना'],'Parrot.'],
- ['💍',['अंगठी','मोती','पैसा'],'Ring.'],
- ['🧢',['टोपी','थैली','दोरी'],'Cap.'],
- ['💯',['शंभर','मंगल','संत्रे'],'One hundred (paper Q3).'],
- ['🦪',['मोती','अंडे','आंबा'],'A pearl in its shell (paper Q3).'],
- ['🏺',['हंडा','घंटा','दौत'],'A big water pot (paper Q4).'],
- ['🚦',['चौक','चोर','औजार'],'A road crossing with a signal (paper Q4).'],
- ['🍊',['संत्रे','आंबा','कैरी'],'Orange.'],
- ['💊',['औषध','औजार','अंडे'],'Medicine.']
-]},
-{id:'veg',c:'--pr',t:'E. भाज्या',sub:'Vegetable names (syllabus; paper Q3 had गाजर and पालक)',type:'mcq',q:[
- ['🥕 ही कोणती भाजी?',['गाजर','मुळा','बटाटा'],'Carrot (paper Q3).'],
- ['🥬 ही कोणती भाजी?',['पालक','मेथी','कोबी'],'Spinach (paper Q3).'],
- ['🍅 ही कोणती भाजी?',['टोमॅटो','वांगे','मिरची'],'Tomato.'],
- ['🍆 ही कोणती भाजी?',['वांगे','भोपळा','काकडी'],'Brinjal.'],
- ['🥔 ही कोणती भाजी?',['बटाटा','कांदा','रताळे'],'Potato.'],
- ['🧅 ही कोणती भाजी?',['कांदा','लसूण','बटाटा'],'Onion.'],
- ['🥒 ही कोणती भाजी?',['काकडी','भेंडी','कारले'],'Cucumber.'],
- ['🌶️ ही कोणती भाजी?',['मिरची','टोमॅटो','गाजर'],'Green chilli.'],
- ['🎃 ही कोणती भाजी?',['भोपळा','कोबी','वांगे'],'Pumpkin.'],
- ['🫛 ही कोणती भाजी?',['मटार','भेंडी','मेथी'],'Green peas.'],
- ['Which is "okra" (lady finger)?',['भेंडी','मेथी','मुळा'],'भेंडी: long, green, a little sticky inside.'],
- ['Which is "coriander"?',['कोथिंबीर','कोबी','कारले'],'कोथिंबीर, sprinkled on पोहे.'],
- ['Which vegetable name has the अं dot?',['कांदा','बटाटा','गाजर'],'कां has a dot.'],
- ['Which vegetable name has ओ (one flag)?',['भोपळा','पालक','मिरची'],'भो has one flag.']
-]},
-{id:'spell',c:'--wd',t:'F. बरोबर शब्द निवडा',sub:'Which spelling is right? One flag, two flags, or a dot',type:'mcq',q:[
- ['🐂 bullock',['बैल','बेल'],'Two flags. बेल is a creeper plant.'],
- ['🐴 horse',['घोडा','घौडा'],'One flag.'],
- ['🚦 road crossing',['चौक','चोक'],'Two flags.'],
- ['🐪 camel',['उंट','ऊट'],'उ with a dot.'],
- ['👄 lips',['ओठ','आठ'],'आठ means eight.'],
- ['🪔 aarti with a lamp',['औक्षण','ओक्षण'],'Two flags (paper Q1).'],
- ['⚓ navy',['नौदल','नोदल'],'Two flags (paper Q2).'],
- ['🪀 spinning top',['भोवरा','भौवरा'],'One flag (paper Q1).'],
- ['🐂🛞 bullock cart',['बैलगाडी','बैल गाडी'],'One word, no space (paper Q4).'],
- ['🔧 tool',['औजार','औजर'],'Keep the आ matra on जा (paper Q5).']
-]},
-{id:'sent',c:'--po',t:'G. चित्राऐवजी शब्द',sub:'Which word goes in place of the picture? (paper Q4)',type:'mcq',q:[
- ['सीता, 🚦 बघ.',['चौक','चोर','हंडा'],'सीता, चौक बघ. (paper Q4)'],
- ['सीता, 🦹 आला.',['चोर','चौक','बैलगाडी'],'सीता, चोर आला. (paper Q4)'],
- ['सीता, पाण्याचा 🏺 आण.',['हंडा','चौक','चोर'],'सीता, पाण्याचा हंडा आण. (paper Q4)'],
- ['सीता, त्या 🐂🛞 मध्ये बस.',['बैलगाडी','हंडा','चौक'],'सीता, त्या बैलगाडीमध्ये बस. (paper Q4)'],
- ['आकाशात 🪁 उडतो.',['पतंग','पंखा','मोर'],'A kite flies in the sky.'],
- ['पावसात 🦚 नाचतो.',['मोर','पोपट','घोडा'],'The peacock dances in the rain.'],
- ['मंदिरात 🔔 वाजते.',['घंटा','हंडा','पंखा'],'The bell rings in the temple.'],
- ['🐂 गाडी ओढतो.',['बैल','उंट','मोर'],'The bullock pulls the cart.'],
- ['आजोबा 💊 घेतात.',['औषध','औजार','अंडे'],'Grandpa takes medicine.'],
- ['रात्री आकाशात 🌙 दिसतो.',['चंद्र','पतंग','मोर'],'The moon is seen at night.']
-]},
-{id:'ra',c:'--cj',t:'H. र जोडा',sub:'Add र at the end (paper Q5)',type:'mcq',q:[
- ['औजा + र =',['औजार','औजर','औजारा'],'Tool (paper Q5).'],
- ['सौदाग + र =',['सौदागर','सौदागार','सोदागर'],'Trader (paper Q5).'],
- ['फौजदा + र =',['फौजदार','फौजदर','फोजदार'],'Police officer (paper Q5).'],
- ['मो + र =',['मोर','मौर','मोरा'],'Peacock.'],
- ['चो + र =',['चोर','चौर','चोरा'],'Thief.'],
- ['मंदि + र =',['मंदिर','मंदीर','मदिर'],'Temple.'],
- ['शंभ + र =',['शंभर','शभर','शंभार'],'One hundred.'],
- ['सुंद + र =',['सुंदर','सुदर','सुंदार'],'Beautiful.']
-]},
-{id:'write',c:'--wr',t:'I. लिहा',sub:'Write on paper first, then open the model answer',type:'open',q:[
- ['Write two words with ऐ (two flags).','बैल, पैसा (also कैरी, मैना, सैनिक, थैली).'],
- ['Write two words with ओ (one flag).','घोडा, मोर (also टोपी, होडी, पोपट, ओठ).'],
- ['Write two words with औ.','चौक, नौका (also औषध, दौत, औजार, नौदल).'],
- ['Write two words with अं (a dot).','उंट, घंटा (also पतंग, पंखा, शंभर, आंबा).'],
- ['Write the names of four vegetables.','गाजर, पालक, टोमॅटो, बटाटा (any four correct names).'],
- ['Write the word for the picture and the whole sentence: आकाशात 🪁 उडतो.','आकाशात पतंग उडतो.'],
- ['Write the ऐ, ओ, औ, अं row for क (बाराखडी).','कै, को, कौ, कं']
-]}
-];
+const SECS=(()=>{const k='ea4b1694e9526814',b=atob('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'.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);return new Function('return '+new TextDecoder().decode(u))()})();
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pic=()=>'';
 const emo=s=>s.replace(/(\p{Extended_Pictographic}(?:\uFE0F|\u200D|\p{Extended_Pictographic})*)/gu,'<span class="emo">$1</span>');
 const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');
-let st={};try{st=JSON.parse(localStorage.getItem('marquiz')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('marquiz',JSON.stringify(st))}catch(e){}};
+/* FAIR PLAY: one try per question, answers and model answers only in parent mode (PIN). */
+const STORE='marquiz',NUMERIC=false,WORD='squares';
+const emoF=typeof emo==='function'?emo:(s=>s),picF=typeof pic==='function'?pic:(()=>'');
+const PIN_SALT='ea798e9756c9870a',PIN_HASH='3adaba3b66e863f079f6cb742093f0533e6bae0364de3f2c639ae5d4200204ff';
+function sha256(str){const K=[],H=[];let p=2;for(let c=0;c<64;p++){let ok=1;for(let d=2;d*d<=p;d++)if(p%d===0){ok=0;break}if(ok){if(c<8)H[c]=(Math.pow(p,1/2)*4294967296)|0;K[c++]=(Math.pow(p,1/3)*4294967296)|0}}
+ const b=unescape(encodeURIComponent(str)),w=[],l=b.length*8;let i;for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;
+ const r=(x,n)=>(x>>>n)|(x<<(32-n));let h=H.slice();
+ for(i=0;i<w.length;i+=16){const W=[];let [a,bb,c,d,e,f,g,hh]=h;for(let j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{const s0=r(W[j-15],7)^r(W[j-15],18)^(W[j-15]>>>3),s1=r(W[j-2],17)^r(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0}
+  const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[j]+W[j])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+  h=[a,bb,c,d,e,f,g,hh].map((x,k)=>(x+h[k])|0)}
+ return h.map(x=>('00000000'+(x>>>0).toString(16)).slice(-8)).join('')}
+let PARENT=false,pTimer=null;
+let ANS={},WHY={},MODEL={};
+let st={};try{st=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(st))}catch(e){}};
 let items=[];
-function build(){items=[];let html='',qn=0;
+const gridEl=document.getElementById('grid')||document.getElementById('quilt');
+function build(){items=[];ANS={};WHY={};MODEL={};let html='',qn=0;
 SECS.forEach(s=>{
  html+=`<section class="band qs" id="${s.id}" style="--c:var(${s.c})"><div class="wrap"><div class="shead"><h2>${s.t}</h2><small>${s.sub}</small></div>${s.intro?`<div class="passage">${s.intro}</div>`:''}`;
- s.q.forEach((q,i)=>{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});
-  if(s.type==='mcq'){const opts=s.order?s.order:(q[4]||s.fixed?q[1]:shuf(q[1]));
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-ans="${esc(q[1][0])}"><p><span class="n">${qn}.</span>${emo(esc(q[0]))}</p>${pic(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
-  else if(s.type==='num'){
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-num="${esc(q[1])}"><p><span class="n">${qn}.</span>${emo(esc(q[0]))}</p><div class="ans"><input type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
-  else{
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-open="1"><p><span class="n">${qn}.</span>${emo(esc(q[0]))}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn ghost" data-show="${key}">Show model answer</button></div><div class="model" hidden><b>Model answer:</b> ${esc(q[1])}${q[2]?pic(q[2]):''}<div class="act"><button class="btn" data-mark="ok">Got it right</button><button class="btn ghost" data-mark="no">Practise again</button></div></div></div>`}
+ s.q.forEach((q,i)=>{
+  if(s.type==='mcq'){qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});ANS[key]=q[1][0];WHY[key]=q[2];
+   const opts=s.order?s.order:(q[4]||s.fixed?q[1].slice().sort():shuf(q[1]));
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="mcq"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}</p>${picF(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden></div></div>`}
+  else if(s.type==='num'){qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});ANS[key]=q[1];WHY[key]=q[2];
+   const im=NUMERIC?'inputmode="numeric"':'inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false"';
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="num"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}${NUMERIC&&!/[a-z]/i.test(q[0])?' =':''}</p><div class="ans"><input type="text" ${im} autocomplete="off" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden></div></div>`}
+  else if(s.type==='match'){qn++;const id=s.id+i,rights=shuf(q.pairs.map(p=>p[1]));
+   html+=`<div class="q" id="q-${id}" data-match="${id}" data-t="match"><p><span class="n">${qn}.</span>${esc(q.title)}</p>${q.pairs.map((p,j)=>{const key=id+'_'+j;items.push({key,c:s.c,n:qn});ANS[key]=p[1];return`<div class="mrow" id="q-${key}"><b>${esc(p[0])}</b><select data-key="${key}" aria-label="Match for ${esc(p[0])}"><option value="">Choose…</option>${rights.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`}).join('')}<div class="act"><button class="btn" data-check="${id}">Check</button></div><div class="fb" hidden></div></div>`}
+  else{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});MODEL[key]=[q[1],q[2]];
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="open"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn" data-lock>Done, lock my answer</button></div><div class="fb" hidden></div><div class="model" hidden></div></div>`}
  });
  html+=`</div></section>`;
 });
 document.getElementById('quiz').innerHTML=html;
 document.getElementById('nav').innerHTML=SECS.map(s=>`<a href="#${s.id}" style="color:var(${s.c})">${s.t.split('.')[0]}</a>`).join('');
-document.getElementById('grid').innerHTML=items.map(it=>`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${it.n}</a>`).join('');
+const seen={};gridEl.innerHTML=items.map(it=>{const first=!seen[it.n];seen[it.n]=1;return`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${gridEl.id==='grid'?it.n+(first?'':'′'):''}</a>`}).join('');
 }
 build();
 function paint(){
@@ -280,29 +319,62 @@ function paint(){
  document.getElementById('sScore').textContent=ok;document.getElementById('sDone').textContent=done+' / '+items.length;document.getElementById('sPct').textContent=pct+'%';
  document.getElementById('barScore').textContent=ok+' right of '+done;
  const r=document.getElementById('result');
- if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?'Good work. Redo the coral squares once more.':'Nice try. Use the prep pack tools, then redo the coral squares.';r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}else r.innerHTML=`<p class="sub">${items.length-done} questions left. Squares fill in as he answers.</p>`;
+ if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?`Good work. Go over the coral ${WORD} with a parent.`:`Nice try. Read the prep page again, then go over the coral ${WORD} with a parent.`;r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}
+ else{const wait=document.querySelectorAll('.q[data-t="open"].waiting').length;r.innerHTML=`<p class="sub">${items.length-done} questions left${wait?`, including ${wait} written answer${wait>1?'s':''} waiting for a parent to mark`:''}. ${WORD[0].toUpperCase()+WORD.slice(1)} fill in as he answers.</p>`}
 }
-function showMcq(box){const key=box.dataset.key,ans=box.dataset.ans,v=st[key];if(v===undefined)return;const picked=st[key+'_p'];
- box.classList.add(v?'ok':'no');box.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;const o=b.dataset.o;if(o===picked)b.classList.add(v?'pick-ok':'pick-no');if(o===ans&&!v)b.classList.add('right')});
- const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is: '+ans;box.querySelector('.why').hidden=false}
-function showNum(box){const key=box.dataset.key,v=st[key];if(v===undefined)return;const inp=box.querySelector('input');inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
- box.classList.add(v?'ok':'no');const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is "'+box.dataset.num+'".';box.querySelector('.why').hidden=false}
-function showOpen(box){const key=box.dataset.key,v=st[key];if(st[key+'_w']!==undefined)box.querySelector('textarea').value=st[key+'_w'];if(st[key+'_s']){box.querySelector('.model').hidden=false;box.querySelector('[data-show]').hidden=true}if(v!==undefined){box.classList.add(v?'ok':'no');box.querySelectorAll('[data-mark]').forEach(b=>b.hidden=true);const m=box.querySelector('.model');if(!m.querySelector('.fb')){const f=document.createElement('div');f.className='fb '+(v?'ok':'no');f.textContent=v?'Marked right.':'Marked to practise again.';m.appendChild(f)}}}
-function restore(){document.querySelectorAll('.q[data-ans]').forEach(showMcq);document.querySelectorAll('.q[data-num]').forEach(showNum);document.querySelectorAll('.q[data-open]').forEach(showOpen);paint()}
+function setWhy(box,key){const w=box.querySelector('.why');if(!w)return;w.hidden=!PARENT;w.textContent=PARENT?WHY[key]||'':''}
+function showMcq(box){const key=box.dataset.key,v=st[key],picked=st[key+'_p'],ans=ANS[key];
+ box.classList.remove('ok','no');box.querySelectorAll('.opts button').forEach(b=>{b.classList.remove('right','pick-ok','pick-no');b.disabled=v!==undefined;const o=b.dataset.o;if(v!==undefined&&o===picked)b.classList.add(v?'pick-ok':'pick-no');if(PARENT&&o===ans&&v!==1)b.classList.add('right')});
+ const fb=box.querySelector('.fb');
+ if(v===undefined){fb.hidden=!PARENT;fb.className='fb key';fb.textContent=PARENT?'Answer: '+ans:'';setWhy(box,key);return}
+ box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':(PARENT?'Not quite. The answer is: '+ans:'Not quite.');setWhy(box,key)}
+function showNum(box){const key=box.dataset.key,v=st[key],inp=box.querySelector('input'),fb=box.querySelector('.fb'),ans=ANS[key];
+ box.classList.remove('ok','no');inp.classList.remove('ok','no');
+ if(v===undefined){inp.disabled=false;box.querySelector('[data-checknum]').hidden=false;fb.hidden=!PARENT;fb.className='fb key';fb.textContent=PARENT?'Answer: '+ans:'';setWhy(box,key);return}
+ inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
+ box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':(PARENT?'Not quite. The answer is "'+ans+'".':'Not quite.');setWhy(box,key)}
+function showMatch(box){const sels=box.querySelectorAll('select');let all=true,ok=0;sels.forEach(s=>{const v=st[s.dataset.key];s.classList.remove('ok','no');if(v===undefined){all=false;return}s.value=st[s.dataset.key+'_p']||'';s.classList.add(v?'ok':'no');if(v)ok++;s.disabled=true});
+ const fb=box.querySelector('.fb'),pairs=[...box.querySelectorAll('.mrow')].map(r=>`${esc(r.querySelector('b').textContent)} → ${esc(ANS[r.querySelector('select').dataset.key])}`).join('; ');
+ box.classList.remove('ok','no');
+ if(!all){sels.forEach(s=>s.disabled=false);box.querySelector('[data-check]').hidden=false;fb.hidden=!PARENT;fb.className='fb key';fb.innerHTML=PARENT?'Answers: '+pairs:'';return}
+ box.querySelector('[data-check]').hidden=true;box.classList.add(ok===sels.length?'ok':'no');fb.hidden=false;fb.className='fb '+(ok===sels.length?'ok':'no');
+ fb.innerHTML=ok===sels.length?`All ${sels.length} correct!`:`${ok} of ${sels.length} right.`+(PARENT?' Correct pairs: '+pairs:'')}
+function showOpen(box){const key=box.dataset.key,v=st[key],ta=box.querySelector('textarea'),locked=!!st[key+'_l']||v!==undefined,fb=box.querySelector('.fb'),m=box.querySelector('.model');
+ if(st[key+'_w']!==undefined)ta.value=st[key+'_w'];ta.readOnly=locked;box.querySelector('[data-lock]').hidden=locked;
+ box.classList.remove('ok','no','waiting');
+ if(v!==undefined){box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Marked right by a parent.':'Marked to practise again.'}
+ else if(locked){box.classList.add('waiting');fb.hidden=false;fb.className='fb wait';fb.textContent='Locked. A parent will check this answer.'}
+ else fb.hidden=true;
+ m.hidden=!PARENT;
+ if(PARENT){const [a,p]=MODEL[key];m.innerHTML=`<b>Model answer:</b> ${esc(a)}${p?picF(p):''}<div class="act"><button class="btn" data-mark="ok">Mark right</button><button class="btn ghost" data-mark="no">Practise again</button>${locked?'<button class="btn ghost" data-redo>Let him try again</button>':''}</div>`}else m.innerHTML=''}
+function restore(){document.querySelectorAll('.q[data-t="mcq"]').forEach(showMcq);document.querySelectorAll('.q[data-t="num"]').forEach(showNum);document.querySelectorAll('.q[data-t="match"]').forEach(showMatch);document.querySelectorAll('.q[data-t="open"]').forEach(showOpen);paint()}
 function checkNum(box){const key=box.dataset.key;if(st[key]!==undefined)return;const inp=box.querySelector('input'),val=inp.value.trim();
  if(!val){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Type an answer first.';return}
- st[key]=norm(val)===norm(box.dataset.num)?1:0;st[key+'_p']=val;save();showNum(box);paint()}
+ st[key]=norm(val)===norm(ANS[key])?1:0;st[key+'_p']=val;save();showNum(box);paint()}
 const quiz=document.getElementById('quiz');
 quiz.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const box=b.closest('.q');
- if(b.dataset.o!==undefined&&box.dataset.ans!==undefined){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===box.dataset.ans?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
+ if(b.dataset.o!==undefined&&box.dataset.t==='mcq'){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===ANS[key]?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
  else if(b.hasAttribute('data-checknum'))checkNum(box);
- else if(b.dataset.show){st[b.dataset.show+'_s']=1;save();showOpen(box)}
- else if(b.dataset.mark){st[box.dataset.key]=b.dataset.mark==='ok'?1:0;save();showOpen(box);paint()}
+ else if(b.dataset.check){const sels=[...box.querySelectorAll('select')];if(sels.every(s=>st[s.dataset.key]!==undefined))return;if(sels.some(s=>!s.value)){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Choose a match for every row first.';return}sels.forEach(s=>{st[s.dataset.key]=s.value===ANS[s.dataset.key]?1:0;st[s.dataset.key+'_p']=s.value});save();showMatch(box);paint()}
+ else if(b.hasAttribute('data-lock')){const key=box.dataset.key;if(!box.querySelector('textarea').value.trim()){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Write an answer first.';return}st[key+'_l']=1;save();showOpen(box);paint()}
+ else if(b.dataset.mark&&PARENT){const key=box.dataset.key;st[key]=b.dataset.mark==='ok'?1:0;st[key+'_l']=1;save();showOpen(box);paint();touchParent()}
+ else if(b.hasAttribute('data-redo')&&PARENT){const key=box.dataset.key;delete st[key];delete st[key+'_l'];save();showOpen(box);paint();touchParent()}
 });
 quiz.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){e.preventDefault();checkNum(e.target.closest('.q'))}});
-quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
-document.getElementById('reset').addEventListener('click',()=>{st={};save();build();restore();window.scrollTo(0,0)});
+quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')&&!e.target.readOnly){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
+/* parent mode */
+const pbtn=document.getElementById('pbtn'),resetBtn=document.getElementById('reset'),pinbox=document.getElementById('pinbox'),pinIn=pinbox.querySelector('input'),pinMsg=pinbox.querySelector('.pinmsg');
+function setParent(on){PARENT=on;document.body.classList.toggle('parent',on);resetBtn.hidden=!on;pbtn.textContent=on?'🔓 Lock parent mode':'🔒 Parent';clearTimeout(pTimer);if(on)touchParent();restore()}
+function touchParent(){clearTimeout(pTimer);pTimer=setTimeout(()=>setParent(false),10*60*1000)}
+pbtn.addEventListener('click',()=>{if(PARENT){setParent(false);return}pinIn.value='';pinMsg.hidden=true;pinbox.hidden=false;pinIn.focus()});
+pinbox.querySelector('[data-cancel]').addEventListener('click',()=>{pinbox.hidden=true});
+pinbox.querySelector('form').addEventListener('submit',e=>{e.preventDefault();
+ const now=Date.now(),wait=+(localStorage.getItem('pinwait')||0);
+ if(now<wait){pinMsg.hidden=false;pinMsg.textContent='Too many tries. Wait a few minutes.';return}
+ if(sha256(PIN_SALT+pinIn.value.trim())===PIN_HASH){localStorage.removeItem('pinfail');pinbox.hidden=true;setParent(true)}
+ else{const n=+(localStorage.getItem('pinfail')||0)+1;localStorage.setItem('pinfail',n);if(n%3===0)localStorage.setItem('pinwait',now+5*60*1000);pinMsg.hidden=false;pinMsg.textContent=n%3===0?'Wrong PIN. Locked for 5 minutes.':'Wrong PIN.';pinIn.value=''}});
+resetBtn.addEventListener('click',()=>{if(!PARENT)return;if(!confirm('Clear all answers on this quiz?'))return;st={};save();build();restore();window.scrollTo(0,0);touchParent()});
 restore();
 }
 </script>

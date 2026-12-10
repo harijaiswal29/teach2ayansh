@@ -88,6 +88,19 @@ button,select,input{font:700 16px Nunito,'Noto Sans Devanagari',sans-serif;borde
 .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .tip{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
+
+[hidden]{display:none!important}
+.fb.key{color:var(--ink);background:var(--panel);border:1.5px dashed var(--ink);border-radius:10px;padding:6px 10px;display:inline-block}
+.fb.wait{color:var(--mute)}
+.q.waiting{border-style:dashed}
+.pinbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+.pinbox form{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:340px;width:100%;display:grid;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.pinbox h3{margin:0;font:600 22px/1.2 Fredoka,system-ui,sans-serif}
+.pinbox p{margin:0;color:var(--mute);font-size:15px}
+.pinbox input{font:600 26px Fredoka,system-ui,sans-serif;letter-spacing:.35em;text-align:center;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%;background:var(--bg);color:var(--ink)}
+.pinbox .pinmsg{color:var(--bad);font-weight:800}
+body.parent .bar{background:color-mix(in srgb,#f59e0b 22%,var(--bg))}
+body.parent #pbtn{border-color:#b45309;color:#b45309}
 </style>
 </head>
 <body>
@@ -111,189 +124,306 @@ button,select,input{font:700 16px Nunito,'Noto Sans Devanagari',sans-serif;borde
   </div>
 </div></section>
 
-<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset">Start again</button></div></div>
+<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset" type="button" hidden>Start again</button><button class="btn ghost" id="pbtn" type="button">🔒 Parent</button></div></div>
 
 <main id="quiz"></main>
+<div class="pinbox" id="pinbox" hidden><form autocomplete="off"><h3>Parents only</h3><p>Enter the parent PIN to see answers, mark written answers, or start again.</p><input type="password" inputmode="numeric" maxlength="8" aria-label="Parent PIN"><p class="pinmsg" hidden></p><div class="act"><button class="btn" type="submit">Unlock</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form></div>
+
 
 <section class="band"><div class="wrap">
   <div class="done" id="result"></div>
   <div class="tips">
     <div class="tip"><b>How to use</b><br>Read each question aloud in Hindi and let him say the answer before tapping. For the numbers, let him say the word aloud first.</div>
-    <div class="tip"><b>Writing answers</b><br>For section K, let him write the full sentence on paper, ending with ।, then open the model answer and mark it yourself.</div>
-    <div class="tip"><b>Practise again</b><br>Coral squares are the ones to revisit. "Start again" clears everything and shuffles the choices.</div>
+    <div class="tip"><b>Writing answers</b><br>For section K, let him write the full sentence on paper, ending with ।, then tap "Done, lock my answer". A parent taps 🔒 Parent, enters the PIN and marks it against the model answer.</div>
+    <div class="tip"><b>Practise again</b><br>Every question gets one try, and the answers stay hidden. Coral squares are the ones to go over together in parent mode. Only a parent can "Start again".</div>
   </div>
 </div></section>
 
 <script>
 {
-const SECS=[
-{id:'poem',c:'--st',t:'A. कविता: कोयल',sub:'Book pages 7 to 13',type:'mcq',q:[
- ['"कोयल" कविता के कवि कौन हैं?',['अयोध्या सिंह उपाध्याय \'हरिऔध\'','तेनालीराम','कृष्णदेवराय'],'कवि का नाम हरिऔध है (book page 7).'],
- ['कोयल किस सुर में गाना गाती है?',['मीठे','कड़वे','तेज़'],'कोयल मीठे सुर में गाती है (paper 1).'],
- ['कोयल कहाँ छिपकर बैठती है?',['हरे पत्तों में','घोंसले में','पानी में'],'हरे पत्तों में छिपकर बैठी (paper 1).'],
- ['कविता में किस ऋतु के आगमन का वर्णन है?',['वसंत','सर्दी','बारिश'],'सर्दी जाने के बाद वसंत ऋतु आती है (paper 2).'],
- ['कोयल किस मौसम में मतवाली होकर गाती है?',['वसंत में','सर्दी में','गर्मी में'],'Book page 12.'],
- ['सर्दी का मौसम जाने पर चारों ओर क्या छा जाती है?',['हरियाली','धूप','ठंडक'],'चारों ओर हरियाली छाती (paper 2).'],
- ['मतवाली होकर कोयल क्या करती है?',['कू-कू करती है','उड़ जाती है','घोंसला बनाती है'],'Paper 2.'],
- ['सर्दी जाने पर सूरज कैसा हो जाता है?',['थोड़ा गरम','बहुत ठंडा','छोटा'],'सूरज थोड़ा गरम हो जाता है।'],
- ['वसंत में हवा कैसी बहती है?',['सुगंधित','गंदी','बहुत ठंडी'],'सुगंधित हवा = खुशबूदार हवा.'],
- ['कोयल की मीठी बोली सुनकर सबका मन कैसा हो जाता है?',['खुश','उदास','नाराज़'],'Paper 1.'],
- ['कोयल की मीठी बोली हमें क्या सीख देती है?',['सबसे प्यार और मिठास से बात करना','ज़ोर-ज़ोर से बोलना','पेड़ पर चढ़ना'],'Paper 2.'],
- ['कोयल का रंग कैसा होता है?',['काला','हरा','सफ़ेद'],'कोयल काले रंग की होती है (book picture).'],
- ['कोयल अपने अंडे कहाँ रखती है?',['दूसरे पक्षी के घोंसले में','पानी में','ज़मीन पर'],'Book page 17: क्या आपको पता है?']
-]},
-{id:'words',c:'--wd',t:'B. शब्दों के अर्थ',sub:'पोटली शब्दों की, both chapters',type:'mcq',q:[
- ['"सुर" का अर्थ है',['आवाज़ का मधुर स्वर','पेड़ की डाली','ठंडी हवा'],'Book page 8.'],
- ['"दृश्य" का अर्थ है',['सुंदर नज़ारा','मीठा फल','बड़ा बक्सा'],'Book page 8.'],
- ['"मतवाली" का अर्थ है',['बहुत खुश','बहुत दुखी','बहुत थकी'],'Book page 9.'],
- ['"दिशा" का अर्थ है',['ओर','हवा','खुशबू'],'Book page 9.'],
- ['"महकना" का अर्थ है',['खुशबू फैलना','गाना गाना','सूख जाना'],'Book page 9.'],
- ['"मुरझाना" का अर्थ है',['सूखने लगना','खिल जाना','भाग जाना'],'Book page 25.'],
- ['"अजनबी" का अर्थ है',['अनजान व्यक्ति','अपना दोस्त','राजा'],'Book page 25.'],
- ['"तरकीब" का अर्थ है',['उपाय','गलती','खज़ाना'],'Book page 25.'],
- ['"संदूक" का अर्थ है',['सामान रखने का बड़ा बक्सा','पानी की बाल्टी','छोटी नाली'],'Book page 25.'],
- ['"खज़ाना" का अर्थ है',['धन-दौलत, कीमती चीज़ें','पत्थर','पौधे'],'Book page 25.'],
- ['"नालियाँ" का अर्थ है',['पानी बहाने का छोटा रास्ता','बड़ा कुआँ','बगीचा'],'Book page 26.'],
- ['"सहारे" का अर्थ है',['मदद से','डर से','जल्दी से'],'Book page 26.']
-]},
-{id:'syn',c:'--gn',t:'C. एक जैसे अर्थ वाले शब्द',sub:'पर्यायवाची, book page 18 and both papers',type:'mcq',q:[
- ['🌸 फूल का दूसरा शब्द',['पुष्प','पत्ता','पेड़'],'Paper 1.'],
- ['कोयल का दूसरा शब्द',['कोकिला','कोयला','कौआ'],'Paper 1. कोयला means coal!'],
- ['☀️ सूरज का दूसरा शब्द',['सूर्य','चाँद','तारा'],'Paper 2.'],
- ['🌳 पेड़ का दूसरा शब्द',['वृक्ष','फूल','घास'],'Paper 2.'],
- ['हवा का दूसरा शब्द',['पवन','पानी','धूप'],'Book page 18.'],
- ['मन का दूसरा शब्द',['हृदय','हाथ','मुँह'],'Book page 18.'],
- ['मौसम का दूसरा शब्द',['ऋतु','दिन','रात'],'Book page 18.'],
- ['पानी का दूसरा शब्द',['जल','दूध','रस'],'Real world: जल जीवन है.'],
- ['आसमान का दूसरा शब्द',['आकाश','धरती','बादल'],'Both mean sky.'],
- ['"बाग में पुष्प खिले हैं।" पुष्प का अर्थ है',['फूल','पेड़','फल'],'Book page 18.']
-]},
-{id:'count',c:'--tn',t:'D. गिनती १ से २०',sub:'Numbers in words, book pages 19 to 22',type:'mcq',q:[
- ['७ को अक्षरों में लिखिए',['सात','छः','आठ'],'Paper 1.'],
- ['१२ को अक्षरों में लिखिए',['बारह','बीस','ग्यारह'],'Paper 1.'],
- ['११ को अक्षरों में लिखिए',['ग्यारह','बारह','एक'],'Paper 2.'],
- ['२० को अक्षरों में लिखिए',['बीस','दो','बारह'],'Paper 2.'],
- ['१५ को अक्षरों में लिखिए',['पंद्रह','पाँच','सोलह'],'१५ पंद्रह.'],
- ['१८ को अक्षरों में लिखिए',['अठारह','आठ','अस्सी'],'१८ अठारह.'],
- ['१९ को अक्षरों में लिखिए',['उन्नीस','नौ','बीस'],'१९ उन्नीस.'],
- ['१४ को अक्षरों में लिखिए',['चौदह','चार','चालीस'],'१४ चौदह.'],
- ['"सोलह" को अंकों में लिखिए',['१६','६','१७'],'सोलह = 16.'],
- ['"तेरह" को अंकों में लिखिए',['१३','३','१४'],'तेरह = 13.'],
- ['"सत्रह" को अंकों में लिखिए',['१७','७','१८'],'सत्रह = 17.'],
- ['गिनती में १५ के बाद क्या आता है?',['सोलह','चौदह','सत्रह'],'Paper 1, सही या गलत.'],
- ['🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟 कितनी मछलियाँ?',['पंद्रह','चौदह','सोलह'],'Book page 22: count the fish. 15.'],
- ['छः की सही वर्तनी कौन सी है?',['छः','छह्','छा'],'The book and paper write छः.']
-]},
-{id:'story',c:'--pu',t:'E. कहानी: तेनाली राम की चतुराई',sub:'Book pages 24 to 31',type:'mcq',q:[
- ['तेनालीराम किस राजा के दरबार में थे?',['कृष्णदेवराय','अकबर','विक्रमादित्य'],'Paper 1.'],
- ['तेनालीराम किस राज्य के थे?',['विजयनगर','दिल्ली','मुंबई'],'Book page 27.'],
- ['कहानी के शुरू में मौसम कैसा था?',['बहुत तेज़ गरमी, बारिश नहीं','बहुत ठंड','बहुत बारिश'],'Book page 24.'],
- ['तेनालीराम के घर के पीछे क्या था?',['बाग','तालाब','जंगल'],'Paper 2.'],
- ['बाग के पौधे क्यों मुरझाने लगे?',['पानी की कमी के कारण','बहुत सर्दी के कारण','मिट्टी खराब होने के कारण'],'Book page 30.'],
- ['तेनालीराम ने घर की ओर देखते लोगों को क्या समझा?',['चोर','मेहमान','माली'],'वे अजनबी लोग चोर थे.'],
- ['तेनालीराम ने ज़ोर से किससे बात की?',['अपने बेटे से','राजा से','चोरों से'],'Book page 25.'],
- ['तेनालीराम ने संदूक में क्या भरा?',['पत्थर','गहने','पैसे'],'Book page 25.'],
- ['पत्थरों से भरा संदूक कहाँ डाला गया?',['कुएँ में','तालाब में','बाग में'],'Paper 1.'],
- ['चोरों को किस चीज़ के मिलने की आशा थी?',['खज़ाना','फल','पानी'],'Paper 2.'],
- ['चोर कुएँ से क्या निकाल रहे थे?',['पानी','पत्थर','मछली'],'Paper 2: they pulled out water to reach the "treasure".'],
- ['तेनालीराम ने पौधों तक पानी कैसे पहुँचाया?',['नालियों के सहारे','बाल्टी से फेंककर','बारिश से'],'Book page 26.'],
- ['चोरों को संदूक में क्या मिला?',['पत्थर','सोना-चाँदी','गहने'],'Paper 1.'],
- ['चोर डरकर क्यों भाग गए?',['वे अपनी गलती समझ गए','राजा आ गए','कुत्ता भौंका'],'Paper 1.'],
- ['कहानी के अंत में बाग कैसा हो गया?',['हरा-भरा','सूखा','खाली'],'Book page 26.'],
- ['कहानी की शिक्षा क्या है?',['समझदारी से बड़ी समस्या भी हल हो जाती है','ताकत से सब काम होते हैं','चोरी करना अच्छा है'],'Book page 26.']
-]},
-{id:'tf',c:'--po',t:'F. सही या गलत',sub:'Both practice papers ask this',type:'mcq',order:['सही','गलत'],q:[
- ['कोयल हरे पत्तों में छिपकर बैठती है।',['सही','गलत'],'Paper 1.'],
- ['कोयल तेज़ सुर में गाना गाती है।',['गलत','सही'],'मीठे सुर में (paper 2).'],
- ['कोयल सर्दी के मौसम में कू-कू करती है।',['गलत','सही'],'वसंत ऋतु में (paper 2).'],
- ['सर्दी जाने पर नई-नई पत्तियाँ आती हैं।',['सही','गलत'],'Book page 8.'],
- ['तेनालीराम के बाग के पौधे पानी की कमी से मुरझाने लगे थे।',['सही','गलत'],'Paper 1.'],
- ['संदूक में सोना-चाँदी भरा था।',['गलत','सही'],'Only stones (paper 1).'],
- ['तेनालीराम कुएँ से पानी निकालते रहे।',['गलत','सही'],'The thieves did (paper 2).'],
- ['चोरों को फल मिलने की आशा थी।',['गलत','सही'],'They hoped for treasure (paper 2).'],
- ['तेनालीराम ने चोरों को पकड़कर राजा के पास भेजा।',['गलत','सही'],'They ran away (book page 31).'],
- ['तेनालीराम ने नालियों के सहारे पौधों को पानी दिया।',['सही','गलत'],'Book page 31.'],
- ['गिनती में १५ के बाद सोलह आता है।',['सही','गलत'],'Paper 1.'],
- ['मोर हमारा राष्ट्रीय पक्षी है।',['सही','गलत'],'Paper 2.']
-]},
-{id:'kaisa',c:'--pr',t:'G. कौन, कैसा, कितना',sub:'Look at the picture and choose',type:'mcq',q:[
- ['🦜 तोता कैसा है? (रंग)',['हरा','लाल','काला'],'Paper 1.'],
- ['🍎 सेब कितना है?',['एक','दो','तीन'],'Paper 1.'],
- ['🍎 सेब का रंग कैसा है?',['लाल','नीला','काला'],'Paper 2.'],
- ['🍌🍌🍌🍌🍌🍌 केले कितने हैं?',['छः','पाँच','सात'],'Paper 2.'],
- ['🍋 नींबू का स्वाद कैसा है?',['खट्टा','मीठा','कड़वा'],'Book page 37.'],
- ['🌶️ मिर्च का स्वाद कैसा है?',['तीखा','मीठा','खट्टा'],'Book page 37.'],
- ['☀️ सूरज कैसा है? (आकार)',['गोल','लंबा','चौकोर'],'Book page 37: गोल सूरज.'],
- ['📚📚📚📚 किताबें कितनी हैं?',['चार','तीन','पाँच'],'Book page 37: चार किताबें.'],
- ['🍬 जलेबी का स्वाद कैसा है?',['मीठा','खट्टा','तीखा'],'Book page 37.'],
- ['"बीस पेड़" में कौन सा शब्द बताता है कितने?',['बीस','पेड़'],'Book page 38.'],
- ['"कच्चे आम" में कौन सा शब्द बताता है कैसे?',['कच्चे','आम'],'Book page 38.'],
- ['"कुआँ गहरा था।" कुआँ कैसा था?',['गहरा','छोटा','सूखा'],'Book page 39.'],
- ['🐄 गाय का रंग कैसा है?',['काला और सफ़ेद','हरा','नीला'],'Paper 1.']
-]},
-{id:'kiki',c:'--cj',t:'H. की या कि',sub:'की joins words, कि joins sentences (book page 29)',type:'mcq',order:['की','कि'],q:[
- ['ताले ___ चाबी खो गई है।',['की','कि'],'ताले की चाबी.'],
- ['यह पुस्तक राजू ___ है।',['की','कि'],'Whose? राजू की.'],
- ['उसने कहा ___ वह कल नहीं आएगा।',['कि','की'],'A full sentence follows.'],
- ['वह इतना हँसा ___ गिर गया।',['कि','की'],'A full sentence follows.'],
- ['मैं जानता हूँ ___ आप नितिन की माँ हैं।',['कि','की'],'A full sentence follows.'],
- ['यह मेघा ___ किताब है।',['की','कि'],'मेघा की किताब.'],
- ['सूर्य ___ रोशनी तेज़ है।',['की','कि'],'सूर्य की रोशनी.'],
- ['माँ ने कहा ___ खाना खा लो।',['कि','की'],'A full sentence follows.']
-]},
-{id:'pic',c:'--rd',t:'I. चित्र के आधार पर',sub:'गाय (paper 1) and मोर (paper 2)',type:'mcq',q:[
- ['🐄 गाय हमें क्या देती है?',['दूध','अंडा','ऊन'],'Paper 1.'],
- ['🐄 गाय क्या खाती है?',['घास','मांस','मछली'],'Paper 1.'],
- ['🦚 मोर कब नाचता है?',['आसमान में बादल छाने पर','रात को','तेज़ धूप में'],'Paper 2.'],
- ['🦚 मोर की गर्दन कैसी होती है?',['लंबी','छोटी','मोटी'],'Paper 2.'],
- ['🦚 मोर कैसा पक्षी है?',['रंग-बिरंगा','काला','छोटा'],'Paper 2.'],
- ['हमारा राष्ट्रीय पक्षी कौन है?',['मोर','तोता','कोयल'],'Paper 2.'],
- ['हमारा राष्ट्रीय पशु कौन है?',['बाघ','गाय','हाथी'],'Book page 41.'],
- ['🐅 बाघ कहाँ रहता है?',['जंगल में','घर में','पानी में'],'Book page 41.']
-]},
-{id:'spell',c:'--wd',t:'J. शुद्ध वर्तनी',sub:'Pick the correct spelling (book pages 11 and 28)',type:'mcq',q:[
- ['सही वर्तनी चुनिए',['हरियाली','हरीयाली','हरियालि'],'Book page 11.'],
- ['सही वर्तनी चुनिए',['सुगंधित','सुगन्धीत','सूगंधित'],'Book page 11.'],
- ['सही वर्तनी चुनिए',['मौसम','मोसम','मौसाम'],'Book page 11.'],
- ['सही वर्तनी चुनिए',['मतवाली','मतवालि','मत्वाली'],'Book page 11.'],
- ['सही वर्तनी चुनिए',['तरकीब','तरकिब','तर्कीब'],'Book page 28.'],
- ['सही वर्तनी चुनिए',['खज़ाना','खजना','ख़ज़ना'],'Book page 28.'],
- ['सही वर्तनी चुनिए',['पत्थर','पथर','पत्थार'],'Book page 28.'],
- ['सही वर्तनी चुनिए',['सुंदर','सुनदर','सूंदर'],'Book page 28.']
-]},
-{id:'write',c:'--wr',t:'K. लिखिए',sub:'Write on paper first, then open the model answer',type:'open',q:[
- ['एक वाक्य में उत्तर: तेनालीराम ने पत्थरों से भरा संदूक कहाँ डाल दिया?','तेनालीराम ने पत्थरों से भरा संदूक कुएँ में डाल दिया।'],
- ['एक वाक्य में उत्तर: चोर डरकर वहाँ से क्यों भाग गए?','चोर अपनी गलती समझ गए और डरकर वहाँ से भाग गए।'],
- ['एक वाक्य में उत्तर: कविता में किस ऋतु के आगमन का वर्णन किया गया है?','कविता में वसंत ऋतु के आगमन का वर्णन किया गया है।'],
- ['एक वाक्य में उत्तर: कोयल की मीठी बोली हमें क्या सीख देती है?','कोयल की मीठी बोली हमें सबसे प्यार और मिठास से बात करना सिखाती है।'],
- ['चित्र 🐄: गाय के बारे में चार वाक्य लिखिए।','यह गाय है। गाय हमें दूध देती है। गाय का रंग काला और सफ़ेद है। गाय घास खाती है।'],
- ['अनुच्छेद: "मोर" पर पाँच वाक्य लिखिए।','मोर हमारा राष्ट्रीय पक्षी है। यह बहुत सुंदर और रंग-बिरंगा पक्षी है। इसकी गर्दन लंबी और नीली होती है। आसमान में बादल छाने पर मोर नाचता है। मुझे मोर बहुत अच्छा लगता है।'],
- ['वाक्य पूरा कीजिए (book page 23): चारों ओर ___ छाई हुई है।','चारों ओर हरियाली छाई हुई है।']
-]}
-];
+const SECS=(()=>{const k='f112beb2a1f5d5ff',b=atob('PTtKWwZfRUIOVAsSSFZcQUscQkZFSRYIRnBIFYSR84bChNGW3YXGloGV2A9E1cLzhpS60sbKgpbTFkpGEVdcQSReXllCFQNVBEJGAkRBCUZXAhYeFhwSV1sW\
+C1YVEkoXXGo7EjlCQNLFpIaQ79XCyYaVgxBChcangZXT1cCKhsLC0ZWMQoXGp4GU4RWEkfOGwoTRlt1Fgpb00cO5hJHORoaViNLH7YKW4w5BGT8ShsLj0ZWd\
+gsDp0sWWhpDp1cLJhpWPEoLB2tLFjoaR5tXC30bRlbuCwcjSxY+GkcPVw+uGlZ7SxtuCls4ROhKEkd+GwoHRlt2FxqaBlcFpQxJKQYaVldLH4oKWydHCi4SR\
+1IbDsdGW0oXGjIGVyBJIEobC89GUsYLB1dLEvIaRx9XCwIaUttLG0IKW0dHCi4SRyUE7HRbSxvCCltTRwopE1cLzhpWPEoLBytLFj4aRyhWGwt/RlYKCwd3S\
+xaWGkcMVhsLf0ZS6Qk0AXQ5aRkUFUgNGURgfFT9JaBI6FoaR8dXD7YaVntLG10LSxaSGkdvVwt5G0ZWKgsDj0sWBRtXAm4bD4dGVsEKFxqWBldjVwJ2GwtgR\
+0Zb1hcaMgZXC1cG1RobCiNGX6lpFHjoWhpHK1cPmhpWR0sfiRR5G0cKghJHHhsKN0ZbXhce1Rh1B1cCRhsPh0ZWugsHeFTwdQdXAoIbD7dGVnYLB0BKBlcjV\
+wbWGwsbRlLVChcaKgZTn1cCFRobCn9GX5YXGsEHRwqKEkdiGwpXRl+JFgpbY0cO9RB0WBxZUQxJTTEwVPB1sFT8ShsLz0ZS5gsHN0sWDRtXAoIbC39GVjILB\
+4xKBlf3VwIqGwszRlaeCwdISgZXK1cG9hsLG0ZWWgsDiEoGV39XBvVlBSmoW0sbcgpbR0cOyRNXCzIaVldLH6IKWxdHDvoSR5EaGlZ/Sx+KCluMWShKEkf6G\
+w7rRluCFxoqBldTVwbJGhsKf0ZflhcawRh1B1cCfhsLY0ZWagsDiEoGVyNXBsobC5BZsHkWFxouBldbVwbJGhsKb0ZbGhce/gZXC1cG+hsLkEdGWzIXHtYGV\
+5BWEkf2Gwo7RlsiFxqeBldYVhJHKhsO50ZbChceyQRkWVBRQFEZXGB8VP0loEjoWhpHx1cLThpWO0sbBgpbfEYaRytXD4YaVsxKCwffSxY6GkdwVhsLt0ZWW\
+gsDjEoGV89XBskaGwrfRlvWFxpyBlc4VhJHzhsKPEdLG0IKW0dHDuISRxYbCmRHSxtyCl+kOQRk/EobC09GVioLB4NLFlUEZQ9XC3oaVgdLH6IKWx9HDtUMZ\
+QYbCndGW3IXGgoGV2dXAg0E7ShbRltqFxoKBlOvVwJOGw+YR0Zb+hcaMgZXO1cGyRobCpNGX5UWCls3RwouEkcBGhpWE0sbdgpbj0cKRRNXC7YaVldLH5ELS\
+xbeGkcDVw+ZG0ZWLgsDqEklBB0UBR0ZUTx8Wb05vQmlG0cKghJDthsKe0ZbQRYKW9NHCioSR3kaGlZ/Sx+mCltnRwptE1cLIhpS20sbnQtLFn4aRwNXC04aV\
+j9LG14KX4RGGkd3Vw+2GlaTSxtVC0sWmhpHa1cLChpSxEoLB29LEuVkSSG5BhsKE0ZbahcawgZXCFYSRyIbDttGW4EJOFYGV3tXAhYbD69GVlILA4hKBlcjV\
+wbKGwuQWHRWCwfXSxYGGkOnVwsiGlLESgsHM0sS2hpHmEjtKQXNeXQlFElMGVEYEVhtBO0o7EWlFhcaKgZXW1cG4hsLA0ZSyQoXGp4GV2BWEkciGw73RltqF\
+xpxB0cKphJHYhsKZ0ZflRYKWy9HChUTVwvyGlY/SxtWCl+rRwrdE1cL1hpWBEoLB99LEvIaRy9XC2EbRlamCwdwSgZX61cCLhsLC0ZSyQoXGi4GU7gpDGT1B\
+hpWI0sbVgpbe0cKahJHYhsKD0ZfiQk4VgZXB1cG3hsLMFh0VgsHC0sWzhpHF1cLzQWwdFYLB+NLFj4aR1NXD7YaVsxKCwfHSxYFG1cCMhsLW0ZWNgsHN0sWP\
+hpHW1cPmRtGVqYLB3NLFlYaQ5BVOFgdBVEBCV0scRmxKP0RuQYbCn9GWxoXGh4GV2NXAh4bD5hHRltuFx7mBlfPVwIVGhsKk0ZfphcadgZXUFYSR84bDvNGW\
+zYXGjEHRwqCEkdaGwpXRl+JFgpbY0cO9WxJKPUHRlaeCwOAfgZXz1cG3RobCpNGW0oXGloGU5hWEkd+Gw7kWHkWFxruBlcfVwIlGhsKt0ZbchcaWgZTmFYSR\
+34bDuRYeRYXGqoGU7dXAt4bC3tGVgILB3BKBlcrVwJ2GwtjRlZaCwOISgZXf1cG9QTtKFmFTEgAQElMfQWhIP0Y9QdGVioLB0tLEvIaRwtXD5kbRla6CwdzS\
+xZmGkOMVhsLM0ZWCQoXGioGU5NXAhYbC+hHRlveFx7qBld7VwItGhsKI0ZfpRYKW/dHCi4SRwobCjxHSxtyCl+kOQRk/EobCw9GUuYLBw9LFjYaR2hWGwvHR\
+lYKCwcwVTRaGkcjVwt+GlLDSxsFC0sWRhpHm1cLHhpWPFU5Cgpb60cO+hJH5hsKPFm9OQoKW2dHDt4SR1obCrRHSxsCCl+rRwpSEkdqGwo8R0sbygpbR0cKb\
+RNXC34aUuhKCwf7SxY+GkcDVwthG0ZWLgsDq0sSVQWhIP0Y9QdGVh4LB2tLFs4aRwBWGwsjRlLWCweASgZXf1cCAhsLYEdGW94XHuoGV3tXBtUaGwp3RltuF\
+xpaBlOYVhJHfhsO5DhVOPkXSxYmGkOXVwvGGlbPSxsKClt7RwpFDGUGGwqbRluCFxpSBlOYSSBKGwsrRlYuCwOPSxZVG1cCVhsLk0ZWTgsDiFTwdQdXAjYbD\
+59GVpYLB4NLFloaR29XCwkbRlYuCwdfSxY9GCETVwvCGlLDSxtOCls3Rw7eEkcCGwo/RltJFgpbY0cKAhJHYSEFsHThCPkXSxaSGkO/VwsmGlYMSgsH30sSx\
+RtXAm4bD5tGVkoLA4hKBlcrVwb6GwtTRlLJChcaKgZTn1cCdhsLz0ZWCQoXGioGVytXAoIbC2BHRlsyFxppB0cKghJDuhsKJ0ZbcRYKW2NHDvkTVwvqGlY/S\
+xsGClt8RhpHd1cPuWRYdaUWFxqSBlOfVwINBSkHRlbuCwcTSxY+GkdwSSkGGlZnSxtuCltHRwouEkfqGwo0Wb05CMlMRVBQVVRtBO0o7EWlFhcangZTt1cCa\
+hsLUEdGW94XHskHRwpuEkOaGwpHRl+JFgpbN0cO+hJHUhsOxEdLG3IKWz9HDsoSR5EaGlaTSx+iCls7RwotE1cLehpSx0sbzQtLFl4aQ49XCwoaUsRKCwdvS\
+xLlZEkhuQYbCidGWzoXGioGU4RWEkcyGw7zRls2FxoyBldYVhJHyhsKBEdLGy4KW3tHClYSR2IbCiRHSxt2Cl+YRhpHI1cLYhpWVEoLB99LFgYaRzNXC2EEd\
+FtLG+YKW3dHDvoSR1kuGla3SxtmCl+rRwoVE1cLehpS2EoLBztLEuoaR1tXCzoaVjxVOQoKWy9HDsoSRx4bCjRHSxs+CltERhpH+1cLEhpWN0sbNgpbfFjsZ\
+Q2UHFgNDEQBMQj8eaxE9EoSR84bDutGWzYXGgEHRwqCEkdhGhpWB0sbngpb2EYaR8dXD7oaVidLG20LSxYiGkO/VwsKGlY8SgsHb0sS5WRJIbkGGwqTRltyF\
+xoCBldgSSBKGwt/RlYKCwdwVTRaGkdzVws2GlY3Sx+KClscWOxlD1cLzhpS60sbKgpbTEYaR8dXC2IaVg9LH4kLSxYGGkebVwvFG0ZWngsDiEoGV39XBvobC\
+wtGUskKFxouBlO4VTFcJCQ0RQVsBERdABBhIEjkZbEY9FtGW94XHuYGVydXAh0aGwrTRlsiFxpqBlOEVhJHjhsKz0ZbDhce1QdHCoISR34bCj9GW40WCltHR\
+wqOEkcKGw7ER0sbcgpfpDkEZPxKGwsDRlLCCwdrSxYGGkOMVhsLM0ZWngsDv0sWGhpDkFYbC89GUtUKFxqqBlO3VwLeGwt7RlYCCwOUSgZXI1cGyhsLkFh0V\
+gsHI0sWPhpHM1cPmRtGVnILA5dLFs0EZQ9XC+oaVjdLGy4KX4dHCnUTVwsyGlYEVP0lFcA5eDRUUVAEDRgAGCEKFxqeBlOvVwJqGwtgR0ZbkhcaYgZXz1cG+\
+RobCm9GWxoXGjEHRwoyEkO5ZQWw7bx9JaEkIVVwSE1oUAhUWHVFYQk8fFlVBGRAPQSRIEdGW1IXGnoGU69XAk4bD7dGVsEKFxqeBlOEVhJHjhsKB0ZfvhcaX\
+Rh0VQAYPQYbCm9GX6YXGrYGV1NXBtUaGwofRls6Fx7+BlcDVwb6GwuQR0Zb3hceyTREEWhBdRgUOUEFGBxcRFU1FH0UBD0ELBUAWHhNfOThBakEXhJHehsOw\
+0ZbSR0LSxaSGkdoVhsLj0ZWCgsDv0sWURtXAjIbD7hYdaUWFxrSBldPVwIuGwvrRlY5ChcangZXYFYSRyIbCltGX44XGgkHRwo2EkOuGwoTRltJCThWBlczV\
+wbKGwsfRlY5ChcangZTmFYSRx4bCj9GW0IXHskYdQdXAlYbC5NGVk4LA4hKBld/VwICGwtgWbB5FJw1dChEWVANQRl5IFmweaEU5FUPRwpOEkOWGwofRl++F\
+xp1DEYaR8dXC2EbRlbeCwdLSxLyGkcEVhsLf0ZS6RUk5FYGV3tXBtIbC5NGVlILB0hKBlc7VwKmGwtrRlYyCwdLSxY9BGUPVwsiGlLHSxsWClt8RhpHP1cLU\
+QR0W0sbJgpbA0cKJhJHYRoaVndLG8IKX7NHCjYSR2EE7HRZwDQoJEhFQAVBEDUhBOx07EjlCQNLFn4aRwNXC04aVj9LG14KX4RNG1cCghsLYEdGW54XGgoGU\
+69XAkEaGwojRl+pCTmlG0cKZhJHfhsOw0ZbGRYKW99HDtISR0EFKFtGWzoXGi4GU59XAkUaGwpfRl+OFxqSBlOYSSBKGwsrRlYuCwOPSxZVG1cCQhsLz0ZSy\
+RThOFSNeCV5ERQcBAxEIHEU4TjhBakEXhJHAhsKO0ZbUhcaMQxGGkfHVwthG0ZW3gsHS0sS8hpHBFYbC39GUukVJORWBlfXVwIVBSkHRlYuCwdfSxY9BGUPV\
+wvCGlLDSxtOCls3Rw7dDaEpBJF5eWUIVA1UEEV8bQ2hKbEZqFhCCwczSxYiGkfHVws6GlY8QQoXGp4GV2BWEkeOGwoHRl++FxpdB0cKMhJDuQUpqFtLG84KX\
+4NHCg4SRyobDsxHSxs6Cl+nRwoeEkc6Gwo8WHkWFxqWBldjVwJ2GwtgR0Zb1hcaMgZXO1cCLQUpB0ZWKgsDg0sWnRtXAqYbC2NGVmoLB3BU8HUF3C1oNRhZQ\
+VldCXEwVPB1sFT8SRIbCn9GX44XGgoGV+9XAi4bCztGVjEBFgpb00cKLRNXC44aVgdLH6IKWxBGGkd3Vw+5BHWoVgsHa0sSzhpHy1cLOhpS2EoLB0NLFpoaR\
+zNXC2EEdFtLG84KW3tHCh0TVwvqGlY/Sxs2Clt8WShKEkcuGwo/RlvVFgpb90cKLhJHOhsKPFm9OQiBdDlpGRQVSA0ZUBB8VP0loEjoWRNXAsIbC+tGVmoLB\
+ztLEsUQVhJHzhsKPEdLG4IKW0dHDuISRw0aGlYjSx+1FHjoWhpHh1cLOhpWt0sbbgpbJEYaR0dXD64aVntLG8IKX7NHCkYSR2UFKFtGW54XGmIGVztXAi0aG\
+wpfRl+mFxoqBlOvVwJFBSkHRlYKCwdzSxa2GkdoSO0pBc15dCUUSUwZURgdRG0E7SjsRaUVHgpbF0cKFhJHzhsOx0ZbOR0LSxaSGkdoVhsLj0ZWCgsDv0sWU\
+RtXAjIbD7hYdaUWFxruBlczVwIuGwskWHRWCwfXSxYOGkcDVw+ZBHRbSxvOClv3RwomEkdiGwpnRltxCPx5GcwlaDxUWBwFUEQBXS0VvTTtGbkMXhsLe0ZWw\
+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\
+Ox07EjlCgpfG0cOeRNXC84aUuhKCwefSxaSGkOnVwtGGlYHSx+6CluMRhpHK1cPhhpWzEoLB0NLFjoaR8tXC2YaVvhVOPkXSxZuGkebVwsCGlLzSxtWCltgW\
+ShKEkcyGwo/RluOFxqhGHUHVwI2Gw+3RlYCCwdsVPB1B1cGShsPNEdGWyIXGsIGVwNXBuIbC1tGVi0xCPx5rET0ShJDBhsOfEdLG8IKX6hGGkeHVwvOGlLzS\
+xtKCltHRw76EkeRGhpWf0sfigpbjEYaR1tXC2YaVp9LG2oKW7hZKbkPVwuOGlZHSxtuCltHRwoxDGUGGwrfRlsJCThWBlePVwI2Gw+vRlYqCwOIVPB1B1cGS\
+hsPIEdGW54XGkoGV2NXAhYbC3x8Wb05vQmlG0cOShJDJRoaVpNLH7kLSxbSGkfHVw+uGlYbSxtWCl+rRwrdE1cLIhpS20sbnQtLFg4aR29XC8IaVjtLG6kUe\
+OhaGke3Vws6GlLzSxs2Cl+HRwo1DGUGGwpnRl+5CThWBlcrVwbWGwt4WbB5FhceVgZTJFYSR74bCmdGX74XGmoGU5tXAjUhBOx07EjlCgpfG0cOfRNXC84aU\
+uhKCwefSxaSGkOnVwtGGlYHSx+6CluMRhpHK1cPhhpWzEoLB0NLFjoaR8tXC2YaVvhVOPkXSxauGkOjVwsCGlYgVTkKClvvRwouEkdZBShbRlviFxoyBldTV\
+wbWGwt4WbB5FhceVgZTMFYSR/IbDvdGWxIXGi08WOxluFT1BRNGVioLA6dLFg4aR3RdGhsKk0ZfpRYKW5NHCt4SR84bDutGW4EWCls/Rw7KEkeRGhpWD0sba\
+gpb30cKKhJHpQUpqFtLHwoKXzRZKEoSQykFKFtGXxYXHn0ZsShKEkd6Gw7rRltCFxotBDEYEUhtBO0o7EWlFR4KWxdHDsoSR1obCiBMSgsH30sS6RtXAsIbC\
+5NGVp4LA6dLFs0bVwJuGw+HRlbBChcaAgZXZ1cCjhsLZ0ZW9RUk5FYGUwdXBnEFKQdGUm0VJRdLEloaQzhI7SkHRlZaCwOXSxYGGkd0VW0ZXAh8VP0loEjoW\
+RNXAjYbCwtGUv4LB0tLFiEQVhJHzhsO6EdLG4IKW49HCoISQ7YbCsxHSxsuCl+bRwrdE1cLUhpWO0sbzgpbe0cK6Qxk9QYaUltLHyEUeRtHDmEMZQYbDltGX\
+zEI/HkbRwo2EkcKGw7zRltKFxotBDEYEUxtBO0o7EWlFhcalgZXZ1cCdhsLC0ZSyQoXGnIGU4dXAt0aGw5bRl8lFgpb00cOyRNXCyoaVj9LGw0LSxaSGkOnV\
+wsmGlY8SgsHk0sWVhpHaFYbC39GUul1CTmlG0cKNhJDthsKD0ZbbQk4VgZX81cG5hsLA0ZWLRUlF0sWJhpHA1cPrhpWB0sbcRW9NFjZUFFAURlcdEdLG3YKW\
+2NHDtUTVwsmGlY8SgsH10sWDhpHAG0E7SjsRaUWV/aL+wfml+8X59vnBrqL9lf2i/sH5pfvF+fb5wa6i/ZX9ov7B+aX7xfn2+cGuov2V/aL+wfml+8X59vkR\
+0Zb3hcaNgZXC1cCdhsPmEdGWzIXGqYGV1NXAiobCydGVjILB4w1GHT0ShJHMhsKz0ZbEhce/gZXW1cCMQUpB0ZWogsDu0sWXhpHdEkpBhpWJ0sfugpbT0cKM\
+Q2hKQSReXllCFQNVBBFUB14VBQkTX0USFg0HEgdYFV1KFVdTSBZsHmhFORWBlf3VwLZGhsKk0ZfiRYKW2dHCjISQ5kaGlYTSxtWCl+zRwpGEkc6Gw7ER0sbw\
+gpft0cKdRNXC3oaUsRKCwdvSxLlZEkhuQYbCqtGW4UJOFYGV/dXAjIbD6xYdFYLB+dLFj0FoSBIyDgMRU10NDkJTD1VGRQVFAxRGRkNbFgBC0sWqhpHnG0E7\
+bGxMHmgeC1ZbFhVBC0cfQUpSCxVPSBJHRh0SD0NwSEaGlaTSxtyClt/Rwp2EkOZcRtGVloLA5dLFmYaR2tXC1IaUsRKCwdLSxY+GkcoVhsLz0ZSyQoXGqIGV\
+wtXBtIbC1tGVjILB6hVNQhNXXhIkCQlaEUIDAgdBQQNSFRBaRlVXFh1GGxUHCEZcBURDGRdcPTsRaUWFxpaBlOHVwJ2GwtjRlYCCwOLSxYGGkdrVwshG0ZWn\
+gsHd0sWJRtXAhYbC2NGVroLB3BKBlfPVwbJGhsKX0ZbShcaegZXY1cCFRobCn9GX5YXGsEHRwpCEkOFZQR1qFYLB99LEsoaR09XD64aVktLGw4KX5tHCgISR\
+1obCj9GWzUJOFYGV49XAoIbCytGVgkVJRdLFhIaR29XC84aUvNLG1YKWz9HCi4SRwIbCjtGWxoXHv4GVyRI5GUE2B0FUQEJUTBU8HWwVPxKGwsLRlLWCwcrS\
+xY+GkdbVw+aGlYHSxtuCls8RhpHx1cLZhpWJEoLB0tLFj4aR+NXD64aVnhKCwffSxLZG1cCQhsPhDhYeOUKCltTRwoqEkfqGwp7RlsqFxqWBldYSSBKGwsDR\
+lY2CwdDSxLyGkdbVw+ZBHRbSxsuCl+DRwreEkcqGwrkWb05CIF0OWkZFBVIDRlQGHxU/SWgSOhaGkfHVwt+GlY/Sxs2Cl+ERhpHx1cPhRtGVhILA49LFgYaQ\
+5hWGwsjRlLWCweASgZXI1cG5hsLe0ZWcQoXGp4GU7tXAjYbC2BHRlseFxoxeFkpuQ9XCyoaViNLH5IKWxRGGkcDVw+GGla3SxtlC0sWmhpHU1cLIhpSxHkKF\
+xp6BldjVwIWGwtnRlYRChcaagZXf1cG1hsLkFh0VgsHO0sWIhpDl1cLCRtGVkoLB4NLFkEEZQ9XCyoaViNLH5IKWxRGGkcjVwtiGlYHSxtqCltcWOxlDdwkJ\
+DRFBUwUAQgBVH0FoSD9GPUHRlZaCwOXSxZmGkdrVwtSGlLHSxtWClt/RwptE1cLzhpS2EoLB+tLFgUbVwKCGw+ER0ZbIhceygZX91cGyRobCpNGX74XGnYGV\
+2BWEkcOGwo8OFU4+RdLFnYaR2tXC8UEdFtLGwYKW39HCh4SR2IbCnRYeRYXGroGV5NXAoobC1BZsHkU1A0IEQ0YHShI7SmwRahWCwc7SxY+GkfMVhsLz0ZS1\
+QoXGmIGU6tXAkobD4RHRlveFx7+BlcnVwb6GwuQR0ZbMhcezgZXW1cCohsLY0ZWagsDlEoGV1NXAoobD4Q4WHjlCgpbL0cKLhJHOhsOxEdLG8IKX4RGGkfHV\
+wsiGlLESgsH30sS2RtXAoIbC2NGVgoLBwRVNFoaRyNXC34aUsNLGwULSxYmGkdTVw+uGlZfSx+VC0sWkhpDjFYbC89GVjILB0tLFkkEZQ9XCyIaVjtLG+oKX\
+7NHCqoSQ5kaGlafSxtWClt/RwplE1cLfhpS60sbNgpfmEYaR8dXD4UbRlaeCwdzSxYGGkccSO0pBc15dCUUSUwZURgZUG0E7SjsRaUWFxpaBlOHVwJ2GwtjR\
+lYCCwOLSxYGGkdrVwshG0ZWagsDlEoGV/tXAhUaGwqTRl+JFgpby0cKFRNXCwIaUttLG84KWxdHDskTVwtSGlLrSxvKCl+rRwrdE1cLzhpS6EoLB99LEvIaR\
+y9XC2EbRlYqCwczSxayGkdoKQUo9FtGW+IXHuYGV1hJIEobCyNGUtYLB29LFn4aR2tXCzkEdFtLGy4KW39HCh4SQ5kE7HRbSxtCCl+YRhpHh1cL6hpWZ0sbJ\
+gpfhEYaR1tXD7YaVphKCwfjSxLqGkdQVhsLD0ZS1TEI/HmsRPRKEkcKGw7bRlsqFxoyBldTVwbWGwtbRlYyCwcwSgZXO1cGyRobCrdGW3oXHuYGV1hWEkd6G\
+w7YR0sbwgpbe0cKNhJHehsO2EdLGyYKW39HCkUTVwvOGlLENRUk5FYGV49XAn4bCztGUtUKFxp6BlOHVwKqGw+ER0Zbahce1Rh1B1cCFhsLY0ZWugsHcEoGV\
+3tXBskFKQdGVqILA6dLFgYaQ79XC5EbRlYqCwOUVPB1BdwtaDUYWUFZXQldXHEZsSj9EbkGGwpXRl+WFxpqBldjVwIeGw+bRlYKCwdzSxZ9G1cCdhsPhEdGW\
+2oXGsIGVwNXBt4bC8xHRlsyFx7WBleQVhJHzhsO80ZbNhcaMQdHCmISR1obCjw4VTj5F0sWbhpHA1cPrhpWU0sbVRR5G0cKihJHfhsKZ0ZflQk4VgZXM1cG9\
+hsLe0ZS1RThOFSNeCV5ERQcBAxEDB0xCPx5rET0ShJHMhsKV0ZfvhcaXgZXW1cG+hsLkEdGW2oXHtUHRwpiEkdaGwo8R0sbdgpbj0cKThJDkhsKkEdLG8IKW\
+2NHCi4SR50aGlZDSxtuCltPRwotE1cLxhpWe0sbbXRVNakHVwKCGw+fRlb2CweMSgZXI1cGyhsLkFh0VgsHG0sWPhpHW1cLYhpWdEoLBzNLEtoaR5hJKQYaV\
+ndLG24KW9hGGkcrVw+GGlbMVP0lFYgBBA0dEBEhBOx07EjlCgpb70cO+hJHWhsO60ZbgRYKW9NHDvkTVwvOGlY7Sxt1C0sWrhpDk1cL6hpWNEoLB99LEtkbV\
+wJuGwtnRlYCCwcrSxLZG1cCghsPmEdGW5IXGhIGV2BWEkcOGw7EOFU4+RdLFp4aR+NXC2oaVj9LGzYKW3xZKEoSRzYbCgxYeRYXGmIGV2NXAnYbD5hZsHkU1\
+A0IEQ0YHShI7SmwRahWCwfjSxLqGkdQVhsLz0ZSzgsHt0sWwRtXAjYbD4RHRlveFx7+BlcnVwItGhsKZ0ZbdhcangZXY1cCHRobCgdGW24XHtUHRwpCEkOFZ\
+QR1qFYLByNLFj4aRzNXD5kEdFtLGz4KWxdHDuISRw4bCgRYeRYXGnIGV/dXAh4bD5hZsHkU1A0IEQ0YHXhUSDgNIEUIXCQ5XBREJQBAVEQcSVEMSFgpCQARQ\
+BV1EQQ4DRhNFQAcEEUcTVEQbQ2hKbEZqFtLGwYKX5tHCnYSR2IbCg9GX4oXGgoGV2NXAm0aGwpnRl+VFgpbL0cO5hJHBhsO60ZbgRYKWxdHCoETVwsyGlY/S\
+xs2Cl+ERhpHx1cPuhpWJ0sfiQtLFm4aR3dXD54aVsNLG/4KW39HCmoSR2FlBHWoVgsHK0sWPhpHW1cLZhpWe0sfugpbjEYaR8dXD4UbRlYqCwdvSxY+GkdTV\
+w+FBHRbSxsmClt/RwoeEkOuGwq7Rl+JFgpbZ0cOyRNXCzYaUttLG54KW9NHCoISR1kFKFtGWzoXGjIGV1tXAiobC0BHRltqFx7VGbEoSJloJDUZBUFUHRVAE\
+TxY7GW4VPUGGlavSx+6CltHRw76EkeRGhpWk0sfuQtLFiYaR5tXCwIaUs9LG8ELSxZ+GkOPVwuRG0ZWngsDv0sWehpHaFYbCyNGVjYLB0NLFj1kSSG5BhsKb\
+0ZbGhce/gZXD1cCFQUpB0ZWKgsDp0sWZhpHaGIbC/NGVjILB49LFl4aQ5BJKQYaVptLG3IKWydHDskNoSkE2UEFXEEVTHEZsSj9EbkGGwqvRl+mFxoJB0cKU\
+hJHWhsKk0ZbSRYKW9NHDuISRyYbDutGW4EWClszRwouEkfFGhpWm0sbqXRVNakHVwICGw+ER0ZbnhcaYgZXO1cG1RobCptGW0IXGloGU5hWEkd6Gwp/Rlv9F\
+gpb20cK6QxlBhsKB0ZbchcaugZXYFYSR4EaGlabSxupFHkbRwqCEkOeGwpXRl++FxpaBldgVhJHLhsO90ZbghcangZXYEjkZQTYHQVRAQlRMFTwdbBU/EobC\
+89GVi4LB3NLFmYaQ5BWGwvPRlLVChca3gZXk1cCRRobCn9GX5YXGsEHRwpmEkdiGwqYR0sbwgpfp0cKNhJHYRoaViNLH7kLSxaaGkcvVwthZFh1pRYXGi4GV\
+1tXAi0uGwpzRltKFxoxGHUHVwI2Gw+TRlaSCwdwVTRaGkfLVwtiGlYPSx+VFb00WJFoLXkYWB1ZUElBTTBU8HWwVPxKGwvPRlYuCwdzSxZmGkOQVhsLz0ZSy\
+QoXGhIGV2dXAoIbD69GVhYLB3BKBlfPVwbiGwsnRlYxChcaLgZTuCkMZPUGGlYnSxsuClvzRwpOEkdiGwoHRl+JFgpbZ0cOyRNXCyoaVkNLG2YKX4RGGkdzV\
+wsiGlYnSx+iCls7RwotE1cLLhpSxEoLB29LFg0bVwIyGw+0R0Zb+hcaMgZXC1cG1RobCiNGX6kJOFYGVwtXAi4bC89GVlkKFxoqBlOEVhJHehsKdEdLG8IKW\
+39HCm0TVwt+GlLrSxsGCl+YRhpHd1cPuhpWzFU5Cgpb70cO+hJHWhsOxEdLG8IKW0dHCnYSR2EaGlbTSxv+Cl+zRwq6EkdhGhpWI0sftRW9NFiRaC15GFgdW\
+VBJQU0wVPDs7SEg/HQ8CCxZGBEJOUVsWSxgUWkFKEgsWdExFgpbZ0cKMhJDmRoaVntLG20LSxaaGkdbVwsJBHUJHAF9FcA5FDhUURwcFElhSV0IVA0IEQxUV\
+BUYNRhJZWEFFSRZLEVRcEglWF0FKXkNWBxdYaUbRwo2Ekd+Gw7EWHkWFxqWBldTVwJFBO0pAC2loRTkVgZXz1cG+hsLJ0ZWAQoXGi4GV1tXBskaGwpvRlsaF\
+x7+BlcLVwb6GwuQR0ZbMhce1gZXkFYSR/YbCjtGWyIXGp4GV1hWEkcqGw7nRlsKFxpaBlOYVhJHfhsO50ZfGQk5pRtHCjYSR34bDsRYeRYXGpYGV1NXAkUE7\
+ShZhUxIAEBJQH0FoSD9GPUHRlaeCwOnSxZ6GkdYVhsLC0ZS1gsH+0sWNRtXAjYbD59GVgkKFxpyBlOHVwLdGhsKm0ZbchcaagZXYFYSR8YbCj9GWxoXHskHR\
+woyEkO6Gw5UWHjlCgpb20cKHhJHCQUoW0ZbahcaLgZTmEjkZQYbCn9GX4oXGkoGU4RWEkd6Gw7DRltJFgpbP0cOyhJHkRk5BUEIHF0IASB9BaEg/Rj1B0ZWn\
+gsDp0sWehpHWFYbC3tGVgoLA79LFl4aQ5BWGwvPRlLVChcacgZTq1cCNhsLIEdGWzIXHtYGV5BWEkfOGw7Mc0sbwgpfjEYaR8dXC1oaVldLH5ULSxYiGkOzV\
+w8JBHWoVgsH10sWDhpHAEkpBhpWJ0sbcgpfhFjsZQ9XC04aVidLG54KWxRGGke/VwsKGlLASgsHM0sS2hpHmFU4WB0FUQEJXSxxGbEo/RG5BhsKJ0ZbShce/\
+gZXA1cG1RobCrdGW3IXGmoGU4RWEkcyGwoER0sbNgpbpHIaRzNXC7kbRlZiCwcbSxLyGkcDVwtmGlZ7SxtuCluARhpHi1cLChpSxEoLB29LEuYaR5tXDwkEd\
+ahWCwdrSxYiGkOQSSkGGlabSxteClsUWOxlDdwkJDRFBUwUAQgpPFjsZbhU9QYaVldLH4oKWydHCi4SR1IbDsdGW0oXGjIGVyBWEkfOGw7YR0sbJgpbf0cKi\
+RNXC84aUthKCwcjSxL2GkcPVw+FG0ZWYgsHc0sWZhpDkFYbC89GUskKFxqeBlcjVwbVGhsKJ0ZflRYKWz9HDtISR1obCrNGW3IXGmoGU4RWEkdSGwqbRl+VF\
+gpbE0cOyhJDCQUpqFtLG3YKW2NHDtUMZQYbCptGW0IXGlkZsShI0VBYDFBEAHEU4TjhBakHVwI2GwuTRlZSCwODSxaRG1cCbhsPh0ZWwQoXGioGU7dXAnYbC\
+2BzRlviFxoyBlefVwJOGw+YR0ZbPhcaCgZXYFYSRw4bCj9GXxkJOaUbRwqKEkdSGwpUWHkWFxoqBld/VwbVBO0oWflwOHEJBFV4IUBcVThYHQVRAQlRLHEZs\
+Sj9EbkGGwpXRl+WFxpqBldjVwIeGw+bRlYKCwdzSxZ9G1cCghsPn0ZW9gsHjEoGV3tXBskaGwpvRltyFxpqBlOYVhJHOhsKO0Zb3hcaMgZXU1cCRhsPhEdGW\
+0oXGi4GU4dXBkUFKPRbRlvWFxoCBlcISSBKGwt7RlYuCwOIVPB1BYQxQRhIOWFREBxZCVghVRh0UVBYDFBEDG0xCPx5rET0ShJH8hsO60ZbShce5gZXkFYSR\
+84bDuhHSxs6CltMRhpHK1cLZhpWD0sbNgpfmEYaR8dXD5kbRlbSCwdTSxY9G1cCQhsPm0ZSWRUk5FYGV8dXAh4bCwhYdFYLB2tLFiIaQ5BI7SkFlWVcbRQpd\
+EVQCFQJaFEYSQ1RTERAQV0EZFlQUUBRGVBgfFT9JaBI6FoaRwNXD4YaVmdLG24KW09HDtYSR1obCj9GWzEWClsnRw7JE1cL8hpS60sbVgpfq0cK3RNXC84aU\
+uhKCwcjSxaSGkcXVwtqGlaTSxtVC0sWBhpHa1cL6hpWPEoLB99LEtkbVwJ+GwtjRlYpChcafgZTh1cCphsLY0ZSWRUk5FYGV8dXAh4bCwhYdFYLB2tLFiIaQ\
+5BI7SkFlWVcbRRBTDxEHQgVMRk4EXl5ZQhUDVQQRVQRNG0E7SjsRaUWFxpaBlOHVwJ2GwtjRlYCCwOLSxYGGkdrVwshG0ZWagsDlEoGVztXAi4bC1NGVjYLB\
+zdLEuoaR5hWGwvPRlLVChcaKgZXf1cCLhsLW0ZS1QoXGmIGU6tXAkobD7dGVsEKFxqeBlO0VhJHMhsKP0ZbKhceyQdHCk4SR2YbCntGW3IXHlkYdPRKEkd6G\
+wojRl+JCThWBlfHVwIeGwsIWbB5FJw1dChEWVANQRlVXHxZvTm9CaUbRwqKEkdmGwpnRlsaFx7JB0cKbhJDhhsKzEdLHwoKXyhGGkfHVw+FG0ZWegsHc0sWX\
+RtXAjYbD7dGVgILB2xKBleDVwJGGwtgR0Zbbhce6gZTCEkhuQYbCidGW24XHskYdQdXAoobC1NGVlkU4ThUxUBZQFhVXSEFsHThCPkXSxZ+GkO/VwtZG0ZWL\
+gsHM0sWPhpHU1cLYRtGVgoLB3NLFhoaQ6dXC+YaUvNLG1YKX4dHCmkTVwsyGlaTSx+iCltbRw7VE1cLfhpS50sfBRR46FoaR3NXC34aUsRVOQoKW9tHCh4SR\
+wkE7HRZiAxUHQEEDSBI5PzsbSjtKWwZfRVkAWBVUQxkFXEEcHEIQQk5GWxYhG0TVwvOGlL3Sxs1OEoGV89XBvYbC3tGVjE5Fgpb00cKKhJHChsKZ0ZbcQk5B\
+FFNcEihaCQ1GUEUSFg0HEhFYBUERRwNGB19VEgENDV0SVEEZEEwWA1wWXFETQk5DW2psFT8SlvnArRHSxsGCl+rRwpGEkdhGhpWk0sftgpbZ0cKLRNXC34aU\
+uQ1CTYKW0dHCt4SR8U9BHWoVgsHb0sWBhpHaEkpBhpWD0sbbgpbTFkoShJHzhsKP0ZbQhcaMRmxKEjRUFgMUEQAcRThOOEFqQcX7uOhGhpWJ0sfigpbNEYaR\
+8dXC2YaVldLGzYKW3xGGkd3Vw+5ZFh1pRYXGvYGV8xJIEobCwNGUuUVJRdLFlYaQ5NXCzkFsHRUyBBJXExFXG0NoSmxGahbC/ejsEoGV3tXBsobCyhHRlveF\
+xoxB0cKFhJHkhsKmEdLG8IKX6dHCjYSR2EaGlYjSx+1dFU1qQdXAh4bC2NGVgEVJRdLFmYaQ5NXC1IaVjxVOQoKW9NHCi4SR1IbCjxZvTkIyUxFUFBVWG0E7\
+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\
+RNXC8YaVj9LGykLSxYiGkcrVw+GGlbMSgsH30sS8hpHL1cLYRtGVlILA5dLFlYaQ5BWGwt/RlLpdQk5pRtHCk4SQ5IbClhYeRYXGt4GV5NXAlIbC2BYdFYLB\
+6NLFmUFoSBI2BxZUQxJTS0VvTTtGbkPF+fbiEdGW9YXGjIGVyRWEkfOGw7zRls2FxoxB0cKjhJHYhsKV0ZfiRYKW2NHDvVsSSj1B0ZWqgsHc0sWJQRlD1cLI\
+hpWP0sbngpbZFkoShJHIhsKq0ZbQhceyRmxKEjRUFgMUEQAcRThOOEFqQcX7k/xGhpWf0sfugpbREYaR8dXCykbRlZqCwdzSxauGkcDVwthG0ZWLgsDqDUYd\
+PRKEkeCGwonRlsyFxoyBlc4VhJHIhsO20ZbgRYKWzdHCi4SRwIbCgxHSxv6Clt/Rwp2EkOFGhpWb0sbVRR5G0cKFhJHYhsKVEdLG8IKX6hZKEoSRwobDttGW\
+/oXGjkHRwpKEkOSGwpsR0sbLgpfm0cK3Q2hKQTZQQVcQRVAcRmxKP0RuQZb5l6sSgsHM0sS6hpHUFYbC89GUskKFxqWBldbVwbiGwsDRlZpChcangZTu1cCN\
+hsPmEdGW24XHuYGVwtXBtUaGwojRl+paRR46FoaR1tXC5IaVndLH5UUeRtHCroSQ7YbCrtGX4kJOFYGVyNXBvobC+dGUskU4ThUxUBZQFhVUSEFsHThCPkXC\
+/pf8FYSRyIbDutGW0kWClvTRw72Ekd6Gwo8R0sbPgpb00cO4hJHRhsOxEdLG3IKX6Q5BGT8ShsLW0ZWwgsH1H4GVytXAiobC1tGVsILB9dLFj0EZQ9XC84aV\
+j9LG14KW3xZKEoSR/YbDutGW/YXGjEZsShI0VBYDFBEDHEU4TjhBakHVwIyGwsjRlYyCwdLSxY9G1cCFhsLY0ZWFgsDv0sWuhpDp1cLWhpSx0sbKQtLFm4aR\
+8dXD64aVhtLH5ULSxaSGkOjVws5G0ZWLgsDqDUYdPRKEkciGw7rRltJCThWBlcLVwb6GwsLRlYxFSUXSxaSGkO/VwsmGlYMVP0lFYgBBA0dEB0hBOx07EjlC\
+gpbY0cKbhJHYhsKB0ZbcRYKW0dHCi4SR0YbDvNGW/YXHv4GV1tXBtYbCyRHRlsiFxoSBlOcVhJHzhsO90ZbKRYKW2NHDvVsSSj1B0ZWegsHc0sWpQRlD1cLx\
+hpWP0sbKRR5G0cKMhJHYhsKU0ZfiQj8eRnMJWg8VFgcBVBEGU0tFb007Rm5Dxfn24xHRls6FxoyBlf4VhJHzhsKI0ZbchcazQdHChYSR34bCldGW3EWCltjR\
+w71bEko9QdGVroLB4NLFpoaR1hWGwsjRlLWCweAVTRaGkfzVwtZG0ZWcgsDl0sWzQRlD1cLMhpWP0sbNgpfhEYaRytXD4YaVsxU/SUVwDl4NFRRUAQNGBQAc\
+RThobxwdbE4NUVxBFUFUXg5CTlFbFksYE1FBShILFnhMRYKW19HDtISRwIbDvNGWxUWCltTRwoWEkOuGwpXRlsqFx7JGHRVABg9BNg9SWhIWDQcSAl4URwFW\
+EkYVQVReDgwMVUEZBFoLXkYWB1ZUQUJUUxIAXwIVVg1PQUpFSEIHX0VfAkBBGRUPPWxGahbSxt2CltjRw7VE1cLThpWB0sfogpbF0cKdhJDmRoaVq9LH5IKW\
+ydHCioSR6UFKahbSxtyCltHRwoqEkcmGwo/RltCFx7JGHUHVwIyGwtbRlLKCwc3SxY+GkdbVw+ZBHRbSxtyCltHRwoqEkcmGwo/RltCFxo1GbEoSJloJDUZB\
+UFUHRVMDTxY7GW4VPUGGlYnSxtyCl+ERhpHR1cLWhpS80sbBgpbJ0cO1RNXC/IaUsNLGzYKW3tHCukMZPUGGlYnSx+SClvbRwreEkcGGwo7RlsZCThWBld7V\
+wbSGwvHRlZqCwO/SxZaGkOTVwsJBHRbSxt2Cl+PRwqKEkeSGwpbRlt2FxpZGbEoSJloJDUZBUFUHRVMDTxY7GW4VPUGGlYnSxtyCl+ERhpHR1cLWhpS80sbB\
+gpbJ0cO1RNXC/IaUsNLGzYKW3tHCukMZPUGGlZ/Sx+mCltnRwptDGUGGwp/Rl+mFxoqBlcgSSBKGwsjRlL6CwdrSxY+GkcoSO0pBc15dCUUSUwZURgRVG0E7\
+SjsRaUWFxoqBld/VwbVGhsKE0ZbShce/gZXC1cCdhsPmEdGW+IXHs4GVztXAiobC6RYdaUWFxpyBlcLVwICGwtjRlYCCwOIVTRaGkcrVwsKGlYTSxtuCltPR\
+wopDGUGGwp/RlsaFx7+BldPVwIuGwtTRlLJFOE4VI14JXkRFBwEDEQADTEI/HmsRPRKEkd6GwojRl+JFgpbU0cKFhJDrhsKV0ZbKhceyQdHCr4SQ54bCmdGW\
+3YXGvUYdPRKEkcKGwoHRlveFx7KBlcoSSBKGwsLRlYKCwffSxY6GkcgSSkGGlZXSxtWCl+zRwqCEkOaGwp0Wb05CIF0OWkZFBVIDRlQJHxU/SWgSOhaGkdzV\
+wt+GlLESgsHX0sWBhpDp1cLChpWZ0sflQtLFq4aQ5dXCzoaVjtLG6kUeOhaGkfLVwvqGlY3SxtuClsnRwotDGUGGwqfRlv6FxpqBldgSSBKGwvDRlY6Cwf7S\
+xY2GkczVwthBbB0VIAoNWUFBB1IBFVReSBZsHmhFORWBld7VwIyGw+YR0ZbXhcaCgZTr1cCRhsLO0ZSyQoXGqIGU59XAnYbC2dGVvUVJORWBlczVwJGGw+vR\
+lZeCwdIVTRaGkc7VwsOGlYEVTkKClsvRwpGEkOuGwpTRltyFxoJGbEoSJloJDUZBUFUHRVAKTxY7GW4VPUGGlYnSxtyCl+ERhpHR1cLWhpS80sbBgpbJ0cO1\
+RNXC/IaUsNLGzYKW3tHCukMZPUGGlYnSx+SCluPRwpOEkdZBShbRltqFx7OBlc7VwJOGwtYWHRWCwdrSxLOGkebVwsCGlYEVP0lFcA5eDRUUVAEDRgMJHEU4\
+aG8cHWxODVFcQRFDWEYHQk5RWxZLGBNHQUoSCxZ5TEWCltPRwoqEkfCGwo7Rlu1CTkEUU1wSM0cPEgMRXlxCFQNCBENGUw1HFRJKEUVaBwtCRgBBRnELWwNG\
+El4RXg0GCRIIRUgVJRUWBxRUX0ZCCANACkJGXBASShIfQVQIRQoSVw8WSkRebmxGPRbRlu2FxqdB0cKAhJHYhsKk0ZfvhcadQdHCm4SQ4YbCsxHSxuyClsXR\
+w7iEkcKGwoELEoLBxtLEtoaRzNXC2IaVg9LH5YKW0dHCi4SRyEaGlZnSx+JC0sWbhpHA1cPrhpWU0sbVgpfq0cK3RNXC3oaUthKCwc/SxYGGkdoVhsLe0ZWw\
+gsHE0sSzhpHxFYbC89GVi4LB3NLFsEbVwJSGwtjRlYBChcaUgZXZ1cCahsLYDhYeRYXGloGU4dXAnYbC2NGVgILA4tLFgYaR2tXCyEbRlZqCwOUSgZXM1cCR\
+hsPr0ZWXgsHS0sS6hpHmFYbC3tGUtUKFxp+BldbVwItGhsKJ0ZbghcaUgZTk1cCgRobCpNGX44XGvYGV5xWEkciGw7bRluBFgpbA0cKLhJHURoaVl9LG2oKW\
+ztHCi4SQwkE7HTsSOUKClu7RwqBE1cLThpWP0sbwgpfs0cKaRNXCyIaUttLG50LSxbiGkcDVw+uGlZXSxtVYEoGV/NXBvobC1hHRlsOFxoKBlfPVwIVGhsKE\
+0ZbbhcaMgZXnFYSR3obDthHSxvCCl+zRwpqEkO2GwrMR0sbIgpbf0cKiRNXC8YaVvg1FSUXSxauGkO/VwtZG0ZW3gsHI0sWZhpDkFYbC8dGVgILBxtLEsUbV\
+wI2GwsjRla9ChcalgZXpFYSR8obCgRHSxsSCltHRwqCEkdZGhpWE0sbcgpbf0cK0RNXC3oaUthKCwc/SxY+GkfMVhsLx0ZW9gsDGFTwdbBU/EobC6dGVp0KF\
+xoeBldjVwKCGw+vRlZ1ChcacgZTh1cC3RobCuNGWxoXHv4GVwtXAhVxGhpWk0sbQgpbe0cKRhJHYRoaVn9LH4oKW4xGGkfHVwtmGlYkSgsHp0sWVhpDlFYbC\
+89GUtUKFxrSBlfHVwJuGws4R0Zb3hcaMQdHCgISR1obDvNGWwYXGmkHRwqCEkdmGwp7RltxFgpb20cKahJHYRoaViNLH7V0VTRaGkfHVwtOGlY7SxsGClt8R\
+hpHK1cPhhpWzEoLB19LFiYaR5tXCwkbRlbmCwcbSxLBG1cCghsPhEdGW5IXGpYGVyNXAnUaGwqTRltxFgpbU0cKFhJDrhsKS0ZbKRYKW9NHCioSRyYbCjxHS\
+xvKCls7RwotE1cLfhpS50sfBRW9NO0ZuQ9XC6YaVpBKCwdfSxY+GkfHVw+uGlZ4SgsHM0sS2hpHmFYbC79GVloLA79LFlYaR1A9GhsKk0ZfphcadgZXUFYSR\
+84bDsRHSxsuCl+HRwpWEkOZGhpWd0sfugpbT0cO1RNXC34aVn9LH4oKW4xGGkfHVw+uGlZ7SxttC0sWJhpDk1cLwRtGVlILA5dLFlYaQ5BWGwt/RlLpdQk4V\
+gZXz1cG+hsLJ0ZWAQoXGp4GU5hWEkciGw7HRlsKFx7JB0cKZhJDthsKD0ZfiRYKW2NHCm4SQ4YbCsxHSxt2Cls3Rwo2EkOFGhpWb0sfogpbO0cKLhJHWRoaV\
+pdLG1ULSxZ+GkdvVwsaGlY/Sxt1C0sWJhpDjFYbCytGVjILBxhKBlfPVwIWGws7RlYxChcaKgZXZ1cCjhsLY0ZWWgsDiEoGV39XBvYbDwhZsHmhFORWBlfzV\
+wIqGwsLRlL+CwdISka72sV4VhsLx0ZWMgsHNEoGV89XBskaGwp3RltyFxoKBlOEVhJHIhsO20ZbgRYKW+9HCi4SR1kaGlYTSxtuClvTRw7iEkclGhpWD0sba\
+gpb30cKKhJHphsOVFh5FhcadgZXfFYSR8YbCj9GWzUWCltjRw72EkMJGhpWm0sbbgpbOEYaR3dXCyIaUttLG50LSxZeGkObVwsFG0ZWUgsDl0sWVhpDkFYbC\
+39GUuoLAxhKBlfHVwIuGwskR0Zb3hcaMQdHChYSR5IbCphHSxvCClt/RwoeEkdhGhpWl0sbVQtLFiYaRz9XC2oaUttLGw0LSxYiGkOzVw8JG0ZWlgsHc0sWe\
+RtXArYbC2NGVikKFxqSBldjVwJGGw+YR0Zbbhce6gZTCEjkZbEY9FtGW54XGmoGU59XAr4bD69GVqYLA5dLFl1wVRtXCyIaUutLG1UASgZXM1cCFRobCm9GW\
+3IXGs4GV/BWEkdOGwo/RlveFx7+BlckVhJHUhsKO0Zb0hcaNgZXp1cGRQUpB0ZWcgsDp0sWBRtXAjIbCyNGVjILB0tLFj0bVwIWGwtjRlYWCwO/Sxa6GkOnV\
+wtaGlLHSxspC0sWbhpHx1cPrhpWG0sflQtLFiIaQ7NXDwkbRlZ2CwdsSgZXK1cCMhsPn0ZWWQoXGioGU59XAt4bCwNGVgkKFxqaBldYVhJHWhsKz0Zb1SIKW\
+zdHCioSR1obCs9GW9YXGjEHRwp+EkfOGw7zRltWFx7JB0cKMhJDuhsOVEdLG4oKW2dHCoISQ5kaGlabSxtWCl+zRwpOEkc5GhpWD0sbngpbN0cO1RNXC8oaV\
+gRKCwcrSxLGGkdbVw+ZG0ZWLgsDp0sWVhpDkFYbC39GUuoLAxhKBleDVwI2GwsjRlYyCwcoSgZXI1cGyhsLkEdGWzoXGjIGVwNXAh0aGwqrRltyFxpqBlOEV\
+hJHMhsKBEdLGy4KX6tHChUTVws6GlY/Sxv+ClsXRwotE1cLfhpS50sfBQtLFn4aQ5dXC+4aUthKCwczSxLqGkdQVhsLK0ZWLgsDj0sWVRtXAsIbC/NGUv4LB\
++dLFj0bVwIeGwvHRlZaCwdwSgZXf1cG9hsPCFmweaEU5FYGV09XAi4bC89GUv4LBzRKBlczVwbeGwtbRlYxChcangZTm1cCphsLZ0ZW9Qk0AXQ5aRkUFUgNG\
+VAIYCEKFxqiBldjVwIWGw+3RlbBChcahgZXWFTtqOUaGlarSxtuClukRhpHd1cPnhpW5EoLB29LEuYaQwBJKQYaVq9LG24KW0dHDvoSR5EaGlaLSxtVC0sWI\
+hpHU1cLZhpWe0sbbgpbT0cO1RNXC/YaVj9LG7ULSxYiGkOXVwu5G0ZWLgsDq0sSVQWhuaBtsOw=='.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);return new Function('return '+new TextDecoder().decode(u))()})();
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pic=()=>'';
 const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');
-let st={};try{st=JSON.parse(localStorage.getItem('hinquiz')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('hinquiz',JSON.stringify(st))}catch(e){}};
+/* FAIR PLAY: one try per question, answers and model answers only in parent mode (PIN). */
+const STORE='hinquiz',NUMERIC=false,WORD='squares';
+const emoF=typeof emo==='function'?emo:(s=>s),picF=typeof pic==='function'?pic:(()=>'');
+const PIN_SALT='64981b19bf1f10cf',PIN_HASH='f3be5ae7d591927e34748d053baa99dfe9e335b7bca8e925e7c3d846dff47500';
+function sha256(str){const K=[],H=[];let p=2;for(let c=0;c<64;p++){let ok=1;for(let d=2;d*d<=p;d++)if(p%d===0){ok=0;break}if(ok){if(c<8)H[c]=(Math.pow(p,1/2)*4294967296)|0;K[c++]=(Math.pow(p,1/3)*4294967296)|0}}
+ const b=unescape(encodeURIComponent(str)),w=[],l=b.length*8;let i;for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;
+ const r=(x,n)=>(x>>>n)|(x<<(32-n));let h=H.slice();
+ for(i=0;i<w.length;i+=16){const W=[];let [a,bb,c,d,e,f,g,hh]=h;for(let j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{const s0=r(W[j-15],7)^r(W[j-15],18)^(W[j-15]>>>3),s1=r(W[j-2],17)^r(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0}
+  const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[j]+W[j])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+  h=[a,bb,c,d,e,f,g,hh].map((x,k)=>(x+h[k])|0)}
+ return h.map(x=>('00000000'+(x>>>0).toString(16)).slice(-8)).join('')}
+let PARENT=false,pTimer=null;
+let ANS={},WHY={},MODEL={};
+let st={};try{st=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(st))}catch(e){}};
 let items=[];
-function build(){items=[];let html='',qn=0;
+const gridEl=document.getElementById('grid')||document.getElementById('quilt');
+function build(){items=[];ANS={};WHY={};MODEL={};let html='',qn=0;
 SECS.forEach(s=>{
  html+=`<section class="band qs" id="${s.id}" style="--c:var(${s.c})"><div class="wrap"><div class="shead"><h2>${s.t}</h2><small>${s.sub}</small></div>${s.intro?`<div class="passage">${s.intro}</div>`:''}`;
- s.q.forEach((q,i)=>{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});
-  if(s.type==='mcq'){const opts=s.order?s.order:(q[4]||s.fixed?q[1]:shuf(q[1]));
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-ans="${esc(q[1][0])}"><p><span class="n">${qn}.</span>${esc(q[0])}</p>${pic(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
-  else if(s.type==='num'){
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-num="${esc(q[1])}"><p><span class="n">${qn}.</span>${esc(q[0])}</p><div class="ans"><input type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
-  else{
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-open="1"><p><span class="n">${qn}.</span>${esc(q[0])}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn ghost" data-show="${key}">Show model answer</button></div><div class="model" hidden><b>Model answer:</b> ${esc(q[1])}${q[2]?pic(q[2]):''}<div class="act"><button class="btn" data-mark="ok">Got it right</button><button class="btn ghost" data-mark="no">Practise again</button></div></div></div>`}
+ s.q.forEach((q,i)=>{
+  if(s.type==='mcq'){qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});ANS[key]=q[1][0];WHY[key]=q[2];
+   const opts=s.order?s.order:(q[4]||s.fixed?q[1].slice().sort():shuf(q[1]));
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="mcq"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}</p>${picF(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden></div></div>`}
+  else if(s.type==='num'){qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});ANS[key]=q[1];WHY[key]=q[2];
+   const im=NUMERIC?'inputmode="numeric"':'inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false"';
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="num"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}${NUMERIC&&!/[a-z]/i.test(q[0])?' =':''}</p><div class="ans"><input type="text" ${im} autocomplete="off" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden></div></div>`}
+  else if(s.type==='match'){qn++;const id=s.id+i,rights=shuf(q.pairs.map(p=>p[1]));
+   html+=`<div class="q" id="q-${id}" data-match="${id}" data-t="match"><p><span class="n">${qn}.</span>${esc(q.title)}</p>${q.pairs.map((p,j)=>{const key=id+'_'+j;items.push({key,c:s.c,n:qn});ANS[key]=p[1];return`<div class="mrow" id="q-${key}"><b>${esc(p[0])}</b><select data-key="${key}" aria-label="Match for ${esc(p[0])}"><option value="">Choose…</option>${rights.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`}).join('')}<div class="act"><button class="btn" data-check="${id}">Check</button></div><div class="fb" hidden></div></div>`}
+  else{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});MODEL[key]=[q[1],q[2]];
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="open"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn" data-lock>Done, lock my answer</button></div><div class="fb" hidden></div><div class="model" hidden></div></div>`}
  });
  html+=`</div></section>`;
 });
 document.getElementById('quiz').innerHTML=html;
 document.getElementById('nav').innerHTML=SECS.map(s=>`<a href="#${s.id}" style="color:var(${s.c})">${s.t.split('.')[0]}</a>`).join('');
-document.getElementById('grid').innerHTML=items.map(it=>`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${it.n}</a>`).join('');
+const seen={};gridEl.innerHTML=items.map(it=>{const first=!seen[it.n];seen[it.n]=1;return`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${gridEl.id==='grid'?it.n+(first?'':'′'):''}</a>`}).join('');
 }
 build();
 function paint(){
@@ -302,29 +432,62 @@ function paint(){
  document.getElementById('sScore').textContent=ok;document.getElementById('sDone').textContent=done+' / '+items.length;document.getElementById('sPct').textContent=pct+'%';
  document.getElementById('barScore').textContent=ok+' right of '+done;
  const r=document.getElementById('result');
- if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?'Good work. Redo the coral squares once more.':'Nice try. Use the prep pack tools, then redo the coral squares.';r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}else r.innerHTML=`<p class="sub">${items.length-done} questions left. Squares fill in as he answers.</p>`;
+ if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?`Good work. Go over the coral ${WORD} with a parent.`:`Nice try. Read the prep page again, then go over the coral ${WORD} with a parent.`;r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}
+ else{const wait=document.querySelectorAll('.q[data-t="open"].waiting').length;r.innerHTML=`<p class="sub">${items.length-done} questions left${wait?`, including ${wait} written answer${wait>1?'s':''} waiting for a parent to mark`:''}. ${WORD[0].toUpperCase()+WORD.slice(1)} fill in as he answers.</p>`}
 }
-function showMcq(box){const key=box.dataset.key,ans=box.dataset.ans,v=st[key];if(v===undefined)return;const picked=st[key+'_p'];
- box.classList.add(v?'ok':'no');box.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;const o=b.dataset.o;if(o===picked)b.classList.add(v?'pick-ok':'pick-no');if(o===ans&&!v)b.classList.add('right')});
- const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is: '+ans;box.querySelector('.why').hidden=false}
-function showNum(box){const key=box.dataset.key,v=st[key];if(v===undefined)return;const inp=box.querySelector('input');inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
- box.classList.add(v?'ok':'no');const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is "'+box.dataset.num+'".';box.querySelector('.why').hidden=false}
-function showOpen(box){const key=box.dataset.key,v=st[key];if(st[key+'_w']!==undefined)box.querySelector('textarea').value=st[key+'_w'];if(st[key+'_s']){box.querySelector('.model').hidden=false;box.querySelector('[data-show]').hidden=true}if(v!==undefined){box.classList.add(v?'ok':'no');box.querySelectorAll('[data-mark]').forEach(b=>b.hidden=true);const m=box.querySelector('.model');if(!m.querySelector('.fb')){const f=document.createElement('div');f.className='fb '+(v?'ok':'no');f.textContent=v?'Marked right.':'Marked to practise again.';m.appendChild(f)}}}
-function restore(){document.querySelectorAll('.q[data-ans]').forEach(showMcq);document.querySelectorAll('.q[data-num]').forEach(showNum);document.querySelectorAll('.q[data-open]').forEach(showOpen);paint()}
+function setWhy(box,key){const w=box.querySelector('.why');if(!w)return;w.hidden=!PARENT;w.textContent=PARENT?WHY[key]||'':''}
+function showMcq(box){const key=box.dataset.key,v=st[key],picked=st[key+'_p'],ans=ANS[key];
+ box.classList.remove('ok','no');box.querySelectorAll('.opts button').forEach(b=>{b.classList.remove('right','pick-ok','pick-no');b.disabled=v!==undefined;const o=b.dataset.o;if(v!==undefined&&o===picked)b.classList.add(v?'pick-ok':'pick-no');if(PARENT&&o===ans&&v!==1)b.classList.add('right')});
+ const fb=box.querySelector('.fb');
+ if(v===undefined){fb.hidden=!PARENT;fb.className='fb key';fb.textContent=PARENT?'Answer: '+ans:'';setWhy(box,key);return}
+ box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':(PARENT?'Not quite. The answer is: '+ans:'Not quite.');setWhy(box,key)}
+function showNum(box){const key=box.dataset.key,v=st[key],inp=box.querySelector('input'),fb=box.querySelector('.fb'),ans=ANS[key];
+ box.classList.remove('ok','no');inp.classList.remove('ok','no');
+ if(v===undefined){inp.disabled=false;box.querySelector('[data-checknum]').hidden=false;fb.hidden=!PARENT;fb.className='fb key';fb.textContent=PARENT?'Answer: '+ans:'';setWhy(box,key);return}
+ inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
+ box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':(PARENT?'Not quite. The answer is "'+ans+'".':'Not quite.');setWhy(box,key)}
+function showMatch(box){const sels=box.querySelectorAll('select');let all=true,ok=0;sels.forEach(s=>{const v=st[s.dataset.key];s.classList.remove('ok','no');if(v===undefined){all=false;return}s.value=st[s.dataset.key+'_p']||'';s.classList.add(v?'ok':'no');if(v)ok++;s.disabled=true});
+ const fb=box.querySelector('.fb'),pairs=[...box.querySelectorAll('.mrow')].map(r=>`${esc(r.querySelector('b').textContent)} → ${esc(ANS[r.querySelector('select').dataset.key])}`).join('; ');
+ box.classList.remove('ok','no');
+ if(!all){sels.forEach(s=>s.disabled=false);box.querySelector('[data-check]').hidden=false;fb.hidden=!PARENT;fb.className='fb key';fb.innerHTML=PARENT?'Answers: '+pairs:'';return}
+ box.querySelector('[data-check]').hidden=true;box.classList.add(ok===sels.length?'ok':'no');fb.hidden=false;fb.className='fb '+(ok===sels.length?'ok':'no');
+ fb.innerHTML=ok===sels.length?`All ${sels.length} correct!`:`${ok} of ${sels.length} right.`+(PARENT?' Correct pairs: '+pairs:'')}
+function showOpen(box){const key=box.dataset.key,v=st[key],ta=box.querySelector('textarea'),locked=!!st[key+'_l']||v!==undefined,fb=box.querySelector('.fb'),m=box.querySelector('.model');
+ if(st[key+'_w']!==undefined)ta.value=st[key+'_w'];ta.readOnly=locked;box.querySelector('[data-lock]').hidden=locked;
+ box.classList.remove('ok','no','waiting');
+ if(v!==undefined){box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Marked right by a parent.':'Marked to practise again.'}
+ else if(locked){box.classList.add('waiting');fb.hidden=false;fb.className='fb wait';fb.textContent='Locked. A parent will check this answer.'}
+ else fb.hidden=true;
+ m.hidden=!PARENT;
+ if(PARENT){const [a,p]=MODEL[key];m.innerHTML=`<b>Model answer:</b> ${esc(a)}${p?picF(p):''}<div class="act"><button class="btn" data-mark="ok">Mark right</button><button class="btn ghost" data-mark="no">Practise again</button>${locked?'<button class="btn ghost" data-redo>Let him try again</button>':''}</div>`}else m.innerHTML=''}
+function restore(){document.querySelectorAll('.q[data-t="mcq"]').forEach(showMcq);document.querySelectorAll('.q[data-t="num"]').forEach(showNum);document.querySelectorAll('.q[data-t="match"]').forEach(showMatch);document.querySelectorAll('.q[data-t="open"]').forEach(showOpen);paint()}
 function checkNum(box){const key=box.dataset.key;if(st[key]!==undefined)return;const inp=box.querySelector('input'),val=inp.value.trim();
  if(!val){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Type an answer first.';return}
- st[key]=norm(val)===norm(box.dataset.num)?1:0;st[key+'_p']=val;save();showNum(box);paint()}
+ st[key]=norm(val)===norm(ANS[key])?1:0;st[key+'_p']=val;save();showNum(box);paint()}
 const quiz=document.getElementById('quiz');
 quiz.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const box=b.closest('.q');
- if(b.dataset.o!==undefined&&box.dataset.ans!==undefined){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===box.dataset.ans?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
+ if(b.dataset.o!==undefined&&box.dataset.t==='mcq'){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===ANS[key]?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
  else if(b.hasAttribute('data-checknum'))checkNum(box);
- else if(b.dataset.show){st[b.dataset.show+'_s']=1;save();showOpen(box)}
- else if(b.dataset.mark){st[box.dataset.key]=b.dataset.mark==='ok'?1:0;save();showOpen(box);paint()}
+ else if(b.dataset.check){const sels=[...box.querySelectorAll('select')];if(sels.every(s=>st[s.dataset.key]!==undefined))return;if(sels.some(s=>!s.value)){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Choose a match for every row first.';return}sels.forEach(s=>{st[s.dataset.key]=s.value===ANS[s.dataset.key]?1:0;st[s.dataset.key+'_p']=s.value});save();showMatch(box);paint()}
+ else if(b.hasAttribute('data-lock')){const key=box.dataset.key;if(!box.querySelector('textarea').value.trim()){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Write an answer first.';return}st[key+'_l']=1;save();showOpen(box);paint()}
+ else if(b.dataset.mark&&PARENT){const key=box.dataset.key;st[key]=b.dataset.mark==='ok'?1:0;st[key+'_l']=1;save();showOpen(box);paint();touchParent()}
+ else if(b.hasAttribute('data-redo')&&PARENT){const key=box.dataset.key;delete st[key];delete st[key+'_l'];save();showOpen(box);paint();touchParent()}
 });
 quiz.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){e.preventDefault();checkNum(e.target.closest('.q'))}});
-quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
-document.getElementById('reset').addEventListener('click',()=>{st={};save();build();restore();window.scrollTo(0,0)});
+quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')&&!e.target.readOnly){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
+/* parent mode */
+const pbtn=document.getElementById('pbtn'),resetBtn=document.getElementById('reset'),pinbox=document.getElementById('pinbox'),pinIn=pinbox.querySelector('input'),pinMsg=pinbox.querySelector('.pinmsg');
+function setParent(on){PARENT=on;document.body.classList.toggle('parent',on);resetBtn.hidden=!on;pbtn.textContent=on?'🔓 Lock parent mode':'🔒 Parent';clearTimeout(pTimer);if(on)touchParent();restore()}
+function touchParent(){clearTimeout(pTimer);pTimer=setTimeout(()=>setParent(false),10*60*1000)}
+pbtn.addEventListener('click',()=>{if(PARENT){setParent(false);return}pinIn.value='';pinMsg.hidden=true;pinbox.hidden=false;pinIn.focus()});
+pinbox.querySelector('[data-cancel]').addEventListener('click',()=>{pinbox.hidden=true});
+pinbox.querySelector('form').addEventListener('submit',e=>{e.preventDefault();
+ const now=Date.now(),wait=+(localStorage.getItem('pinwait')||0);
+ if(now<wait){pinMsg.hidden=false;pinMsg.textContent='Too many tries. Wait a few minutes.';return}
+ if(sha256(PIN_SALT+pinIn.value.trim())===PIN_HASH){localStorage.removeItem('pinfail');pinbox.hidden=true;setParent(true)}
+ else{const n=+(localStorage.getItem('pinfail')||0)+1;localStorage.setItem('pinfail',n);if(n%3===0)localStorage.setItem('pinwait',now+5*60*1000);pinMsg.hidden=false;pinMsg.textContent=n%3===0?'Wrong PIN. Locked for 5 minutes.':'Wrong PIN.';pinIn.value=''}});
+resetBtn.addEventListener('click',()=>{if(!PARENT)return;if(!confirm('Clear all answers on this quiz?'))return;st={};save();build();restore();window.scrollTo(0,0);touchParent()});
 restore();
 }
 </script>
