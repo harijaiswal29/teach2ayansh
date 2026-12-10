@@ -88,6 +88,19 @@ button,select,input{font:700 16px Nunito,sans-serif;border-radius:12px;min-heigh
 .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .tip{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
+
+[hidden]{display:none!important}
+.fb.key{color:var(--ink);background:var(--panel);border:1.5px dashed var(--ink);border-radius:10px;padding:6px 10px;display:inline-block}
+.fb.wait{color:var(--mute)}
+.q.waiting{border-style:dashed}
+.pinbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+.pinbox form{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:340px;width:100%;display:grid;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.pinbox h3{margin:0;font:600 22px/1.2 Fredoka,system-ui,sans-serif}
+.pinbox p{margin:0;color:var(--mute);font-size:15px}
+.pinbox input{font:600 26px Fredoka,system-ui,sans-serif;letter-spacing:.35em;text-align:center;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%;background:var(--bg);color:var(--ink)}
+.pinbox .pinmsg{color:var(--bad);font-weight:800}
+body.parent .bar{background:color-mix(in srgb,#f59e0b 22%,var(--bg))}
+body.parent #pbtn{border-color:#b45309;color:#b45309}
 </style>
 </head>
 <body>
@@ -111,137 +124,164 @@ button,select,input{font:700 16px Nunito,sans-serif;border-radius:12px;min-heigh
   </div>
 </div></section>
 
-<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset">Start again</button></div></div>
+<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset" type="button" hidden>Start again</button><button class="btn ghost" id="pbtn" type="button">🔒 Parent</button></div></div>
 
 <main id="quiz"></main>
+<div class="pinbox" id="pinbox" hidden><form autocomplete="off"><h3>Parents only</h3><p>Enter the parent PIN to see answers, mark written answers, or start again.</p><input type="password" inputmode="numeric" maxlength="8" aria-label="Parent PIN"><p class="pinmsg" hidden></p><div class="act"><button class="btn" type="submit">Unlock</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form></div>
+
 
 <section class="band"><div class="wrap">
   <div class="done" id="result"></div>
   <div class="tips">
     <div class="tip"><b>How to use</b><br>Keep a notebook and pencil beside him. For sums, let him work it out in H T O columns on paper, then type only the answer.</div>
-    <div class="tip"><b>Writing answers</b><br>For section J, let him write or draw first, then open the model answer and mark it yourself.</div>
-    <div class="tip"><b>Practise again</b><br>Coral squares are the ones to revisit. "Start again" clears everything and shuffles the choices.</div>
+    <div class="tip"><b>Writing answers</b><br>For section J, let him write or draw first, then tap "Done, lock my answer". A parent taps 🔒 Parent, enters the PIN and marks it against the model answer.</div>
+    <div class="tip"><b>Practise again</b><br>Every question gets one try, and the answers stay hidden. Coral squares are the ones to go over together in parent mode. Only a parent can "Start again".</div>
   </div>
 </div></section>
 
 <script>
 {
 /* pictures: 'c8:30' = clock, 'dec' = the practice paper's December calendar (1st is a Friday) */
-const SECS=[
-{id:'sub',c:'--sub',t:'A. Subtract',sub:'Work it out on paper in H T O, then type the answer',type:'num',q:[
- ['586 − 4','582','Only the ones change: 6 − 4 = 2.'],
- ['790 − 50','740','0 − 0 = 0, 9 − 5 = 4, 7 − 0 = 7.'],
- ['687 − 221','466','Ones 7 − 1 = 6, tens 8 − 2 = 6, hundreds 6 − 2 = 4.'],
- ['669 − 238','431','No regrouping needed (paper 2).'],
- ['643 − 9','634','3 is less than 9, so regroup: 13 − 9 = 4, then 3 tens are left.'],
- ['530 − 19','511','0 ones: break 1 ten into 10 ones. 10 − 9 = 1, 2 − 1 = 1, 5 − 0 = 5.'],
- ['425 − 253','172','2 tens is less than 5 tens: break 1 hundred into 10 tens. 12 − 5 = 7.'],
- ['645 − 187','458','Regroup twice: 15 − 7 = 8, 13 − 8 = 5, 5 − 1 = 4 (paper 1).'],
- ['921 − 234','687','11 − 4 = 7, then 11 − 3 = 8, then 8 − 2 = 6.'],
- ['903 − 98','805','0 tens: break 1 hundred into 10 tens, then 1 ten into 10 ones. 13 − 8 = 5, 9 − 9 = 0, 8 − 0 = 8.']
-]},
-{id:'reg',c:'--sub',t:'B. Regroup and expand',sub:'Tap the right answer',type:'mcq',q:[
- ['Subtraction always begins from the ___ place.',['ones','tens','hundreds'],'Always start from the ones, then tens, then hundreds (paper 1 asks this as true or false).'],
- ['5 hundreds 4 tens 3 ones = 4 hundreds ___ tens 3 ones',['14','4','13'],'Break 1 hundred into 10 tens: 4 + 10 = 14 tens (paper 1).'],
- ['8 hundreds 3 tens 6 ones = 7 hundreds ___ tens 6 ones',['13','3','10'],'1 hundred becomes 10 tens: 3 + 10 = 13 (paper 2).'],
- ['7 hundreds = ___ tens',['70','7','700'],'Each hundred is 10 tens, so 7 hundreds = 70 tens.'],
- ['6 hundreds 3 tens = ___ hundreds 13 tens',['5','6','4'],'One hundred was broken into tens, so 5 hundreds are left.'],
- ['4 hundreds 5 ones = 3 hundreds ___ tens 5 ones',['10','5','4'],'1 hundred becomes 10 tens.'],
- ['Does regrouping change the value of a number?',['No, only the way it is written','Yes, it makes it bigger','Yes, it makes it smaller'],'The book: regrouping does not change the value, only its form. Like changing ₹100 into ten ₹10 notes.'],
- ['758 − 326 by expanding: (700 + 50 + 8) − (300 + 20 + 6) =',['400 + 30 + 2','400 + 70 + 4','300 + 30 + 2'],'700 − 300 = 400, 50 − 20 = 30, 8 − 6 = 2 (paper 1).'],
- ['579 − 234 by expanding: (500 + 70 + 9) − (200 + 30 + 4) =',['300 + 40 + 5','300 + 40 + 3','700 + 100 + 13'],'500 − 200, 70 − 30, 9 − 4 (paper 2).'],
- ['In 462 − 8, do we need to regroup?',['Yes, 2 ones is less than 8 ones','No, never','Only in the hundreds'],'2 is less than 8, so break 1 ten into 10 ones: 12 − 8 = 4.']
-]},
-{id:'swp',c:'--sub',t:'C. Subtraction word problems',sub:'Find the total and the part taken away, then subtract',type:'num',q:[
- ['A zoo had 645 visitors. 187 left by afternoon. How many visitors are still at the zoo?','458','Total 645, left 187: 645 − 187 = 458 (paper 1).'],
- ['A school collected 812 bottles. 365 were plastic and the rest were glass. How many glass bottles?','447','Whole 812, one part 365: 812 − 365 = 447 (paper 2).'],
- ['Mira had 145 seashells. She gave 114 to her friend. How many are left with her?','31','145 − 114 = 031, which is 31 (paper 2).'],
- ['Rio had 504 coins. He lost 6. How many coins does he have now?','498','"Lost" means take away: 504 − 6 = 498 (book).'],
- ['A train compartment had 216 passengers. 196 got off at a station. How many are left?','20','216 − 196 = 20 (book).'],
- ['A library has 329 books. 245 were borrowed. How many books are there in the library now?','84','329 − 245 = 84 (book).'],
- ['A party sent 350 invites. 186 guests have checked in. How many are they still waiting for?','164','350 − 186 = 164 (book).'],
- ['A store room had 423 notebooks. 156 were sent to classrooms. How many are left?','267','423 − 156 = 267 (book).'],
- ['A fair had 625 digital pets. 38 were adopted. How many are left?','587','625 − 38 = 587 (book).'],
- ['There are 842 music instruments and 684 robots. What is the difference?','158','"Difference" means subtract: 842 − 684 = 158 (book).']
-]},
-{id:'mul',c:'--mul',t:'D. Equal groups',sub:'Tap the right answer',type:'mcq',q:[
- ['3 + 3 + 3 + 3 is the multiplication sentence',['4 × 3','3 × 3','3 × 4','4 × 4'],'There are four 3s: 4 groups of 3 (paper 1).'],
- ['2 + 2 + 2 + 2 =',['4 × 2','2 × 2','2 × 8'],'Four 2s: 4 × 2 = 8.'],
- ['5 + 5 + 5 =',['3 × 5','5 × 5','5 × 3'],'Three 5s: 3 × 5 = 15.'],
- ['6 groups of 5 =',['30','11','25'],'6 × 5 = 30 (paper 1).'],
- ['4 equal groups of zero objects =',['0','4','40'],'4 × 0 = 0. Groups of nothing make nothing (paper 1).'],
- ['The answer in multiplication is called the',['product','difference','total of groups'],'In 5 × 2 = 10, 10 is the product.'],
- ['The sign × means',['times','add','take away'],'3 × 2 is read "3 times 2".'],
- ['In 5 × 2 = 10, the first number 5 tells us',['how many groups','how many in each group','the answer'],'First number = number of groups. Second = how many in each group.'],
- ['6 + 6 + 6 + 6 + 6 + 6 + 6 = 6 × 7 = 42. What is the error?',['It should be 7 × 6','It should be 6 × 6','There is no error'],'There are seven 6s, so 7 groups of 6: 7 × 6 (paper 2).'],
- ['2 + 2 + 2 = 3 × 2 = 8. What is the right answer?',['6','8','5'],'3 × 2 = 6 (book: spot the error).'],
- ['On a number line, start at 0 and make 4 jumps of 3. Where do you land?',['12','7','43'],'0, 3, 6, 9, 12. So 4 × 3 = 12.'],
- ['When you count in 10s, 6 tens =',['60','16','6'],'Count the groups and put a 0 after it.']
-]},
-{id:'tab',c:'--mul',t:'E. Tables',sub:'Type the answer. Try to do it in your head',type:'num',q:[
- ['3 × 2','6','Table of 2: 2, 4, 6.'],['2 × 5','10','Table of 5: 5, 10.'],['4 × 10','40','Count 4 tens: 40.'],['5 × 5','25','5, 10, 15, 20, 25.'],
- ['7 × 3','21','Table of 3: 3, 6, 9, 12, 15, 18, 21.'],['6 × 4','24','Table of 4: 4, 8, 12, 16, 20, 24.'],['3 × 6','18','Table of 6: 6, 12, 18.'],['9 × 4','36','4, 8, 12, 16, 20, 24, 28, 32, 36.'],
- ['8 × 3','24','3, 6, 9, 12, 15, 18, 21, 24.'],['6 × 6','36','6, 12, 18, 24, 30, 36.'],['10 × 6','60','6, 12, 18, 24, 30, 36, 42, 48, 54, 60.'],['5 × 0','0','Any number × 0 = 0.']
-]},
-{id:'mwp',c:'--mul',t:'F. Multiplication word problems',sub:'Groups × how many in each group',type:'num',q:[
- ['There are 3 spoon stands. Each stand has 6 spoons. How many spoons in all?','18','3 × 6 = 18 (paper 2).'],
- ['2 boxes have 4 stars each. How many stars?','8','2 × 4 = 8 (paper 1).'],
- ['A toy shop wall has 5 shelves with 6 toys on each shelf. How many toys?','30','5 × 6 = 30 (book, RIDE).'],
- ['Priya has 4 necklaces. Each has 6 beads. How many beads in all?','24','4 × 6 = 24 (book).'],
- ['A rickshaw has 3 wheels. How many wheels do 5 rickshaws have?','15','5 × 3 = 15 (book).'],
- ['A table has 4 legs. How many legs do 5 tables have?','20','5 × 4 = 20 (book).'],
- ['An insect has 6 legs. How many legs do 3 insects have?','18','3 × 6 = 18 (book).'],
- ['A traffic light has 3 bulbs. How many bulbs on 4 traffic lights?','12','4 × 3 = 12 (book).'],
- ['Ayansh drinks 2 glasses of milk every day for 7 days. How many glasses?','14','7 × 2 = 14 (book).'],
- ['I am in the table of 5, between 5 and 20, and I am odd. Who am I?','15','5, 10, 15, 20: only 15 is odd and between 5 and 20 (paper 1).']
-]},
-{id:'clk',c:'--time',t:'G. Read the clock',sub:'Short hand = hour, long hand = minutes',type:'mcq',q:[
- ['What time is it?',['8:30, half past 8','6:40','8 o\'clock'],'Long hand on 6 means half past. Short hand just past 8 (paper 1).','c8:30'],
- ['What time is it?',['3 o\'clock, 3:00','12:15','half past 3'],'Long hand on 12 means o\'clock (paper 2).','c3:00'],
- ['What time is it?',['half past 11, 11:30','6:55','half past 12'],'Long hand on 6, short hand between 11 and 12 (paper 2: the bus stops at 11:30).','c11:30'],
- ['What time is it?',['half past 4, 4:30','6:20','half past 5'],'Short hand between 4 and 5, so half past 4.','c4:30'],
- ['What time is it?',['10 o\'clock, 10:00','12:50','2 o\'clock'],'Long hand on 12, short hand on 10.','c10:00'],
- ['What time is it?',['half past 2, 2:30','6:10','half past 3'],'Short hand between 2 and 3: half past 2.','c2:30'],
- ['"Half past 8" is written as',['8:30','30:8','8:00'],'The hour first, then the minutes (paper 2).'],
- ['The short hand on a clock is the',['hour hand','minute hand','second hand'],'Short hand = hour hand. Long hand = minute hand.'],
- ['When the minute hand points to 12, we say',['o\'clock','half past','quarter'],'Minute hand on 12 = o\'clock.'],
- ['The minute hand moves from 12 to 6. How many minutes is that?',['30','6','12'],'Count in 5s: 5, 10, 15, 20, 25, 30.'],
- ['At half past 12, the short hand is',['halfway between 12 and 1','exactly on 12','on 6'],'The hour hand moves halfway to the next number (book: Sonu\'s mistake).'],
- ['The minute hand is on 6 and the hour hand is between 4 and 5. It is',['4:30','6:04','5:30'],'Half past the number it has just passed: 4:30 (book).']
-]},
-{id:'ampm',c:'--time',t:'H. a.m., p.m. and how long',sub:'Tap the right answer',type:'mcq',q:[
- ['Breakfast at 7 o\'clock in the morning is',['a.m.','p.m.'],'Morning, midnight to noon, is a.m. (paper 1).',null,1],
- ['Dinner at 8 o\'clock at night is',['p.m.','a.m.'],'Afternoon and evening, noon to midnight, is p.m.',null,1],
- ['Playing in the park at 5:00 in the evening is',['p.m.','a.m.'],'Evening is p.m.',null,1],
- ['Morning assembly at 8:00 is',['a.m.','p.m.'],'Morning is a.m.',null,1],
- ['Watching stars at 10:00 at night is',['p.m.','a.m.'],'Night before midnight is p.m.',null,1],
- ['How many hours are there in a day?',['24','12','36','8'],'12 a.m. hours + 12 p.m. hours = 24 (paper 2).'],
- ['Rahul is having his lunch. What time is it most likely?',['1 p.m.','8 a.m.','6 p.m.','5 a.m.'],'Lunch is just after noon (book).'],
- ['The minute hand is on 6, the hour hand between 11 and 12, the sky is dark and you are fast asleep. It is',['11:30 p.m.','11:30 a.m.','6:11 p.m.'],'Dark and asleep means night: p.m. (book: Clock Detective).'],
- ['Washing your hands takes about',['1 minute','1 hour','1 day'],'Short jobs are measured in minutes.'],
- ['Brushing your teeth takes about',['2 minutes','2 hours','20 hours'],'The book: about 2 minutes.'],
- ['A movie takes about',['2 to 3 hours','2 to 3 minutes','2 to 3 days'],'Long activities are measured in hours.'],
- ['A long train journey across the city is measured in',['hours','minutes','seconds'],'It takes a long time, so hours.']
-]},
-{id:'cal',c:'--cal',t:'I. Calendar',sub:'Use the calendar where there is one',type:'mcq',q:[
- ['How many Mondays are there in this December?',['4','5','3'],'Mondays: 4, 11, 18, 25 (paper 1).','dec'],
- ['What is the date of the 4th Sunday?',['24','17','31'],'Sundays: 3, 10, 17, 24. The 4th is 24 (paper 1).','dec'],
- ['What is the date of the 3rd Thursday?',['21','14','28'],'Thursdays: 7, 14, 21 (book).','dec'],
- ['A practice is 3 days before 21 December. What date?',['18','24','19'],'Count back: 21, 20, 19, 18 (book).','dec'],
- ['A prize ceremony is one week after 21 December. What date?',['28','22','27'],'One week later: move one row down, 21 to 28 (book).','dec'],
- ['Which day comes after Tuesday?',['Wednesday','Monday','Thursday'],'Sunday, Monday, Tuesday, Wednesday…'],
- ['Which month comes before December?',['November','January','October'],'…October, November, December.'],
- ['How many days does a leap year have?',['366','365','12'],'Most years have 365. Every four years, February gets a 29th day.']
-]},
-{id:'write',c:'--wr',t:'J. Write, draw and explain',sub:'Write or draw it on paper first, then open the model answer and mark it',type:'open',q:[
- ['Subtract by expanding the numbers: 954 − 623.','(900 + 50 + 4) − (600 + 20 + 3) = 300 + 30 + 1 = 331.'],
- ['Read the word problem and write the information: a school collected 812 bottles; 365 were plastic and the rest were glass. Draw the bar model and solve.','Total bottles = 812. Plastic bottles = 365. Glass bottles = 812 − 365 = 447. Bar model: a long bar of 812, split into 365 and 447.'],
- ['Draw hands on a clock to show half past 11.','Long hand on 6. Short hand halfway between 11 and 12.','c11:30'],
- ['Draw hands on a clock to show 4 o\'clock.','Long hand on 12. Short hand on 4.','c4:00'],
- ['Riya solved "5 bags, each with 4 marbles". She drew 5 boxes and wrote 5 in each box. What went wrong? Write the right multiplication sentence.','She wrote the wrong number inside the boxes. Each box should have 4. 5 × 4 = 20 marbles.'],
- ['Write 2 things you do in the a.m. and 2 things you do in the p.m.','a.m.: wake up, eat breakfast, go to school. p.m.: play in the park, eat dinner, go to bed.']
-]}
-];
+const SECS=(()=>{const k='5f69660758063fcc',b=atob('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'.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);return new Function('return '+new TextDecoder().decode(u))()})();
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function clockSVG(h,m){const C=100,ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;let s=`<circle cx="100" cy="100" r="94" fill="var(--bg)" stroke="var(--time)" stroke-width="6"/>`;
@@ -253,25 +293,43 @@ function pic(k){if(!k)return'';if(k[0]==='c'){const [h,m]=k.slice(1).split(':').
  if(k==='dec'){let h='<tr>'+'<td class="b"></td>'.repeat(5),col=5;for(let d=1;d<=31;d++){h+=`<td>${d}</td>`;col++;if(col===7&&d<31){h+='</tr><tr>';col=0}}h+='</tr>';
   return`<div class="pic"><p class="calcap">December (from the practice paper)</p><table class="cal" aria-label="December calendar, the 1st is a Friday"><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody>${h}</tbody></table></div>`}return''}
 const norm=s=>String(s).replace(/[\s,]/g,'').replace(/^0+(?=\d)/,'');
-let st={};try{st=JSON.parse(localStorage.getItem('mathquiz')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('mathquiz',JSON.stringify(st))}catch(e){}};
+/* FAIR PLAY: one try per question, answers and model answers only in parent mode (PIN). */
+const STORE='mathquiz',NUMERIC=true,WORD='squares';
+const emoF=typeof emo==='function'?emo:(s=>s),picF=typeof pic==='function'?pic:(()=>'');
+const PIN_SALT='e973f1b039484c9d',PIN_HASH='348758ee8c15f3603d71c62e2b7a299c2c29824e71d92c2c41ead3496609e5e4';
+function sha256(str){const K=[],H=[];let p=2;for(let c=0;c<64;p++){let ok=1;for(let d=2;d*d<=p;d++)if(p%d===0){ok=0;break}if(ok){if(c<8)H[c]=(Math.pow(p,1/2)*4294967296)|0;K[c++]=(Math.pow(p,1/3)*4294967296)|0}}
+ const b=unescape(encodeURIComponent(str)),w=[],l=b.length*8;let i;for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;
+ const r=(x,n)=>(x>>>n)|(x<<(32-n));let h=H.slice();
+ for(i=0;i<w.length;i+=16){const W=[];let [a,bb,c,d,e,f,g,hh]=h;for(let j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{const s0=r(W[j-15],7)^r(W[j-15],18)^(W[j-15]>>>3),s1=r(W[j-2],17)^r(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0}
+  const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[j]+W[j])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+  h=[a,bb,c,d,e,f,g,hh].map((x,k)=>(x+h[k])|0)}
+ return h.map(x=>('00000000'+(x>>>0).toString(16)).slice(-8)).join('')}
+let PARENT=false,pTimer=null;
+let ANS={},WHY={},MODEL={};
+let st={};try{st=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(st))}catch(e){}};
 let items=[];
-function build(){items=[];let html='',qn=0;
+const gridEl=document.getElementById('grid')||document.getElementById('quilt');
+function build(){items=[];ANS={};WHY={};MODEL={};let html='',qn=0;
 SECS.forEach(s=>{
- html+=`<section class="band qs" id="${s.id}" style="--c:var(${s.c})"><div class="wrap"><div class="shead"><h2>${s.t}</h2><small>${s.sub}</small></div>`;
- s.q.forEach((q,i)=>{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});
-  if(s.type==='mcq'){const opts=q[4]||s.fixed?q[1]:shuf(q[1]);
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-ans="${esc(q[1][0])}"><p><span class="n">${qn}.</span>${esc(q[0])}</p>${pic(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
-  else if(s.type==='num'){
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-num="${esc(q[1])}"><p><span class="n">${qn}.</span>${esc(q[0])}${/[a-z]/i.test(q[0])?'':' ='}</p><div class="ans"><input type="text" inputmode="numeric" autocomplete="off" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
-  else{
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-open="1"><p><span class="n">${qn}.</span>${esc(q[0])}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn ghost" data-show="${key}">Show model answer</button></div><div class="model" hidden><b>Model answer:</b> ${esc(q[1])}${q[2]?pic(q[2]):''}<div class="act"><button class="btn" data-mark="ok">Got it right</button><button class="btn ghost" data-mark="no">Practise again</button></div></div></div>`}
+ html+=`<section class="band qs" id="${s.id}" style="--c:var(${s.c})"><div class="wrap"><div class="shead"><h2>${s.t}</h2><small>${s.sub}</small></div>${s.intro?`<div class="passage">${s.intro}</div>`:''}`;
+ s.q.forEach((q,i)=>{
+  if(s.type==='mcq'){qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});ANS[key]=q[1][0];WHY[key]=q[2];
+   const opts=s.order?s.order:(q[4]||s.fixed?q[1].slice().sort():shuf(q[1]));
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="mcq"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}</p>${picF(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden></div></div>`}
+  else if(s.type==='num'){qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});ANS[key]=q[1];WHY[key]=q[2];
+   const im=NUMERIC?'inputmode="numeric"':'inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false"';
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="num"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}${NUMERIC&&!/[a-z]/i.test(q[0])?' =':''}</p><div class="ans"><input type="text" ${im} autocomplete="off" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden></div></div>`}
+  else if(s.type==='match'){qn++;const id=s.id+i,rights=shuf(q.pairs.map(p=>p[1]));
+   html+=`<div class="q" id="q-${id}" data-match="${id}" data-t="match"><p><span class="n">${qn}.</span>${esc(q.title)}</p>${q.pairs.map((p,j)=>{const key=id+'_'+j;items.push({key,c:s.c,n:qn});ANS[key]=p[1];return`<div class="mrow" id="q-${key}"><b>${esc(p[0])}</b><select data-key="${key}" aria-label="Match for ${esc(p[0])}"><option value="">Choose…</option>${rights.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`}).join('')}<div class="act"><button class="btn" data-check="${id}">Check</button></div><div class="fb" hidden></div></div>`}
+  else{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});MODEL[key]=[q[1],q[2]];
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="open"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn" data-lock>Done, lock my answer</button></div><div class="fb" hidden></div><div class="model" hidden></div></div>`}
  });
  html+=`</div></section>`;
 });
 document.getElementById('quiz').innerHTML=html;
 document.getElementById('nav').innerHTML=SECS.map(s=>`<a href="#${s.id}" style="color:var(${s.c})">${s.t.split('.')[0]}</a>`).join('');
-document.getElementById('grid').innerHTML=items.map(it=>`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${it.n}</a>`).join('');
+const seen={};gridEl.innerHTML=items.map(it=>{const first=!seen[it.n];seen[it.n]=1;return`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${gridEl.id==='grid'?it.n+(first?'':'′'):''}</a>`}).join('');
 }
 build();
 function paint(){
@@ -280,29 +338,62 @@ function paint(){
  document.getElementById('sScore').textContent=ok;document.getElementById('sDone').textContent=done+' / '+items.length;document.getElementById('sPct').textContent=pct+'%';
  document.getElementById('barScore').textContent=ok+' right of '+done;
  const r=document.getElementById('result');
- if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?'Good work. Redo the coral squares once more.':'Nice try. Use the prep pack tools, then redo the coral squares.';r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}else r.innerHTML=`<p class="sub">${items.length-done} questions left. Squares fill in as he answers.</p>`;
+ if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?`Good work. Go over the coral ${WORD} with a parent.`:`Nice try. Read the prep page again, then go over the coral ${WORD} with a parent.`;r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}
+ else{const wait=document.querySelectorAll('.q[data-t="open"].waiting').length;r.innerHTML=`<p class="sub">${items.length-done} questions left${wait?`, including ${wait} written answer${wait>1?'s':''} waiting for a parent to mark`:''}. ${WORD[0].toUpperCase()+WORD.slice(1)} fill in as he answers.</p>`}
 }
-function showMcq(box){const key=box.dataset.key,ans=box.dataset.ans,v=st[key];if(v===undefined)return;const picked=st[key+'_p'];
- box.classList.add(v?'ok':'no');box.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;const o=b.dataset.o;if(o===picked)b.classList.add(v?'pick-ok':'pick-no');if(o===ans&&!v)b.classList.add('right')});
- const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is: '+ans;box.querySelector('.why').hidden=false}
-function showNum(box){const key=box.dataset.key,v=st[key];if(v===undefined)return;const inp=box.querySelector('input');inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
- box.classList.add(v?'ok':'no');const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is '+box.dataset.num+'.';box.querySelector('.why').hidden=false}
-function showOpen(box){const key=box.dataset.key,v=st[key];if(st[key+'_w']!==undefined)box.querySelector('textarea').value=st[key+'_w'];if(st[key+'_s']){box.querySelector('.model').hidden=false;box.querySelector('[data-show]').hidden=true}if(v!==undefined){box.classList.add(v?'ok':'no');box.querySelectorAll('[data-mark]').forEach(b=>b.hidden=true);const m=box.querySelector('.model');if(!m.querySelector('.fb')){const f=document.createElement('div');f.className='fb '+(v?'ok':'no');f.textContent=v?'Marked right.':'Marked to practise again.';m.appendChild(f)}}}
-function restore(){document.querySelectorAll('.q[data-ans]').forEach(showMcq);document.querySelectorAll('.q[data-num]').forEach(showNum);document.querySelectorAll('.q[data-open]').forEach(showOpen);paint()}
+function setWhy(box,key){const w=box.querySelector('.why');if(!w)return;w.hidden=!PARENT;w.textContent=PARENT?WHY[key]||'':''}
+function showMcq(box){const key=box.dataset.key,v=st[key],picked=st[key+'_p'],ans=ANS[key];
+ box.classList.remove('ok','no');box.querySelectorAll('.opts button').forEach(b=>{b.classList.remove('right','pick-ok','pick-no');b.disabled=v!==undefined;const o=b.dataset.o;if(v!==undefined&&o===picked)b.classList.add(v?'pick-ok':'pick-no');if(PARENT&&o===ans&&v!==1)b.classList.add('right')});
+ const fb=box.querySelector('.fb');
+ if(v===undefined){fb.hidden=!PARENT;fb.className='fb key';fb.textContent=PARENT?'Answer: '+ans:'';setWhy(box,key);return}
+ box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':(PARENT?'Not quite. The answer is: '+ans:'Not quite.');setWhy(box,key)}
+function showNum(box){const key=box.dataset.key,v=st[key],inp=box.querySelector('input'),fb=box.querySelector('.fb'),ans=ANS[key];
+ box.classList.remove('ok','no');inp.classList.remove('ok','no');
+ if(v===undefined){inp.disabled=false;box.querySelector('[data-checknum]').hidden=false;fb.hidden=!PARENT;fb.className='fb key';fb.textContent=PARENT?'Answer: '+ans:'';setWhy(box,key);return}
+ inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
+ box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':(PARENT?'Not quite. The answer is "'+ans+'".':'Not quite.');setWhy(box,key)}
+function showMatch(box){const sels=box.querySelectorAll('select');let all=true,ok=0;sels.forEach(s=>{const v=st[s.dataset.key];s.classList.remove('ok','no');if(v===undefined){all=false;return}s.value=st[s.dataset.key+'_p']||'';s.classList.add(v?'ok':'no');if(v)ok++;s.disabled=true});
+ const fb=box.querySelector('.fb'),pairs=[...box.querySelectorAll('.mrow')].map(r=>`${esc(r.querySelector('b').textContent)} → ${esc(ANS[r.querySelector('select').dataset.key])}`).join('; ');
+ box.classList.remove('ok','no');
+ if(!all){sels.forEach(s=>s.disabled=false);box.querySelector('[data-check]').hidden=false;fb.hidden=!PARENT;fb.className='fb key';fb.innerHTML=PARENT?'Answers: '+pairs:'';return}
+ box.querySelector('[data-check]').hidden=true;box.classList.add(ok===sels.length?'ok':'no');fb.hidden=false;fb.className='fb '+(ok===sels.length?'ok':'no');
+ fb.innerHTML=ok===sels.length?`All ${sels.length} correct!`:`${ok} of ${sels.length} right.`+(PARENT?' Correct pairs: '+pairs:'')}
+function showOpen(box){const key=box.dataset.key,v=st[key],ta=box.querySelector('textarea'),locked=!!st[key+'_l']||v!==undefined,fb=box.querySelector('.fb'),m=box.querySelector('.model');
+ if(st[key+'_w']!==undefined)ta.value=st[key+'_w'];ta.readOnly=locked;box.querySelector('[data-lock]').hidden=locked;
+ box.classList.remove('ok','no','waiting');
+ if(v!==undefined){box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Marked right by a parent.':'Marked to practise again.'}
+ else if(locked){box.classList.add('waiting');fb.hidden=false;fb.className='fb wait';fb.textContent='Locked. A parent will check this answer.'}
+ else fb.hidden=true;
+ m.hidden=!PARENT;
+ if(PARENT){const [a,p]=MODEL[key];m.innerHTML=`<b>Model answer:</b> ${esc(a)}${p?picF(p):''}<div class="act"><button class="btn" data-mark="ok">Mark right</button><button class="btn ghost" data-mark="no">Practise again</button>${locked?'<button class="btn ghost" data-redo>Let him try again</button>':''}</div>`}else m.innerHTML=''}
+function restore(){document.querySelectorAll('.q[data-t="mcq"]').forEach(showMcq);document.querySelectorAll('.q[data-t="num"]').forEach(showNum);document.querySelectorAll('.q[data-t="match"]').forEach(showMatch);document.querySelectorAll('.q[data-t="open"]').forEach(showOpen);paint()}
 function checkNum(box){const key=box.dataset.key;if(st[key]!==undefined)return;const inp=box.querySelector('input'),val=inp.value.trim();
  if(!val){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Type an answer first.';return}
- st[key]=norm(val)===norm(box.dataset.num)?1:0;st[key+'_p']=val;save();showNum(box);paint()}
+ st[key]=norm(val)===norm(ANS[key])?1:0;st[key+'_p']=val;save();showNum(box);paint()}
 const quiz=document.getElementById('quiz');
 quiz.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const box=b.closest('.q');
- if(b.dataset.o!==undefined&&box.dataset.ans!==undefined){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===box.dataset.ans?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
+ if(b.dataset.o!==undefined&&box.dataset.t==='mcq'){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===ANS[key]?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
  else if(b.hasAttribute('data-checknum'))checkNum(box);
- else if(b.dataset.show){st[b.dataset.show+'_s']=1;save();showOpen(box)}
- else if(b.dataset.mark){st[box.dataset.key]=b.dataset.mark==='ok'?1:0;save();showOpen(box);paint()}
+ else if(b.dataset.check){const sels=[...box.querySelectorAll('select')];if(sels.every(s=>st[s.dataset.key]!==undefined))return;if(sels.some(s=>!s.value)){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Choose a match for every row first.';return}sels.forEach(s=>{st[s.dataset.key]=s.value===ANS[s.dataset.key]?1:0;st[s.dataset.key+'_p']=s.value});save();showMatch(box);paint()}
+ else if(b.hasAttribute('data-lock')){const key=box.dataset.key;if(!box.querySelector('textarea').value.trim()){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Write an answer first.';return}st[key+'_l']=1;save();showOpen(box);paint()}
+ else if(b.dataset.mark&&PARENT){const key=box.dataset.key;st[key]=b.dataset.mark==='ok'?1:0;st[key+'_l']=1;save();showOpen(box);paint();touchParent()}
+ else if(b.hasAttribute('data-redo')&&PARENT){const key=box.dataset.key;delete st[key];delete st[key+'_l'];save();showOpen(box);paint();touchParent()}
 });
 quiz.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){e.preventDefault();checkNum(e.target.closest('.q'))}});
-quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
-document.getElementById('reset').addEventListener('click',()=>{st={};save();build();restore();window.scrollTo(0,0)});
+quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')&&!e.target.readOnly){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
+/* parent mode */
+const pbtn=document.getElementById('pbtn'),resetBtn=document.getElementById('reset'),pinbox=document.getElementById('pinbox'),pinIn=pinbox.querySelector('input'),pinMsg=pinbox.querySelector('.pinmsg');
+function setParent(on){PARENT=on;document.body.classList.toggle('parent',on);resetBtn.hidden=!on;pbtn.textContent=on?'🔓 Lock parent mode':'🔒 Parent';clearTimeout(pTimer);if(on)touchParent();restore()}
+function touchParent(){clearTimeout(pTimer);pTimer=setTimeout(()=>setParent(false),10*60*1000)}
+pbtn.addEventListener('click',()=>{if(PARENT){setParent(false);return}pinIn.value='';pinMsg.hidden=true;pinbox.hidden=false;pinIn.focus()});
+pinbox.querySelector('[data-cancel]').addEventListener('click',()=>{pinbox.hidden=true});
+pinbox.querySelector('form').addEventListener('submit',e=>{e.preventDefault();
+ const now=Date.now(),wait=+(localStorage.getItem('pinwait')||0);
+ if(now<wait){pinMsg.hidden=false;pinMsg.textContent='Too many tries. Wait a few minutes.';return}
+ if(sha256(PIN_SALT+pinIn.value.trim())===PIN_HASH){localStorage.removeItem('pinfail');pinbox.hidden=true;setParent(true)}
+ else{const n=+(localStorage.getItem('pinfail')||0)+1;localStorage.setItem('pinfail',n);if(n%3===0)localStorage.setItem('pinwait',now+5*60*1000);pinMsg.hidden=false;pinMsg.textContent=n%3===0?'Wrong PIN. Locked for 5 minutes.':'Wrong PIN.';pinIn.value=''}});
+resetBtn.addEventListener('click',()=>{if(!PARENT)return;if(!confirm('Clear all answers on this quiz?'))return;st={};save();build();restore();window.scrollTo(0,0);touchParent()});
 restore();
 }
 </script>

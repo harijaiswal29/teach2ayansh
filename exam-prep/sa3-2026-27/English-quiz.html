@@ -88,6 +88,19 @@ button,select,input{font:700 16px Nunito,sans-serif;border-radius:12px;min-heigh
 .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .tip{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.tips{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}}
+
+[hidden]{display:none!important}
+.fb.key{color:var(--ink);background:var(--panel);border:1.5px dashed var(--ink);border-radius:10px;padding:6px 10px;display:inline-block}
+.fb.wait{color:var(--mute)}
+.q.waiting{border-style:dashed}
+.pinbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+.pinbox form{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:340px;width:100%;display:grid;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.pinbox h3{margin:0;font:600 22px/1.2 Fredoka,system-ui,sans-serif}
+.pinbox p{margin:0;color:var(--mute);font-size:15px}
+.pinbox input{font:600 26px Fredoka,system-ui,sans-serif;letter-spacing:.35em;text-align:center;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%;background:var(--bg);color:var(--ink)}
+.pinbox .pinmsg{color:var(--bad);font-weight:800}
+body.parent .bar{background:color-mix(in srgb,#f59e0b 22%,var(--bg))}
+body.parent #pbtn{border-color:#b45309;color:#b45309}
 </style>
 </head>
 <body>
@@ -111,195 +124,262 @@ button,select,input{font:700 16px Nunito,sans-serif;border-radius:12px;min-heigh
   </div>
 </div></section>
 
-<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset">Start again</button></div></div>
+<div class="bar"><div class="wrap"><nav id="nav"></nav><span class="sc" id="barScore">0 / 0</span><button class="btn ghost" id="reset" type="button" hidden>Start again</button><button class="btn ghost" id="pbtn" type="button">🔒 Parent</button></div></div>
 
 <main id="quiz"></main>
+<div class="pinbox" id="pinbox" hidden><form autocomplete="off"><h3>Parents only</h3><p>Enter the parent PIN to see answers, mark written answers, or start again.</p><input type="password" inputmode="numeric" maxlength="8" aria-label="Parent PIN"><p class="pinmsg" hidden></p><div class="act"><button class="btn" type="submit">Unlock</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form></div>
+
 
 <section class="band"><div class="wrap">
   <div class="done" id="result"></div>
   <div class="tips">
     <div class="tip"><b>How to use</b><br>Read each question aloud with him and let him say the answer before tapping. For sections D and F, let him spell the word on paper first, then type it.</div>
-    <div class="tip"><b>Writing answers</b><br>For section M, let him write the full sentence on paper with capitals and a full stop, then open the model answer and mark it yourself.</div>
-    <div class="tip"><b>Practise again</b><br>Coral squares are the ones to revisit. "Start again" clears everything and shuffles the choices.</div>
+    <div class="tip"><b>Writing answers</b><br>For section M, let him write the full sentence on paper with capitals and a full stop, then tap "Done, lock my answer". A parent taps 🔒 Parent, enters the PIN and marks it against the model answer.</div>
+    <div class="tip"><b>Practise again</b><br>Every question gets one try, and the answers stay hidden. Coral squares are the ones to go over together in parent mode. Only a parent can "Start again".</div>
   </div>
 </div></section>
 
 <script>
 {
-const SECS=[
-{id:'story',c:'--st',t:'A. The story',sub:'The Wonderful Toymaker, book pages 29 to 35',type:'mcq',q:[
- ['Who is the author of "The Wonderful Toymaker"?',['Evelyn Sharp','Martin','Bobolink'],'The author is Evelyn Sharp (practice paper 1 asks this).'],
- ['Why was Princess Petulant unhappy?',['She wanted a new toy','She had no toys at all','She was lost in Fairyland'],'She had every toy in the world, but she wanted a new one and no one could find it (paper 1).'],
- ['Who said, "Let\'s ask my son, Martin"?',['The Prime Minister','The King','The Toymaker'],'Martin is the Prime Minister\'s son. He played with the Princess.'],
- ['Martin said the Princess must be ___.',['patient and kind','rich and clever','loud and fast'],'Martin promised to find a toy, but said she must learn to be patient and kind.'],
- ['Where did Martin go to find the Wonderful Toymaker?',['Fairyland','The city market','Under the sea'],'He went on a long journey to Fairyland. Martin knew how to talk to fairies.'],
- ['Who told Martin how to find the pine dwarves?',['Bobolink, the Purple Enchanter','The King','Princess Petulant'],'Bobolink, the Purple Enchanter, showed him the way to the pine dwarves.'],
- ['Martin had to stay silent while passing the ___.',['Land of Noisy Conversation','Land of Sweets','Land of Snow'],'The dwarves showed a secret way, but he had to stay silent in the Land of Noisy Conversation.'],
- ['Why was Martin captured?',['Talking fish and loud voices made him forget to stay silent','He ran too slowly','He fell asleep on the path'],'He forgot and spoke, so the noisy voices caught him.'],
- ['Where did the voices take Martin?',['To a noisy glass palace','To a dark cave','To the Toymaker\'s valley'],'In the glass palace everything talked, even the chairs and spoons.'],
- ['Who helped the Princess reach Martin?',['A kind pine dwarf','Bobolink','The Toymaker'],'A kind pine dwarf told her where Martin was and helped her fly to him (paper 2).'],
- ['What did the Princess do to avoid the noisy voices?',['She plugged her ears with cotton wool','She shouted back loudly','She sang a song'],'She plugged her ears with cotton wool and stayed silent (paper 2).'],
- ['Why did the noisy voices let them both go?',['Because the Princess did not speak','Because Martin gave them a toy','Because the King came'],'She stayed silent all the way, so the voices let them go.'],
- ['What did the Toymaker give them first?',['Two spinning tops that made music','A magic carpet','A box of gold'],'He gave them two special spinning tops that made beautiful music.'],
- ['How did Martin and the Princess go back home?',['On magical rocking horses','On a flying fish','They walked'],'The Toymaker gave them magical rocking horses to ride home.'],
- ['How does the story end?',['Martin and the Princess grew up, got married and lived happily','The Princess stayed in Fairyland','Martin became the Prime Minister'],'Martin never became Prime Minister. He became a King, and they lived happily ever after.']
-]},
-{id:'words',c:'--wd',t:'B. Words and characters',sub:'New words and "character detective", book pages 29 to 34',type:'mcq',q:[
- ['"Petulant" means ___.',['often unhappy and difficult to please','very brave','very tall'],'Like a child who sulks even with a room full of toys.'],
- ['"Patient" means ___.',['able to wait calmly without complaining','able to run fast','always hungry'],'Like waiting in the lunch line without pushing.'],
- ['"Captured" means ___.',['caught and not allowed to leave','given a gift','made very happy'],'Like a fish caught in a net.'],
- ['"Delighted" means ___.',['very happy and pleased','very angry','very tired'],'Everyone at the palace was delighted with the magical toys.'],
- ['"Thrilled" means ___.',['excited','scared','sleepy'],'Paper 2: Sarah\'s book was thrilling, so "thrilled" means excited.'],
- ['Martin went on a long journey alone. Martin is ___.',['brave','lazy','rude'],'Book page 34: going on a long journey shows he is brave.'],
- ['The Princess flew to rescue Martin. She is ___.',['caring','greedy','sleepy'],'Book page 34: she cared about Martin, so she is caring.'],
- ['The Toymaker shared his magical toys. He is ___.',['kind','mean','noisy'],'Book page 34: sharing shows he is kind.'],
- ['At the end of the story, the Princess is ___.',['patient, cheerful and kind','impatient and demanding','still unhappy'],'At the start she was impatient, unhappy and demanding. At the end she changed.']
-]},
-{id:'gender',c:'--gn',t:'C. Masculine or feminine',sub:'Find the gender word and say its type (paper 1)',type:'mcq',q:[
- ['The queen arrived at the palace.',['queen: Feminine','queen: Masculine','palace: Feminine'],'Queen is a female, so feminine (paper 1).'],
- ['The stallion galloped around the field.',['stallion: Masculine','stallion: Feminine','field: Masculine'],'A stallion is a male horse. The female is a mare (paper 1).'],
- ['My uncle bought me a kite.',['uncle: Masculine','uncle: Feminine','kite: Feminine'],'Uncle is male. The female is aunt.'],
- ['The peahen sat on her eggs.',['peahen: Feminine','peahen: Masculine','eggs: Feminine'],'Peahen is the female. The male is peacock.'],
- ['The steward served juice on the plane.',['steward: Masculine','steward: Feminine','plane: Masculine'],'Steward is male. The female is stewardess.'],
- ['The ewe ate fresh grass.',['ewe: Feminine','ewe: Masculine','grass: Feminine'],'A ewe is a female sheep. The male is a ram.'],
- ['The prince rode a white horse.',['prince: Masculine','prince: Feminine','horse: Feminine'],'Prince is male. The female is princess.'],
- ['My niece likes to draw.',['niece: Feminine','niece: Masculine','draw: Feminine'],'Niece is female. The male is nephew.']
-]},
-{id:'opp',c:'--gn',t:'D. Write the opposite',sub:'Type the other gender, book page 14 list',type:'num',q:[
- ['Opposite of king','queen','king and queen'],
- ['Opposite of stallion','mare','stallion (male horse) and mare (female horse)'],
- ['The mother takes care of the baby. Opposite of mother','father','Paper 2 asks this one.'],
- ['A loud goose chased the children. Opposite of goose','gander','Paper 2: the male goose is a gander.'],
- ['Opposite of nephew','niece','nephew and niece'],
- ['Opposite of peacock','peahen','peacock and peahen'],
- ['Opposite of ram','ewe','ram (male sheep) and ewe (female sheep)'],
- ['Opposite of boar','sow','boar (male pig) and sow (female pig)'],
- ['Opposite of stag','doe','stag (male deer) and doe (female deer)'],
- ['Opposite of grandfather','grandmother','grandfather and grandmother']
-]},
-{id:'tense',c:'--tn',t:'E. Present or past?',sub:'Now or every day = present. Already happened = past.',type:'mcq',q:[
- ['Yesterday I fell over.',['Past','Present'],'"Yesterday" and "fell" tell us it already happened (paper 1).'],
- ['I write a story.',['Present','Past'],'"write" is happening now or every day (paper 1).'],
- ['It rained heavily last Saturday.',['Past','Present'],'"last Saturday" and "rained" show the past (paper 1).'],
- ['The gardener waters the plants every morning.',['Present','Past'],'"every morning" means it happens every day (book page 18).'],
- ['My mother cooked dinner last night.',['Past','Present'],'"cooked" ends in -ed and "last night" is the past (paper 2).'],
- ['My mother is cooking dinner for me.',['Present','Past'],'"is cooking" is happening right now (paper 2).'],
- ['The birds flew over the trees.',['Past','Present'],'"flew" is the past of "fly".'],
- ['We play cricket every evening.',['Present','Past'],'"every evening" means it happens every day.'],
- ['Riya went to the park.',['Past','Present'],'"went" is the past of "go".']
-]},
-{id:'verbs',c:'--tn',t:'F. Past tense words',sub:'Type the past tense of the word in brackets',type:'num',q:[
- ['Yesterday Riya ___ to the park. (go)','went','go becomes went, not "goed" (paper 2).'],
- ['The birds ___ over the trees yesterday. (fly)','flew','fly becomes flew (paper 2).'],
- ['The children ___ a rainbow last evening. (see)','saw','see becomes saw (paper 2).'],
- ['Rahul ___ a letter to his friend last week. (write)','wrote','write becomes wrote (paper 2).'],
- ['I ___ an apple for lunch yesterday. (eat)','ate','eat becomes ate (book page 53).'],
- ['Martin ___ fast in the race yesterday. (run)','ran','run becomes ran.'],
- ['Papa ___ a new bat for me last Sunday. (buy)','bought','buy becomes bought.'],
- ['We ___ in the pool on Monday. (swim)','swam','swim becomes swam (book page 54).'],
- ['Grandma ___ me a gift on my birthday. (give)','gave','give becomes gave (book page 54).'],
- ['My aunt ___ to our house last night. (come)','came','come becomes came.'],
- ['I ___ my water bottle to school yesterday. (take)','took','take becomes took.'],
- ['The dog ___ over the wall yesterday. (jump)','jumped','This one is regular: just add -ed.']
-]},
-{id:'punc',c:'--pu',t:'G. Capital letters and marks',sub:'Tap the sentence that is written correctly',type:'mcq',q:[
- ['Which is correct?',['What is your name?','what is your name?','What is your name.'],'Capital W at the start. It asks something, so it ends with ? (paper 1).'],
- ['Which is correct?',['Let us meet tomorrow.','let us meet tomorrow','Let us meet tomorrow?'],'Capital L, and a full stop because it is telling, not asking (paper 1).'],
- ['Which is correct?',['I am going to Mumbai tomorrow.','i am going to mumbai tomorrow.','I am going to mumbai tomorrow.'],'"I" is always capital, and Mumbai is a place name, so it gets a capital too (paper 2).'],
- ['Which is correct?',['Did she come on time?','Did she come on time.','did she come on time'],'It asks a question, so it ends with ? (paper 2).'],
- ['Which is correct?',['Ayansh and I play cricket.','Ayansh and i play cricket.','ayansh and I play cricket.'],'Names and "I" always take capitals.'],
- ['Which is correct?',['Where do you live?','Where do you live.','where do you live?'],'Where, what, who, when, why, how: question words need ? at the end.'],
- ['Which is correct?',['My birthday is in December.','my birthday is in december.','My birthday is in december.'],'Months are names, so December needs a capital D.'],
- ['Which is correct?',['We went to Pune on Sunday.','We went to pune on sunday.','we went to Pune on Sunday?'],'Places and days of the week begin with capitals.'],
- ['Which is correct?',['Can you help me?','Can you help me.','can you help me?'],'Starts with a capital and asks something, so it ends with ?']
-]},
-{id:'poss',c:'--po',t:'H. Possessive pronouns',sub:'Ask: who does it belong to?',type:'mcq',q:[
- ['___ brother is a good singer.',['My','Me','Mine'],'Before a thing, use "my" (paper 1).'],
- ['He forgot ___ wallet at home.',['his','him','himself'],'A boy\'s wallet is his wallet (paper 1).'],
- ['The dog wagged ___ tail.',['its','it\'s','itself'],'For an animal or thing use "its", no apostrophe. "it\'s" means "it is" (paper 1).'],
- ['We must finish ___ work.',['our','ours','we'],'Before a thing, use "our" (paper 1).'],
- ['She left ___ bag in the class.',['her','she','hers'],'Before a thing, use "her" (paper 1).'],
- ['They cleaned ___ garden.',['their','them','they'],'Before a thing, use "their" (paper 1).'],
- ['This book belongs to me. It is ___.',['mine','yours'],'At the end of a sentence, use "mine" (paper 2).'],
- ['The pencil belongs to Riya. It is ___.',['hers','ours'],'Riya is a girl, so it is hers (paper 2).'],
- ['The house belongs to us. It is ___.',['ours','theirs'],'"us" becomes "ours" (paper 2).'],
- ['The school bag belongs to Rahul. It is ___.',['his','mine'],'Rahul is a boy, so it is his (paper 2).'],
- ['The hummingbird flapped ___ tiny wings.',['its','her','their'],'One bird is an animal, so "its" (book page 42).'],
- ['The penguins protected ___ eggs.',['their','its','our'],'Many penguins, so "their" (book page 42).']
-]},
-{id:'prep',c:'--pr',t:'I. Prepositions',sub:'Where is it? When is it? (paper 1 and book pages 44 to 47)',type:'mcq',q:[
- ['The teddy bear is sitting ___ the table. (on top of it)',['on','under','inside'],'Touching the top of something = on (paper 1).'],
- ['The rocking horse is ___ the table. (below it)',['under','on','above'],'Below something = under (paper 1).'],
- ['The cat is ___ the treasure chest. (shut in it)',['inside','on','next to'],'Closed in a box = inside (paper 1).'],
- ['The flowers are ___ the vase.',['in','under','behind'],'Flowers stand in a vase (paper 1).'],
- ['The bee is buzzing ___ the flowers. (higher up, not touching)',['above','under','inside'],'Higher up but not touching = above (paper 1).'],
- ['The sun is shining ___ the palm tree. (at the back of it)',['behind','on','inside'],'At the back of something = behind (paper 1).'],
- ['The robot stands ___ the charging station. (beside it)',['next to','under','inside'],'Beside = next to (book page 44).'],
- ['The fox is hiding ___ the rock.',['behind','on','in'],'You cannot see it, because it is at the back of the rock (book page 44).'],
- ['The penguin is standing ___ the iceberg.',['on','under','inside'],'Standing on top = on (book page 44).'],
- ['We go for a walk ___ the morning.',['in','on','at'],'Parts of the day: in the morning, in the evening (book page 45).'],
- ['School starts ___ 8 o\'clock.',['at','in','on'],'Clock times: at 8 o\'clock (book page 45).'],
- ['We visit Nani ___ Sunday.',['on','at','in'],'Days: on Sunday, on Monday (book page 45).']
-]},
-{id:'conj',c:'--cj',t:'J. and, but, or',sub:'and = add, but = opposite, or = choice',type:'mcq',q:[
- ['I like tea ___ biscuits.',['and','but','or'],'Both things together, so "and" (paper 1).'],
- ['He is poor ___ honest.',['but','and','or'],'Poor and honest are a surprise together, so "but" (paper 1).'],
- ['Do you want milk ___ juice?',['or','and','but'],'Pick one, so "or" (paper 1).'],
- ['Riya wanted to play outside ___ it started raining.',['but','and','or'],'The rain stopped her plan, so "but" (paper 2).'],
- ['You can plant a mango tree ___ a neem tree.',['or','and','but'],'A choice of one, so "or" (paper 2).'],
- ['Aarav planted seeds ___ watered them every day.',['and','but','or'],'He did both, so "and" (paper 2).'],
- ['A penguin cannot fly, ___ it is an excellent swimmer.',['but','and','or'],'Cannot fly, yet swims well: opposite ideas, so "but" (book page 37).'],
- ['Would you like an apple ___ a banana?',['or','and','but'],'Pick one, so "or" (book page 37).'],
- ['The robot sorted the books ___ the librarian smiled.',['and','but','or'],'Two things that both happened, so "and" (book page 38).'],
- ['The hummingbird is tiny ___ it can flap its wings very fast.',['but','and','or'],'Tiny, yet very fast: a surprise, so "but" (book page 38).']
-]},
-{id:'read',c:'--rd',t:'K. Unseen passage: Kiki',sub:'Read the story, then answer',type:'mcq',intro:'<b>Kiki the Parrot</b><br>Kiki is a green parrot. She lives in a big cage on Meera\'s balcony. Every morning Kiki eats green chillies and guavas. She can say "Hello!" and "Good morning!" One day the cage door was open, and Kiki flew away. Meera was very sad. In the evening, Kiki came back and sat on the window. Meera was delighted.',q:[
- ['What is the parrot\'s name?',['Kiki','Meera','Snowball'],'Line 1: Kiki is a green parrot.'],
- ['Where does Kiki live?',['In a big cage on Meera\'s balcony','In a burrow','Under the bed'],'Line 2 tells us.'],
- ['What does Kiki eat every morning?',['Green chillies and guavas','Carrots','Bread and jam'],'Line 3 tells us.'],
- ['How did Meera feel when Kiki flew away?',['Very sad','Thrilled','Angry'],'"Meera was very sad."'],
- ['Where did Kiki sit in the evening?',['On the window','Inside the cage','Behind the tree'],'"Kiki came back and sat on the window."'],
- ['In the story, "delighted" means ___.',['very happy and pleased','very sad','very sleepy'],'Kiki came back, so Meera was very happy.']
-]},
-{id:'tree',c:'--rd',t:'L. Book reading: The Secret Tree Library',sub:'From the reading page of Chapter 6',type:'mcq',intro:'<b>The Secret Tree Library</b> (retold from the book)<br>Leela followed a butterfly to a giant oak tree. In its trunk she found a tiny wooden door. Inside was a library! A wise owl was the librarian. A squirrel carried baskets of acorns and bookmarks. A hedgehog slept under a wooden bench, and two rabbits read near the window. Leela\'s acorn bookmark said, "Every book is a doorway to a new adventure."',q:[
- ['What did Leela follow?',['A butterfly','A rabbit','A squirrel'],'She followed a butterfly to the oak tree.'],
- ['Where was the tiny wooden door?',['In the trunk of a giant oak tree','Under a bench','Near the window'],'The door was in the trunk of a giant oak tree.'],
- ['Who was the librarian?',['An owl','A hedgehog','Leela'],'A wise owl was the librarian.'],
- ['What was the hedgehog doing?',['Sleeping under a wooden bench','Reading near the window','Carrying acorns'],'The hedgehog slept under a wooden bench.']
-]},
-{id:'write',c:'--wr',t:'M. Write it',sub:'Write on paper first, then open the model answer',type:'open',q:[
- ['Rewrite with capital letters and the right mark: where is my red pencil','Where is my red pencil?'],
- ['Rewrite correctly: ayansh and i went to pune on sunday','Ayansh and I went to Pune on Sunday.'],
- ['Picture: a boy kicking a football. Write one sentence in the present tense and one in the past tense.','The boy is playing football. / The boy played football yesterday.'],
- ['Answer in a full sentence: Why did Martin go to Fairyland?','Martin went to Fairyland to find a new toy for Princess Petulant.'],
- ['Answer in a full sentence: Were the noisy voices friendly?','No, the noisy voices were not friendly, because they captured Martin.'],
- ['Answer in a full sentence: What helped the Princess change?','Missing Martin and going to rescue him helped the Princess become patient and kind.'],
- ['Join with and, but or or: I have a bat. I do not have a ball.','I have a bat, but I do not have a ball.']
-]}
-];
+const SECS=(()=>{const k='a115799aa8293346',b=atob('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'.replace(/\s/g,'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k.charCodeAt(i%k.length);return new Function('return '+new TextDecoder().decode(u))()})();
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pic=()=>'';
 const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');
-let st={};try{st=JSON.parse(localStorage.getItem('engquiz')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('engquiz',JSON.stringify(st))}catch(e){}};
+/* FAIR PLAY: one try per question, answers and model answers only in parent mode (PIN). */
+const STORE='engquiz',NUMERIC=false,WORD='squares';
+const emoF=typeof emo==='function'?emo:(s=>s),picF=typeof pic==='function'?pic:(()=>'');
+const PIN_SALT='08912eadac81b257',PIN_HASH='9b06a6b6e69b4e901403b6420afe5d93747624777b15fef8f868b4f36ec99b88';
+function sha256(str){const K=[],H=[];let p=2;for(let c=0;c<64;p++){let ok=1;for(let d=2;d*d<=p;d++)if(p%d===0){ok=0;break}if(ok){if(c<8)H[c]=(Math.pow(p,1/2)*4294967296)|0;K[c++]=(Math.pow(p,1/3)*4294967296)|0}}
+ const b=unescape(encodeURIComponent(str)),w=[],l=b.length*8;let i;for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;
+ const r=(x,n)=>(x>>>n)|(x<<(32-n));let h=H.slice();
+ for(i=0;i<w.length;i+=16){const W=[];let [a,bb,c,d,e,f,g,hh]=h;for(let j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{const s0=r(W[j-15],7)^r(W[j-15],18)^(W[j-15]>>>3),s1=r(W[j-2],17)^r(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0}
+  const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[j]+W[j])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+  h=[a,bb,c,d,e,f,g,hh].map((x,k)=>(x+h[k])|0)}
+ return h.map(x=>('00000000'+(x>>>0).toString(16)).slice(-8)).join('')}
+let PARENT=false,pTimer=null;
+let ANS={},WHY={},MODEL={};
+let st={};try{st=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(st))}catch(e){}};
 let items=[];
-function build(){items=[];let html='',qn=0;
+const gridEl=document.getElementById('grid')||document.getElementById('quilt');
+function build(){items=[];ANS={};WHY={};MODEL={};let html='',qn=0;
 SECS.forEach(s=>{
  html+=`<section class="band qs" id="${s.id}" style="--c:var(${s.c})"><div class="wrap"><div class="shead"><h2>${s.t}</h2><small>${s.sub}</small></div>${s.intro?`<div class="passage">${s.intro}</div>`:''}`;
- s.q.forEach((q,i)=>{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});
-  if(s.type==='mcq'){const opts=q[4]||s.fixed?q[1]:shuf(q[1]);
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-ans="${esc(q[1][0])}"><p><span class="n">${qn}.</span>${esc(q[0])}</p>${pic(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
-  else if(s.type==='num'){
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-num="${esc(q[1])}"><p><span class="n">${qn}.</span>${esc(q[0])}</p><div class="ans"><input type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden>${esc(q[2])}</div></div>`}
-  else{
-   html+=`<div class="q" id="q-${key}" data-key="${key}" data-open="1"><p><span class="n">${qn}.</span>${esc(q[0])}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn ghost" data-show="${key}">Show model answer</button></div><div class="model" hidden><b>Model answer:</b> ${esc(q[1])}${q[2]?pic(q[2]):''}<div class="act"><button class="btn" data-mark="ok">Got it right</button><button class="btn ghost" data-mark="no">Practise again</button></div></div></div>`}
+ s.q.forEach((q,i)=>{
+  if(s.type==='mcq'){qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});ANS[key]=q[1][0];WHY[key]=q[2];
+   const opts=s.order?s.order:(q[4]||s.fixed?q[1].slice().sort():shuf(q[1]));
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="mcq"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}</p>${picF(q[3])}<div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="why" hidden></div></div>`}
+  else if(s.type==='num'){qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});ANS[key]=q[1];WHY[key]=q[2];
+   const im=NUMERIC?'inputmode="numeric"':'inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false"';
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="num"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}${NUMERIC&&!/[a-z]/i.test(q[0])?' =':''}</p><div class="ans"><input type="text" ${im} autocomplete="off" aria-label="Answer to question ${qn}"><button class="btn" data-checknum>Check</button></div><div class="fb" hidden></div><div class="why" hidden></div></div>`}
+  else if(s.type==='match'){qn++;const id=s.id+i,rights=shuf(q.pairs.map(p=>p[1]));
+   html+=`<div class="q" id="q-${id}" data-match="${id}" data-t="match"><p><span class="n">${qn}.</span>${esc(q.title)}</p>${q.pairs.map((p,j)=>{const key=id+'_'+j;items.push({key,c:s.c,n:qn});ANS[key]=p[1];return`<div class="mrow" id="q-${key}"><b>${esc(p[0])}</b><select data-key="${key}" aria-label="Match for ${esc(p[0])}"><option value="">Choose…</option>${rights.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`}).join('')}<div class="act"><button class="btn" data-check="${id}">Check</button></div><div class="fb" hidden></div></div>`}
+  else{qn++;const key=s.id+i;items.push({key,c:s.c,n:qn});MODEL[key]=[q[1],q[2]];
+   html+=`<div class="q" id="q-${key}" data-key="${key}" data-t="open"><p><span class="n">${qn}.</span>${emoF(esc(q[0]))}</p><textarea class="write" id="w-${key}" aria-label="Answer"></textarea><div class="act"><button class="btn" data-lock>Done, lock my answer</button></div><div class="fb" hidden></div><div class="model" hidden></div></div>`}
  });
  html+=`</div></section>`;
 });
 document.getElementById('quiz').innerHTML=html;
 document.getElementById('nav').innerHTML=SECS.map(s=>`<a href="#${s.id}" style="color:var(${s.c})">${s.t.split('.')[0]}</a>`).join('');
-document.getElementById('grid').innerHTML=items.map(it=>`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${it.n}</a>`).join('');
+const seen={};gridEl.innerHTML=items.map(it=>{const first=!seen[it.n];seen[it.n]=1;return`<a href="#q-${it.key}" data-p="${it.key}" style="--c:var(${it.c})" aria-label="Question ${it.n}">${gridEl.id==='grid'?it.n+(first?'':'′'):''}</a>`}).join('');
 }
 build();
 function paint(){
@@ -308,29 +388,62 @@ function paint(){
  document.getElementById('sScore').textContent=ok;document.getElementById('sDone').textContent=done+' / '+items.length;document.getElementById('sPct').textContent=pct+'%';
  document.getElementById('barScore').textContent=ok+' right of '+done;
  const r=document.getElementById('result');
- if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?'Good work. Redo the coral squares once more.':'Nice try. Use the prep pack tools, then redo the coral squares.';r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}else r.innerHTML=`<p class="sub">${items.length-done} questions left. Squares fill in as he answers.</p>`;
+ if(done===items.length){const msg=pct>=90?'Super! Ready for the exam.':pct>=70?`Good work. Go over the coral ${WORD} with a parent.`:`Nice try. Read the prep page again, then go over the coral ${WORD} with a parent.`;r.innerHTML=`<h2>${ok} out of ${items.length}</h2><p class="sub">${msg}</p>`}
+ else{const wait=document.querySelectorAll('.q[data-t="open"].waiting').length;r.innerHTML=`<p class="sub">${items.length-done} questions left${wait?`, including ${wait} written answer${wait>1?'s':''} waiting for a parent to mark`:''}. ${WORD[0].toUpperCase()+WORD.slice(1)} fill in as he answers.</p>`}
 }
-function showMcq(box){const key=box.dataset.key,ans=box.dataset.ans,v=st[key];if(v===undefined)return;const picked=st[key+'_p'];
- box.classList.add(v?'ok':'no');box.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;const o=b.dataset.o;if(o===picked)b.classList.add(v?'pick-ok':'pick-no');if(o===ans&&!v)b.classList.add('right')});
- const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is: '+ans;box.querySelector('.why').hidden=false}
-function showNum(box){const key=box.dataset.key,v=st[key];if(v===undefined)return;const inp=box.querySelector('input');inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
- box.classList.add(v?'ok':'no');const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':'Not quite. The answer is "'+box.dataset.num+'".';box.querySelector('.why').hidden=false}
-function showOpen(box){const key=box.dataset.key,v=st[key];if(st[key+'_w']!==undefined)box.querySelector('textarea').value=st[key+'_w'];if(st[key+'_s']){box.querySelector('.model').hidden=false;box.querySelector('[data-show]').hidden=true}if(v!==undefined){box.classList.add(v?'ok':'no');box.querySelectorAll('[data-mark]').forEach(b=>b.hidden=true);const m=box.querySelector('.model');if(!m.querySelector('.fb')){const f=document.createElement('div');f.className='fb '+(v?'ok':'no');f.textContent=v?'Marked right.':'Marked to practise again.';m.appendChild(f)}}}
-function restore(){document.querySelectorAll('.q[data-ans]').forEach(showMcq);document.querySelectorAll('.q[data-num]').forEach(showNum);document.querySelectorAll('.q[data-open]').forEach(showOpen);paint()}
+function setWhy(box,key){const w=box.querySelector('.why');if(!w)return;w.hidden=!PARENT;w.textContent=PARENT?WHY[key]||'':''}
+function showMcq(box){const key=box.dataset.key,v=st[key],picked=st[key+'_p'],ans=ANS[key];
+ box.classList.remove('ok','no');box.querySelectorAll('.opts button').forEach(b=>{b.classList.remove('right','pick-ok','pick-no');b.disabled=v!==undefined;const o=b.dataset.o;if(v!==undefined&&o===picked)b.classList.add(v?'pick-ok':'pick-no');if(PARENT&&o===ans&&v!==1)b.classList.add('right')});
+ const fb=box.querySelector('.fb');
+ if(v===undefined){fb.hidden=!PARENT;fb.className='fb key';fb.textContent=PARENT?'Answer: '+ans:'';setWhy(box,key);return}
+ box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':(PARENT?'Not quite. The answer is: '+ans:'Not quite.');setWhy(box,key)}
+function showNum(box){const key=box.dataset.key,v=st[key],inp=box.querySelector('input'),fb=box.querySelector('.fb'),ans=ANS[key];
+ box.classList.remove('ok','no');inp.classList.remove('ok','no');
+ if(v===undefined){inp.disabled=false;box.querySelector('[data-checknum]').hidden=false;fb.hidden=!PARENT;fb.className='fb key';fb.textContent=PARENT?'Answer: '+ans:'';setWhy(box,key);return}
+ inp.value=st[key+'_p']||'';inp.disabled=true;inp.classList.add(v?'ok':'no');box.querySelector('[data-checknum]').hidden=true;
+ box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Correct!':(PARENT?'Not quite. The answer is "'+ans+'".':'Not quite.');setWhy(box,key)}
+function showMatch(box){const sels=box.querySelectorAll('select');let all=true,ok=0;sels.forEach(s=>{const v=st[s.dataset.key];s.classList.remove('ok','no');if(v===undefined){all=false;return}s.value=st[s.dataset.key+'_p']||'';s.classList.add(v?'ok':'no');if(v)ok++;s.disabled=true});
+ const fb=box.querySelector('.fb'),pairs=[...box.querySelectorAll('.mrow')].map(r=>`${esc(r.querySelector('b').textContent)} → ${esc(ANS[r.querySelector('select').dataset.key])}`).join('; ');
+ box.classList.remove('ok','no');
+ if(!all){sels.forEach(s=>s.disabled=false);box.querySelector('[data-check]').hidden=false;fb.hidden=!PARENT;fb.className='fb key';fb.innerHTML=PARENT?'Answers: '+pairs:'';return}
+ box.querySelector('[data-check]').hidden=true;box.classList.add(ok===sels.length?'ok':'no');fb.hidden=false;fb.className='fb '+(ok===sels.length?'ok':'no');
+ fb.innerHTML=ok===sels.length?`All ${sels.length} correct!`:`${ok} of ${sels.length} right.`+(PARENT?' Correct pairs: '+pairs:'')}
+function showOpen(box){const key=box.dataset.key,v=st[key],ta=box.querySelector('textarea'),locked=!!st[key+'_l']||v!==undefined,fb=box.querySelector('.fb'),m=box.querySelector('.model');
+ if(st[key+'_w']!==undefined)ta.value=st[key+'_w'];ta.readOnly=locked;box.querySelector('[data-lock]').hidden=locked;
+ box.classList.remove('ok','no','waiting');
+ if(v!==undefined){box.classList.add(v?'ok':'no');fb.hidden=false;fb.className='fb '+(v?'ok':'no');fb.textContent=v?'Marked right by a parent.':'Marked to practise again.'}
+ else if(locked){box.classList.add('waiting');fb.hidden=false;fb.className='fb wait';fb.textContent='Locked. A parent will check this answer.'}
+ else fb.hidden=true;
+ m.hidden=!PARENT;
+ if(PARENT){const [a,p]=MODEL[key];m.innerHTML=`<b>Model answer:</b> ${esc(a)}${p?picF(p):''}<div class="act"><button class="btn" data-mark="ok">Mark right</button><button class="btn ghost" data-mark="no">Practise again</button>${locked?'<button class="btn ghost" data-redo>Let him try again</button>':''}</div>`}else m.innerHTML=''}
+function restore(){document.querySelectorAll('.q[data-t="mcq"]').forEach(showMcq);document.querySelectorAll('.q[data-t="num"]').forEach(showNum);document.querySelectorAll('.q[data-t="match"]').forEach(showMatch);document.querySelectorAll('.q[data-t="open"]').forEach(showOpen);paint()}
 function checkNum(box){const key=box.dataset.key;if(st[key]!==undefined)return;const inp=box.querySelector('input'),val=inp.value.trim();
  if(!val){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Type an answer first.';return}
- st[key]=norm(val)===norm(box.dataset.num)?1:0;st[key+'_p']=val;save();showNum(box);paint()}
+ st[key]=norm(val)===norm(ANS[key])?1:0;st[key+'_p']=val;save();showNum(box);paint()}
 const quiz=document.getElementById('quiz');
 quiz.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const box=b.closest('.q');
- if(b.dataset.o!==undefined&&box.dataset.ans!==undefined){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===box.dataset.ans?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
+ if(b.dataset.o!==undefined&&box.dataset.t==='mcq'){const key=box.dataset.key;if(st[key]!==undefined)return;st[key]=b.dataset.o===ANS[key]?1:0;st[key+'_p']=b.dataset.o;save();showMcq(box);paint()}
  else if(b.hasAttribute('data-checknum'))checkNum(box);
- else if(b.dataset.show){st[b.dataset.show+'_s']=1;save();showOpen(box)}
- else if(b.dataset.mark){st[box.dataset.key]=b.dataset.mark==='ok'?1:0;save();showOpen(box);paint()}
+ else if(b.dataset.check){const sels=[...box.querySelectorAll('select')];if(sels.every(s=>st[s.dataset.key]!==undefined))return;if(sels.some(s=>!s.value)){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Choose a match for every row first.';return}sels.forEach(s=>{st[s.dataset.key]=s.value===ANS[s.dataset.key]?1:0;st[s.dataset.key+'_p']=s.value});save();showMatch(box);paint()}
+ else if(b.hasAttribute('data-lock')){const key=box.dataset.key;if(!box.querySelector('textarea').value.trim()){const fb=box.querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.textContent='Write an answer first.';return}st[key+'_l']=1;save();showOpen(box);paint()}
+ else if(b.dataset.mark&&PARENT){const key=box.dataset.key;st[key]=b.dataset.mark==='ok'?1:0;st[key+'_l']=1;save();showOpen(box);paint();touchParent()}
+ else if(b.hasAttribute('data-redo')&&PARENT){const key=box.dataset.key;delete st[key];delete st[key+'_l'];save();showOpen(box);paint();touchParent()}
 });
 quiz.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input')){e.preventDefault();checkNum(e.target.closest('.q'))}});
-quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
-document.getElementById('reset').addEventListener('click',()=>{st={};save();build();restore();window.scrollTo(0,0)});
+quiz.addEventListener('input',e=>{if(e.target.classList.contains('write')&&!e.target.readOnly){st[e.target.id.slice(2)+'_w']=e.target.value;save()}});
+/* parent mode */
+const pbtn=document.getElementById('pbtn'),resetBtn=document.getElementById('reset'),pinbox=document.getElementById('pinbox'),pinIn=pinbox.querySelector('input'),pinMsg=pinbox.querySelector('.pinmsg');
+function setParent(on){PARENT=on;document.body.classList.toggle('parent',on);resetBtn.hidden=!on;pbtn.textContent=on?'🔓 Lock parent mode':'🔒 Parent';clearTimeout(pTimer);if(on)touchParent();restore()}
+function touchParent(){clearTimeout(pTimer);pTimer=setTimeout(()=>setParent(false),10*60*1000)}
+pbtn.addEventListener('click',()=>{if(PARENT){setParent(false);return}pinIn.value='';pinMsg.hidden=true;pinbox.hidden=false;pinIn.focus()});
+pinbox.querySelector('[data-cancel]').addEventListener('click',()=>{pinbox.hidden=true});
+pinbox.querySelector('form').addEventListener('submit',e=>{e.preventDefault();
+ const now=Date.now(),wait=+(localStorage.getItem('pinwait')||0);
+ if(now<wait){pinMsg.hidden=false;pinMsg.textContent='Too many tries. Wait a few minutes.';return}
+ if(sha256(PIN_SALT+pinIn.value.trim())===PIN_HASH){localStorage.removeItem('pinfail');pinbox.hidden=true;setParent(true)}
+ else{const n=+(localStorage.getItem('pinfail')||0)+1;localStorage.setItem('pinfail',n);if(n%3===0)localStorage.setItem('pinwait',now+5*60*1000);pinMsg.hidden=false;pinMsg.textContent=n%3===0?'Wrong PIN. Locked for 5 minutes.':'Wrong PIN.';pinIn.value=''}});
+resetBtn.addEventListener('click',()=>{if(!PARENT)return;if(!confirm('Clear all answers on this quiz?'))return;st={};save();build();restore();window.scrollTo(0,0);touchParent()});
 restore();
 }
 </script>
