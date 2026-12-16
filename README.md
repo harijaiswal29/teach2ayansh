@@ -16,6 +16,7 @@ One folder per subject, then one folder per topic. Each topic folder holds the g
 maths/
   multiplication/   Times Quest, Multiplication Fair (Chapter 9)
   time/             Tick-Tock Town (Chapter 10)
+  abacus/           Abacus Academy (full abacus course, not from the book)
   subtraction/      Take-Away Bazaar (Chapter 8)
   patterns/         Rangoli Lane (Chapter 6)
   skip-counting/    Skip-Hop Park (Chapter 4)
@@ -36,6 +37,7 @@ See [maths/README.md](maths/README.md) and [english/README.md](english/README.md
 | Maths | Multiplication | [Multiplication Fair](maths/multiplication/) | Ch 9, pp. 28–57 |
 | Maths | Multiplication | [Times Quest](maths/multiplication/) | (not from the book) |
 | Maths | Time | [Tick-Tock Town](maths/time/) | Ch 10, pp. 58–76 |
+| Maths | Abacus | [Abacus Academy](maths/abacus/) | (not from the book) |
 | English | The Rainbow | [Rainbow Bridge](english/the-rainbow/) | Ch 1, pp. 7–32 |
 | English | The Letter | [Snail Mail Trail](english/the-letter/) | Ch 4, pp. 34–54 |
 
