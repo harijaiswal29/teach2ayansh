@@ -10,6 +10,7 @@ Games for Ayansh's Lighthouse Learning maths book, one folder per topic. Open th
 | Multiplication | Multiplication Fair | Ch 9 "Multiplication", pp. 28–57 | [multiplication/](multiplication/) |
 | Multiplication | Times Quest | not from the book: first steps with × | [multiplication/](multiplication/) |
 | Time | Tick-Tock Town | Ch 10 "Time", pp. 58–76 | [time/](time/) |
+| Abacus | Abacus Academy | not from the book: a full soroban course with a tutor | [abacus/](abacus/) |
 
 ## How the chapter games teach
 

@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayansh's Abacus Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Ayansh's Abacus Academy: a complete soroban course with a talking tutor (Moti the elephant).
+   One warm column on a cream background; white cards hold the play; the abacus is drawn in SVG. */
+:root{
+  --ink:#2B2118; --ink-soft:#6B5A4A; --paper:#FFFFFF; --cream:#FFF8EC;
+  --bg1:#FFF1DA; --bg2:#FFDDB5;
+  --wood:#B06A30; --wood-d:#6E3F1A;
+  --heaven:#E5483B; --earth:#2F7BD9;
+  --gold:#FFC23D; --gold-soft:#FFF1C9;
+  --green:#178A5C; --green-soft:#D6F3E6;
+  --red:#C8352D; --red-soft:#FDE0DD;
+  --blue:#2361B8; --blue-soft:#DDEBFB;
+  --purple:#6D43C0; --purple-soft:#EDE5FA;
+  --shadow:#3A2A1C;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg2)}
+body{
+  margin:0;font-family:var(--body);font-size:17px;line-height:1.45;color:var(--ink);
+  background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;
+  min-height:100vh;
+  padding:14px max(14px,env(safe-area-inset-right,0px)) 40px max(14px,env(safe-area-inset-left,0px));
+}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--blue);font-weight:800}
+
+.app{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.stack{display:flex;flex-direction:column;gap:18px;width:100%;min-width:0}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 6px 0 var(--shadow)}
+
+/* buttons */
+.btn{font-weight:800;font-size:17px;border:3px solid var(--ink);border-radius:999px;padding:8px 18px;min-height:48px;background:var(--paper);box-shadow:0 4px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,box-shadow .08s;text-decoration:none;color:var(--ink)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--gold)}
+.btn.go{background:var(--green);color:#fff}
+.btn.big{font-size:21px;padding:10px 28px;min-height:56px}
+.btn.small{font-size:15px;min-height:42px;padding:4px 14px}
+.btn.ghost{background:transparent;box-shadow:none}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#fff;background:var(--ink);border-radius:20px;padding:10px 16px;box-shadow:5px 6px 0 var(--shadow)}
+.brand{font-size:clamp(25px,6vw,34px);letter-spacing:-.4px}
+.brand small{display:block;font-family:var(--body);font-size:12px;font-weight:800;color:#E9D9C6;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-family:var(--display);font-weight:800;font-size:19px;color:var(--ink);background:var(--gold);border:3px solid #fff;border-radius:999px;padding:2px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.topbar .btn{border-color:#fff;box-shadow:none}
+
+.mascot{flex:none;width:64px;height:64px;border-radius:50%;background:var(--gold-soft);border:3px solid var(--ink);display:grid;place-items:center;font-size:36px;line-height:1}
+.mascot.sm{width:52px;height:52px;font-size:28px}
+
+/* home hero */
+.hero{display:flex;gap:16px;padding:18px;align-items:flex-start;flex-wrap:wrap}
+.hero-text{flex:1;min-width:230px;display:flex;flex-direction:column;gap:10px}
+.hero h2{font-size:clamp(23px,5vw,29px)}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.note{color:var(--ink-soft);font-weight:700}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:24px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ink);background:var(--gold)}
+.badge.off{background:#EEE6DA;filter:grayscale(1);opacity:.5;border-style:dashed}
+
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tool{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:3px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:4px 5px 0 var(--shadow);cursor:pointer;min-height:96px}
+.tool:hover{transform:translateY(-2px)}
+.tool .e{font-size:30px;line-height:1}
+.tool b{font-family:var(--display);font-size:19px;line-height:1.1}
+.tool small{color:var(--ink-soft);font-weight:700;font-size:13px;line-height:1.25}
+
+.section-title{align-self:flex-start;font-size:20px;color:#fff;background:var(--ink);border-radius:999px;padding:4px 16px;box-shadow:3px 4px 0 var(--shadow)}
+
+/* level map */
+.level{padding:0;overflow:hidden}
+.level summary{list-style:none;display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
+.level summary::-webkit-details-marker{display:none}
+.lvicon{width:58px;height:58px;flex:none;border-radius:16px;border:3px solid var(--ink);display:grid;place-items:center;font-size:32px;background:var(--lc,#eee)}
+.lvtext{flex:1;min-width:0;display:flex;flex-direction:column}
+.lvtext .eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+.lvtext h3{font-size:22px}
+.lvtext small{font-weight:700;color:var(--ink-soft)}
+.lvprog{font-family:var(--display);font-weight:800;font-size:18px;white-space:nowrap}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:0 16px 16px}
+.lesson{position:relative;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:3px solid var(--ink);border-radius:16px;background:var(--cream);cursor:pointer;box-shadow:0 3px 0 var(--ink);min-height:64px}
+.lesson:hover:not(:disabled){background:var(--gold-soft)}
+.lesson:disabled{cursor:default;background:#EFE8DE;border-color:#A89B8C;box-shadow:none;color:#8A7C6D}
+.lesson .li{font-size:28px;line-height:1;text-align:center}
+.lesson:disabled .li{filter:grayscale(1);opacity:.5}
+.lesson .lt{font-weight:800;line-height:1.15;font-size:15.5px}
+.lesson .ls{font-size:15px;letter-spacing:1px;line-height:1.2}
+.lesson .ls span{color:#CDBFAE}
+.lesson .ls span.on{color:var(--gold);-webkit-text-stroke:1px var(--ink)}
+.lesson .tag{position:absolute;right:-6px;top:-12px;background:var(--heaven);color:#fff;font-family:var(--display);font-weight:800;font-size:14px;padding:0 10px;border:3px solid var(--ink);border-radius:999px;animation:bob 1.4s ease-in-out infinite}
+
+/* lesson shell */
+.lvlhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#fff;background:var(--ink);border-radius:20px;padding:10px 14px;box-shadow:5px 6px 0 var(--shadow)}
+.lvlhead .btn{border-color:#fff;box-shadow:none}
+.lvlname{flex:1;min-width:150px;display:flex;flex-direction:column}
+.lvlname .eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#E9D9C6}
+.lvlname h2{font-size:clamp(22px,5vw,29px)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:100%}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:transparent}
+.dots i.done{background:var(--green)}
+.dots i.now{background:var(--gold);transform:scale(1.25)}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.bubble{position:relative;flex:1;min-width:0;padding:12px 16px;font-size:clamp(17px,4vw,20px);font-weight:800;line-height:1.38;background:var(--paper);border:3px solid var(--ink);border-radius:18px}
+.bubble::before{content:"";position:absolute;left:-14px;top:16px;border:8px solid transparent;border-right:12px solid var(--ink)}
+.bubble .why{display:block;font-weight:700;font-size:.88em;color:var(--purple);background:var(--purple-soft);border-radius:10px;padding:6px 10px;margin-bottom:6px}
+.say{flex:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--ink);background:var(--gold);box-shadow:0 3px 0 var(--shadow);font-size:22px;cursor:pointer}
+.stage{padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:300px}
+.playrow{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;width:100%}
+.top:empty,.abhost:empty{display:none}
+.top{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.abhost{display:flex;justify-content:center;flex:0 1 auto;min-width:0;max-width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%;min-height:52px}
+.fb{min-height:1.4em;font-weight:800;font-size:18px;text-align:center;max-width:56ch;line-height:1.35}
+.fb:empty{display:none}
+.fb.good{color:var(--green)}
+.fb.bad{color:var(--red)}
+.fb.info{color:var(--blue)}
+
+/* abacus */
+.abacus{width:100%;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.ab-svg{display:block;width:100%;height:auto;overflow:visible}
+.ab-svg .bead{transition:transform .17s cubic-bezier(.3,1.3,.6,1)}
+.abacus.noanim .bead{transition:none}
+.abacus.live .bead{cursor:pointer}
+.ab-svg .bead path{stroke:var(--ink);stroke-width:2.2}
+.ab-svg .bead .hit{fill:transparent}
+.ab-svg .bead:focus{outline:none}
+.ab-svg .bead:focus-visible path{stroke:var(--blue);stroke-width:4}
+.ab-svg .bead.hint path{stroke:#FFB000;stroke-width:6;animation:glow .8s ease-in-out infinite alternate}
+.ab-svg .marked{stroke:#FFB000!important;stroke-width:6!important;animation:glow .8s ease-in-out infinite alternate}
+.ab-svg .bead.marked path{stroke:#FFB000;stroke-width:6;animation:glow .8s ease-in-out infinite alternate}
+.abacus.parts .ab-svg [data-part]{cursor:pointer}
+.abacus.ghost{opacity:.28;filter:grayscale(.6)}
+.abacus.shake{animation:shake .38s}
+.ab-row{display:flex;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.ab-row span{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.ab-hints span{font-size:clamp(11px,2.6vw,15px);min-height:1.5em;color:#8A5A00}
+.ab-hints span.on{background:var(--gold-soft);border:2px solid #FFB000;border-radius:10px;margin:2px 1px 0;animation:pop .3s}
+.ab-digits span{font-family:var(--display);font-size:clamp(17px,4vw,24px);color:var(--ink)}
+.ab-places span{font-size:clamp(9px,2.2vw,12px);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.03em}
+
+/* worksheet */
+.sheet{display:inline-flex;flex-direction:column;align-items:stretch;font-family:var(--display);font-weight:800;font-size:clamp(24px,6vw,32px);line-height:1.15;background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:8px 16px;min-width:120px;font-variant-numeric:tabular-nums}
+.sh-row{display:flex;justify-content:space-between;gap:16px;padding:0 6px;border-radius:8px;color:var(--ink-soft)}
+.sh-row.now{background:var(--gold);color:var(--ink)}
+.sh-row.done{color:var(--ink)}
+.sh-row.ans{color:var(--ink)}
+.sh-op{min-width:.8em}
+.sh-line{border-top:3px solid var(--ink);margin:4px 0}
+.story{font-weight:800;font-size:18px;background:var(--blue-soft);border:3px dashed var(--blue);border-radius:14px;padding:10px 14px;max-width:42ch;text-align:center}
+.bignum{font-family:var(--display);font-weight:800;font-size:clamp(46px,13vw,72px);line-height:1;font-variant-numeric:tabular-nums;background:var(--cream);border:3px solid var(--ink);border-radius:18px;padding:10px 24px 4px;min-width:120px;text-align:center}
+.bignum.flash{animation:pop .25s}
+.bignum small{display:block;font-size:16px;font-family:var(--body);color:var(--ink-soft)}
+.formula{font-family:var(--display);font-weight:800;font-size:clamp(28px,7vw,40px);line-height:1.1;background:var(--purple-soft);border:3px solid var(--purple);color:var(--purple);border-radius:16px;padding:6px 18px;display:inline-block;margin:4px 0 8px}
+.slide{max-width:52ch;font-size:19px;font-weight:700;line-height:1.45;text-align:center}
+.slide>*+*{margin-top:8px}
+.slide p{margin:0}
+.f{white-space:nowrap}
+.slide b{color:var(--purple)}
+.slide ul{text-align:left;margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.pairs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.pairs span{font-family:var(--display);font-size:24px;background:var(--gold-soft);border:3px solid var(--ink);border-radius:14px;padding:2px 14px}
+.coins{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:30px}
+
+/* choices + numpad */
+.choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.choice{font-family:var(--display);font-weight:800;font-size:24px;min-width:84px;min-height:62px;padding:4px 18px;border:3px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.choice:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.choice:disabled{opacity:.4;cursor:default}
+.numpad{display:flex;flex-direction:column;align-items:center;gap:8px}
+.np-disp{font-family:var(--display);font-weight:800;font-size:38px;min-width:170px;text-align:center;background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:0 14px;font-variant-numeric:tabular-nums;line-height:1.3}
+.np-keys{display:grid;grid-template-columns:repeat(3,68px);gap:8px}
+.np-key{font-family:var(--display);font-weight:800;font-size:26px;height:54px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.np-key:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.np-key.ok{background:var(--green);color:#fff}
+
+/* results, quotient, misc */
+.result{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.bigstars{font-size:54px;letter-spacing:6px;line-height:1}
+.bigstars span{color:#D8CBBB}
+.bigstars span.on{color:var(--gold);-webkit-text-stroke:2px var(--ink);display:inline-block;animation:pop .5s backwards}
+.bigstars span.on:nth-child(2){animation-delay:.2s}.bigstars span.on:nth-child(3){animation-delay:.4s}
+.qbox{display:flex;gap:6px;align-items:flex-end;font-family:var(--display);font-weight:800}
+.qbox .lab{font-size:15px;color:var(--ink-soft);margin-right:6px;align-self:center}
+.qcell{width:44px;height:54px;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:30px;background:var(--cream)}
+.qcell.filled{background:var(--gold-soft);animation:pop .3s}
+.problem{font-family:var(--display);font-weight:800;font-size:clamp(32px,9vw,46px);line-height:1;background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:8px 20px 2px}
+.pieces{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:16px}
+.pieces div{padding:2px 10px;border-radius:8px;background:#F4EDE3}
+.pieces div.now{background:var(--gold)}
+.pieces div.done{background:var(--green-soft)}
+.timer{width:min(100%,360px);height:16px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--cream)}
+.timer i{display:block;height:100%;background:var(--green);width:100%}
+.score{font-family:var(--display);font-weight:800;font-size:26px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-weight:800;font-size:14px;background:var(--paper)}
+.chip.g{background:var(--green-soft)}.chip.a{background:var(--gold-soft)}.chip.r{background:var(--red-soft)}
+
+/* pages */
+.page{padding:18px;display:flex;flex-direction:column;gap:14px}
+.page h3{font-size:20px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:3px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:800;padding:4px 14px;min-height:42px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold)}
+.freeval{font-family:var(--display);font-weight:800;font-size:clamp(40px,11vw,60px);line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.helper{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.helper input,.helper select{font:inherit;font-weight:800;font-size:22px;width:7.5ch;padding:6px 10px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);text-align:center}
+.helper select{width:auto}
+.chart{display:flex;flex-direction:column;gap:6px}
+.crow{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 10px;background:var(--cream);border-radius:12px;font-weight:800}
+.crow .nm{font-family:var(--display);font-size:20px}
+.crow .fm{color:var(--purple);font-family:var(--display);font-size:18px}
+.crow .btn{min-height:38px;padding:2px 12px;font-size:14px}
+.mbar{width:64px;height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;display:inline-block;vertical-align:middle}
+.mbar i{display:block;height:100%}
+.chartgroup{font-family:var(--display);font-size:20px;margin-top:8px}
+.faq details{border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:var(--cream);margin-bottom:8px}
+.faq summary{font-weight:800;font-size:18px;cursor:pointer}
+.faq p{margin-top:8px;font-weight:700}
+.parent-body{display:flex;flex-direction:column;gap:12px;max-width:70ch}
+.parent-body ul,.parent-body ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:800}
+.toggle input{width:24px;height:24px}
+
+/* certificate */
+.cert{border:6px double var(--wood-d);border-radius:18px;background:var(--cream);padding:22px;text-align:center;display:flex;flex-direction:column;gap:8px;max-width:520px}
+.cert h2{font-size:34px;color:var(--wood-d)}
+.cert .nm{font-family:var(--display);font-size:40px;font-weight:800;color:var(--heaven)}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:12px;height:12px;border-radius:50%;animation:fall 1.6s ease-in forwards}
+
+@keyframes glow{from{stroke-opacity:.3}to{stroke-opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.app>*:not(#lessonView),.confetti{display:none!important}#lessonView>*:not(.stage){display:none!important}.stage>*:not(.top){display:none!important}.card{box-shadow:none;border:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<section id="homeView" class="stack">
+  <header class="topbar">
+    <h1 class="brand">Abacus Academy<small>Ayansh's own abacus tutor</small></h1>
+    <div class="tools">
+      <span class="pill" id="starPill" title="Stars earned">⭐ 0</span>
+      <span class="pill" id="streakPill" title="Days in a row">🔥 0</span>
+      <button class="btn small" id="voiceBtn" aria-pressed="true">🗣️ Voice on</button>
+    </div>
+  </header>
+
+  <div class="card hero">
+    <div class="mascot" aria-hidden="true">🐘</div>
+    <div class="hero-text">
+      <h2 id="helloTitle">Namaste, Ayansh!</h2>
+      <p id="helloText" class="note"></p>
+      <div class="row" id="heroBtns"></div>
+      <div class="badges" id="badges" aria-label="Level badges"></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Moti's toolbox</h2>
+  <div class="toolgrid" id="toolGrid"></div>
+
+  <h2 class="section-title">The course: 11 levels</h2>
+  <div class="stack" id="levelList" style="gap:14px"></div>
+
+  <p class="note" style="text-align:center">Progress is saved in this browser. <a href="../../index.html">← All of Ayansh's games</a></p>
+</section>
+
+<!-- LESSON RUNNER -->
+<section id="lessonView" class="stack" hidden>
+  <div class="lvlhead">
+    <button class="btn small" id="lBack">← Home</button>
+    <div class="lvlname"><span class="eyebrow" id="lEyebrow"></span><h2 id="lTitle"></h2></div>
+    <div class="dots" id="lDots" aria-hidden="true"></div>
+  </div>
+  <div class="guide">
+    <div class="mascot sm" aria-hidden="true">🐘</div>
+    <div class="bubble" id="bubble" aria-live="polite"></div>
+    <button class="say" id="sayBtn" aria-label="Say it again">🔊</button>
+  </div>
+  <div class="card stage">
+    <div class="playrow"><div id="top" class="top"></div><div id="abHost" class="abhost"></div></div>
+    <div id="fb" class="fb" aria-live="polite"></div>
+    <div id="ctrl" class="ctrl"></div>
+  </div>
+</section>
+
+<!-- PAGES (free play, chart, ask Moti, grown-ups) -->
+<section id="pageView" class="stack" hidden>
+  <div class="lvlhead">
+    <button class="btn small" id="pBack">← Home</button>
+    <div class="lvlname"><span class="eyebrow" id="pEyebrow"></span><h2 id="pTitle"></h2></div>
+  </div>
+  <div class="card page" id="pageBody"></div>
+</section>
+
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<script>
+(() => {
+'use strict';
+/* ================= helpers ================= */
+const $ = id => document.getElementById(id);
+const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MINUS = '−';
+const sgn = op => op === '+' ? '+' : MINUS;
+const fmt = n => Number(n).toLocaleString('en-IN');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pad2 = n => String(n).padStart(2, '0');
+const digitsOf = n => String(n).length;
+const randVals = (k, lo, hi) => { const s = new Set(); let guard = 0; while (s.size < k && guard++ < 500) s.add(rand(lo, hi)); return shuffle([...s]); };
+const PLACE = ['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands', 'lakhs', 'ten-lakhs', 'crores', 'ten-crores', 'arabs', 'ten-arabs', 'kharabs', 'ten-kharabs'];
+const PLACE_SHORT = ['O', 'T', 'H', 'Th', 'TTh', 'L', 'TL', 'C', 'TC', 'A', 'TA', 'K', 'TK']; // as on school place-value charts
+const PRAISE = ['Shabash, Ayansh!', 'Super!', 'Wah, correct!', 'Brilliant!', 'Well done!', 'Perfect beads!', 'You are an abacus star!', 'Bahut badhiya!'];
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v === false || v == null) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'html') el.innerHTML = v;
+    else if (k === 'style') el.setAttribute('style', v);
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) { if (kid == null || kid === false) continue; el.append(kid.nodeType ? kid : document.createTextNode(String(kid))); }
+  return el;
+}
+const SVGNS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs, text) { const el = document.createElementNS(SVGNS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); if (text != null) el.textContent = text; return el; }
+
+/* ================= progress ================= */
+const KEY = 'ayansh-abacus-academy-v1';
+let P = { stars: {}, sk: {}, days: [], best: {}, voice: true, sound: true, unlockAll: false };
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && typeof s === 'object') {
+      if (s.stars && typeof s.stars === 'object') P.stars = s.stars;
+      if (s.sk && typeof s.sk === 'object') P.sk = s.sk;
+      if (Array.isArray(s.days)) P.days = s.days.filter(x => typeof x === 'string');
+      if (s.best && typeof s.best === 'object') P.best = s.best;
+      P.voice = s.voice !== false; P.sound = s.sound !== false; P.unlockAll = !!s.unlockAll;
+    }
+  } catch (e) {}
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+function record(key, ok) { if (!key) return; P.sk[key] = ((P.sk[key] || '') + (ok ? '1' : '0')).slice(-12); }
+function mastery(key) { const s = P.sk[key] || ''; if (!s) return null; let c = 0; for (const ch of s) if (ch === '1') c++; return { n: s.length, pct: c / s.length }; }
+function todayStr(off = 0) { const t = new Date(Date.now() - off * 864e5); return `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`; }
+function markToday() { const d = todayStr(); if (!P.days.includes(d)) { P.days.push(d); P.days = P.days.slice(-90); } }
+function streak() { const set = new Set(P.days); let n = 0, off = set.has(todayStr()) ? 0 : 1; while (set.has(todayStr(off))) { n++; off++; } return n; }
+
+/* ================= sound + voice ================= */
+let actx = null;
+function ac() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (actx.state === 'suspended') actx.resume(); return actx; }
+function tone(f, d, type = 'sine', when = 0, vol = 0.12) {
+  if (!P.sound) return; const c = ac(); if (!c) return;
+  try { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; const t = c.currentTime + when; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + 0.03); } catch (e) {}
+}
+const SFX = {
+  clack: () => { tone(2100, 0.035, 'triangle', 0, 0.09); tone(700, 0.05, 'square', 0, 0.025); },
+  good: () => [660, 880, 1175].forEach((f, i) => tone(f, 0.18, 'triangle', i * 0.09, 0.1)),
+  bad: () => tone(196, 0.25, 'sawtooth', 0, 0.045),
+  tick: () => tone(1250, 0.05, 'sine', 0, 0.06),
+  win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, 0.2, 'triangle', i * 0.12, 0.1)),
+};
+const canSpeak = 'speechSynthesis' in window;
+let voiceObj = null;
+function pickVoice() { try { const vs = speechSynthesis.getVoices(); voiceObj = vs.find(v => /en[-_]IN/i.test(v.lang)) || vs.find(v => /^en[-_](GB|US)/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch (e) {} }
+if (canSpeak) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) {} }
+function speakable(t) {
+  return String(t).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, ' and ')
+    .replace(/₹\s?([\d,]+)/g, '$1 rupees').replace(/(\d),(?=\d)/g, '$1')
+    .replace(/−\s?/g, ' minus ').replace(/(^|[\s(=])\+\s?/g, '$1 plus ')
+    .replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/=/g, ' equals ')
+    .replace(/→/g, ', ').replace(/↑/g, ' up ').replace(/↓/g, ' down ').replace(/…/g, '. ')
+    .replace(/\p{Extended_Pictographic}|️/gu, '').replace(/\s+/g, ' ').trim();
+}
+function say(text, o = {}) {
+  const done = o.onend || null;
+  if (!canSpeak || (!P.voice && !o.force)) { if (done) setTimeout(done, 0); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(speakable(text));
+    u.rate = o.rate || 0.93; u.pitch = 1.08; u.lang = 'en-IN'; if (voiceObj) u.voice = voiceObj;
+    if (done) { let fired = false; const f = () => { if (!fired) { fired = true; done(); } }; u.onend = f; u.onerror = f; }
+    speechSynthesis.speak(u);
+  } catch (e) { if (done) setTimeout(done, 0); }
+}
+function hush() { try { canSpeak && speechSynthesis.cancel(); } catch (e) {} }
+
+/* ================= the abacus (soroban) =================
+   Each rod has 1 heaven bead (worth 5) above the beam and 4 earth beads (worth 1 each) below.
+   A bead counts only when it touches the beam. Rods are stored by place: r[0] is the ones rod. */
+const G = { BW: 54, BH: 28, SP: 64, FR: 16 };
+G.BEAM = G.FR + 2 * G.BH + 10;
+G.BEAMH = 12;
+G.E0 = G.BEAM + G.BEAMH + 2;
+G.H = G.E0 + 5 * G.BH + 4 + G.FR;
+const toRods = (n, len) => { const r = []; for (let p = 0; p < len; p++) { const d = Math.floor(n / 10 ** p) % 10; r.push({ u: d >= 5 ? 1 : 0, l: d % 5 }); } return r; };
+const rodsVal = r => { let s = 0; for (let p = r.length - 1; p >= 0; p--) s = s * 10 + r[p].u * 5 + r[p].l; return s; };
+const between = (x, a, b) => x >= Math.min(a, b) && x <= Math.max(a, b);
+let abUid = 0;
+function beadPath() { const w = G.BW / 2, hh = (G.BH - 3) / 2, c = 15; return `M${-w},0 L${-w + c},${-hh} L${w - c},${-hh} L${w},0 L${w - c},${hh} L${-w + c},${hh} Z`; }
+
+class Abacus {
+  constructor(n, o = {}) {
+    this.n = n;
+    this.o = Object.assign({ interactive: true, vals: false, places: true, scale: n <= 3 ? 1.05 : 1 }, o);
+    this.r = Array.from({ length: n }, () => ({ u: 0, l: 0 }));
+    this.guard = null; this.onChange = null; this.onPart = null; this.mode = 'beads'; this.locked = false;
+    const u = ++abUid, W = 2 * G.FR + n * G.SP; this.W = W;
+    const s = sv('svg', { viewBox: `0 0 ${W} ${G.H}`, class: 'ab-svg', role: 'group', 'aria-label': `Abacus with ${n} rod${n > 1 ? 's' : ''}` });
+    const defs = sv('defs', {});
+    defs.innerHTML = `<linearGradient id="wd${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98443"/><stop offset="1" stop-color="#8A4F22"/></linearGradient>
+      <linearGradient id="bm${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4520"/><stop offset="1" stop-color="#4E2A12"/></linearGradient>
+      <linearGradient id="hv${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A7A"/><stop offset=".55" stop-color="#E5483B"/><stop offset="1" stop-color="#A92B22"/></linearGradient>
+      <linearGradient id="ea${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DC0FF"/><stop offset=".55" stop-color="#2F7BD9"/><stop offset="1" stop-color="#1D4F96"/></linearGradient>`;
+    s.append(defs);
+    s.append(sv('rect', { x: 0, y: 0, width: W, height: G.H, rx: 14, fill: `url(#wd${u})`, 'data-part': 'frame' }));
+    s.append(sv('rect', { x: G.FR, y: G.FR, width: W - 2 * G.FR, height: G.H - 2 * G.FR, fill: '#FFF7E6', rx: 3 }));
+    for (let i = 0; i < n; i++) s.append(sv('rect', { x: this.cx(i) - 2.5, y: G.FR, width: 5, height: G.H - 2 * G.FR, rx: 2, fill: '#A39486', 'data-part': 'rod' }));
+    s.append(sv('rect', { x: G.FR, y: G.BEAM, width: W - 2 * G.FR, height: G.BEAMH, fill: `url(#bm${u})`, 'data-part': 'beam' }));
+    for (let p = 0; p < n; p += 3) s.append(sv('circle', { cx: this.cx(n - 1 - p), cy: G.BEAM + G.BEAMH / 2, r: 3.4, fill: '#fff', 'data-part': 'dot' }));
+    this.beads = [];
+    const path = beadPath();
+    for (let p = 0; p < n; p++) {
+      const mk = (kind, j) => {
+        const g = sv('g', { class: 'bead ' + (kind === 'h' ? 'heaven' : 'earth'), 'data-part': kind === 'h' ? 'heaven' : 'earth' });
+        g.append(sv('rect', { class: 'hit', x: -G.SP / 2, y: -G.BH / 2, width: G.SP, height: G.BH }));
+        g.append(sv('path', { d: path, fill: `url(#${kind === 'h' ? 'hv' : 'ea'}${u})`, 'stroke-linejoin': 'round' }));
+        g.append(sv('path', { d: `M${-G.BW / 2 + 16},-6 L${G.BW / 2 - 18},-6`, stroke: 'rgba(255,255,255,.55)', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none', style: 'stroke:rgba(255,255,255,.55);stroke-width:3' }));
+        if (this.o.interactive) {
+          g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+          g.setAttribute('aria-label', `${cap(PLACE[p] || 'rod')} rod, ${kind === 'h' ? 'heaven bead' : 'earth bead ' + j}`);
+          g.addEventListener('click', () => this.tap(p, kind, j));
+          g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.tap(p, kind, j); } });
+        }
+        s.append(g); return g;
+      };
+      this.beads[p] = { h: mk('h', 0), e: [1, 2, 3, 4].map(j => mk('e', j)) };
+    }
+    s.addEventListener('click', e => {
+      if (this.mode !== 'parts' || !this.onPart) return;
+      const t = e.target.closest('[data-part]'); if (t) this.onPart(t.getAttribute('data-part'), t);
+    });
+    this.svg = s;
+    const pad = `padding:0 ${(G.FR / W * 100).toFixed(3)}%`;
+    const row = cls => { const d = h('div', { class: 'ab-row ' + cls, style: pad }); const cells = []; for (let i = 0; i < n; i++) { const c = h('span'); d.append(c); cells[n - 1 - i] = c; } return { d, cells }; };
+    this.hintRow = row('ab-hints'); this.digRow = row('ab-digits'); this.placeRow = row('ab-places');
+    this.placeRow.cells.forEach((c, p) => { c.textContent = n <= 3 ? cap(PLACE[p] || '') : (PLACE_SHORT[p] || ''); c.title = cap(PLACE[p] || ''); });
+    this.el = h('div', { class: 'abacus noanim' + (this.o.interactive ? ' live' : ''), style: `max-width:${Math.round(W * this.o.scale)}px` }, s, this.hintRow.d, this.digRow.d, this.o.places ? this.placeRow.d : null);
+    this.showVals(this.o.vals);
+    this.render();
+    requestAnimationFrame(() => requestAnimationFrame(() => this.el.classList.remove('noanim')));
+  }
+  cx(i) { return G.FR + G.SP / 2 + i * G.SP; }
+  showVals(on) { this.o.vals = on; this.digRow.d.style.visibility = on ? 'visible' : 'hidden'; }
+  render() {
+    for (let p = 0; p < this.n; p++) {
+      const { u, l } = this.r[p], b = this.beads[p], x = this.cx(this.n - 1 - p);
+      b.h.style.transform = `translate(${x}px,${u ? G.BEAM - G.BH / 2 - 1 : G.FR + G.BH / 2 + 2}px)`;
+      b.e.forEach((g, k) => { const j = k + 1, slot = j <= l ? j - 1 : j; g.style.transform = `translate(${x}px,${G.E0 + slot * G.BH + G.BH / 2}px)`; });
+      this.digRow.cells[p].textContent = u * 5 + l;
+    }
+  }
+  get() { return rodsVal(this.r); }
+  set(v) { this.r = toRods(Math.max(0, Math.floor(v)), this.n); this.render(); this.clearHint(); }
+  applyStep(st) { this.r[st.p] = { u: st.to.u, l: st.to.l }; this.render(); }
+  tap(p, kind, j) {
+    if (this.mode !== 'beads' || !this.o.interactive || this.locked) return;
+    ac();
+    const o = { u: this.r[p].u, l: this.r[p].l }, nw = { u: o.u, l: o.l };
+    if (kind === 'h') nw.u = 1 - o.u; else nw.l = j <= o.l ? j - 1 : j;
+    if (this.guard && this.guard(p, o, nw) === false) { this.shake(); SFX.bad(); return; }
+    this.r[p] = nw; this.render(); SFX.clack();
+    if (this.onChange) this.onChange(p, o, nw);
+  }
+  shake() { this.el.classList.remove('shake'); void this.el.offsetWidth; this.el.classList.add('shake'); }
+  hint(st) {
+    this.clearHint();
+    const b = this.beads[st.p], { l } = this.r[st.p];
+    if (st.du) b.h.classList.add('hint');
+    if (st.dl > 0) for (let j = l + 1; j <= l + st.dl; j++) b.e[j - 1].classList.add('hint');
+    if (st.dl < 0) for (let j = l + st.dl + 1; j <= l; j++) b.e[j - 1].classList.add('hint');
+    const c = this.hintRow.cells[st.p]; c.textContent = fingerChip(st); c.classList.add('on');
+  }
+  targets(v) { this.clearHint(); const t = toRods(v, this.n); t.forEach((r, p) => { const c = this.hintRow.cells[p]; c.textContent = '→' + (r.u * 5 + r.l); c.classList.add('on'); }); }
+  clearHint() { this.beads.forEach(b => { b.h.classList.remove('hint'); b.e.forEach(g => g.classList.remove('hint')); }); this.hintRow.cells.forEach(c => { c.textContent = ''; c.classList.remove('on'); }); }
+  mark(part) { this.svg.querySelectorAll(`[data-part="${part}"]`).forEach(e => e.classList.add('marked')); }
+  clearMarks() { this.svg.querySelectorAll('.marked').forEach(e => e.classList.remove('marked')); }
+}
+function fingerChip(st) {
+  if (st.du === 1 && st.dl > 0) return `🤏5↓ ${st.dl}↑`;
+  if (st.du === -1 && st.dl < 0) return `☝️5↑ ${-st.dl}↓`;
+  if (st.du === 1) return '☝️ 5↓';
+  if (st.du === -1) return '☝️ 5↑';
+  if (st.dl > 0) return `👍 ${st.dl}↑`;
+  return `☝️ ${-st.dl}↓`;
+}
+
+/* ================= the planner =================
+   Works out exactly which beads to move, rod by rod, from the LEFT, using the four ways:
+   D = direct, S = small friend (pairs that make 5), B = big friend (pairs that make 10),
+   M = mix friend (big friend whose part needs a small friend).
+   Order rule taught throughout: "friend first, neighbour next" (do this rod, then carry or borrow). */
+function stepText(p, du, dl) {
+  const rod = `<b>${cap(PLACE[p])} rod</b>`, n = Math.abs(dl), eb = `${n} earth bead${n > 1 ? 's' : ''}`;
+  if (du === 1 && dl > 0) return `${rod}: Pinch! 🤏 Index brings the heaven bead down and thumb pushes ${eb} up. (+${5 + dl})`;
+  if (du === -1 && dl < 0) return `${rod}: Index lifts the heaven bead up and pulls ${eb} down. (${MINUS}${5 + n})`;
+  if (du === 1) return `${rod}: ☝️ Index brings the heaven bead down to the beam. (+5)`;
+  if (du === -1) return `${rod}: ☝️ Index pushes the heaven bead up, away from the beam. (${MINUS}5)`;
+  if (dl > 0) return `${rod}: 👍 Thumb pushes ${eb} up. (+${n})`;
+  return `${rod}: ☝️ Index pulls ${eb} down. (${MINUS}${n})`;
+}
+function formulaOf(rule, op, d) {
+  const m = MINUS;
+  if (rule === 'D') return op === '+' ? `+${d}` : `${m}${d}`;
+  if (rule === 'S') return op === '+' ? `+${d} = +5 ${m}${5 - d}` : `${m}${d} = +${5 - d} ${m}5`;
+  if (rule === 'B') return op === '+' ? `+${d} = ${m}${10 - d} +10` : `${m}${d} = +${10 - d} ${m}10`;
+  return op === '+' ? `+${d} = +${d - 5} ${m}5 +10` : `${m}${d} = +5 ${m}${d - 5} ${m}10`;
+}
+const beadsFree = (k, where) => k === 0 ? `No earth beads are ${where}` : `Only ${k} earth bead${k === 1 ? ' is' : 's are'} ${where}`;
+function whyText(rule, op, d, p, before, l, cascade) {
+  const rod = `${PLACE[p]} rod`, nxt = PLACE[p + 1] || 'next', m = MINUS;
+  if (cascade) {
+    if (op === '+') {
+      if (rule === 'D') return `Neighbour next: carry 1 to the ${rod}. (1 ${PLACE[p]} = 10 ${PLACE[p - 1]}.)`;
+      if (rule === 'S') return `Carry 1 to the ${rod}, but no earth bead is free. Small friend: +1 = +5 ${m}4.`;
+      return `Carry 1 to the ${rod}, but it is already 9 and full! It carries again: +1 = ${m}9 +10.`;
+    }
+    if (rule === 'D') return `Neighbour next: take 1 from the ${rod}. (We borrowed 10 ${PLACE[p - 1]}.)`;
+    if (rule === 'S') return `Take 1 from the ${rod}, but no earth bead is on the beam. Small friend: ${m}1 = +4 ${m}5.`;
+    return `Take 1 from the ${rod}, but it is 0! Borrow again: ${m}1 = +9 ${m}10.`;
+  }
+  if (op === '+') {
+    if (rule === 'D') return `Add ${d} on the ${rod}: ${before} + ${d} = ${before + d}. Enough beads are free, so push them directly.`;
+    if (rule === 'S') return `Add ${d} on the ${rod}. ${beadsFree(4 - l, 'free')}, not enough! Small friend of ${d} is ${5 - d}: <b class="f">+${d} = +5 ${m}${5 - d}</b>.`;
+    if (rule === 'B') return `Add ${d} on the ${rod}: ${before} + ${d} is more than 9! Big friend of ${d} is ${10 - d}: <b class="f">+${d} = ${m}${10 - d} +10</b>. Take ${10 - d} away here, then add 1 on the ${nxt} rod.`;
+    return `Add ${d} on the ${rod}: too big, so use the big friend (${m}${10 - d} +10). But ${beadsFree(l, 'on the beam').toLowerCase()}, so take ${10 - d} away with its small friend. Mix friend: <b class="f">+${d} = +${d - 5} ${m}5 +10</b>.`;
+  }
+  if (rule === 'D') return `Take ${d} from the ${rod}: ${before} ${m} ${d} = ${before - d}. Those beads are on the beam, so move them away directly.`;
+  if (rule === 'S') return `Take ${d} from the ${rod}. ${beadsFree(l, 'on the beam')}, not enough! Small friend of ${d} is ${5 - d}: <b class="f">${m}${d} = +${5 - d} ${m}5</b>.`;
+  if (rule === 'B') return `Take ${d} from the ${rod}: ${before} is less than ${d}! Big friend of ${d} is ${10 - d}: <b class="f">${m}${d} = +${10 - d} ${m}10</b>. Add ${10 - d} here, then take 1 from the ${nxt} rod.`;
+  return `Take ${d} from the ${rod}: not enough, so use the big friend (+${10 - d} ${m}10). But there is no room to push ${10 - d} earth beads up, so add it with its small friend. Mix friend: <b class="f">${m}${d} = +5 ${m}${d - 5} ${m}10</b>.`;
+}
+function plan(start, op, b, len) {
+  const w = toRods(start, len), steps = [], ops = []; let ok = true, gid = 0, cur = null;
+  const v = p => w[p].u * 5 + w[p].l;
+  function push(p, du, dl) {
+    const from = { u: w[p].u, l: w[p].l }; w[p].u += du; w[p].l += dl;
+    if (w[p].u < 0 || w[p].u > 1 || w[p].l < 0 || w[p].l > 4) ok = false;
+    steps.push({ p, du, dl, from, to: { u: w[p].u, l: w[p].l }, why: cur.why, first: cur.n++ === 0, gid: cur.id, text: stepText(p, du, dl) });
+  }
+  function group(rule, o, d, p, cascade) { cur = { id: ++gid, n: 0, why: whyText(rule, o, d, p, v(p), w[p].l, cascade) }; ops.push({ p, op: o, d, rule, cascade }); }
+  function addNoCarry(p, c) { if (c < 5) { if (w[p].l + c <= 4) push(p, 0, c); else { push(p, 1, 0); push(p, 0, -(5 - c)); } } else push(p, 1, c - 5); }
+  function subNoBorrow(p, c) { if (c < 5) { if (w[p].l >= c) push(p, 0, -c); else { push(p, 0, 5 - c); push(p, -1, 0); } } else push(p, -1, -(c - 5)); }
+  function addDigit(p, d, cascade) {
+    if (p >= len) { ok = false; return; }
+    if (v(p) + d <= 9) { group(d < 5 && w[p].l + d > 4 ? 'S' : 'D', '+', d, p, cascade); addNoCarry(p, d); }
+    else { const c = 10 - d; group(c < 5 && w[p].l < c ? 'M' : 'B', '+', d, p, cascade); subNoBorrow(p, c); addDigit(p + 1, 1, true); }
+  }
+  function subDigit(p, d, cascade) {
+    if (p >= len) { ok = false; return; }
+    if (v(p) >= d) { group(d < 5 && w[p].l < d ? 'S' : 'D', '-', d, p, cascade); subNoBorrow(p, d); }
+    else { const c = 10 - d; group(c < 5 && w[p].l + c > 4 ? 'M' : 'B', '-', d, p, cascade); addNoCarry(p, c); subDigit(p + 1, 1, true); }
+  }
+  if (start >= 10 ** len || b < 0) ok = false;
+  else {
+    const ds = String(b).split('').map(Number);
+    ds.forEach((d, i) => { const p = ds.length - 1 - i; if (!ok || d === 0) return; if (op === '+') addDigit(p, d, false); else subDigit(p, d, false); });
+  }
+  return { ok, steps, ops, result: ok ? rodsVal(w) : NaN };
+}
+const opKey = o => o.rule === 'D' ? 'D' + o.op : o.rule + o.op + o.d;
+const opKeys = ops => new Set(ops.map(opKey));
+function skillName(k) {
+  if (k === 'D+') return 'Direct adding'; if (k === 'D-') return 'Direct taking away';
+  const map = { S: 'Small Friend', B: 'Big Friend', M: 'Mix Friend' };
+  if (map[k[0]]) return `${map[k[0]]} ${k[1] === '+' ? '+' : MINUS}${k.slice(2)}`;
+  return { read: 'Reading the abacus', set: 'Setting numbers', anzan: 'Mind abacus', mult: 'Multiplying', div: 'Dividing', parts: 'Abacus parts', fingers: 'Finger moves', friends: 'Knowing friends', finder: 'Choosing the way', tables: 'Times tables' }[k] || k;
+}
+
+/* problem generators: pick numbers whose bead moves use the skill being taught, and only skills already learned */
+function gen(o) {
+  const rods = o.rods, top = 10 ** rods - 1;
+  for (let t = 0; t < 8000; t++) {
+    const op = o.op === '±' ? (Math.random() < 0.5 ? '+' : '-') : o.op;
+    const a = rand(o.aMin ?? 1, Math.min(top, o.aMax ?? top)), b = rand(o.bMin ?? 1, o.bMax ?? 9);
+    if (op === '-' && b > a) continue;
+    if (op === '+' && a + b > top) continue;
+    const pl = plan(a, op, b, rods); if (!pl.ok) continue;
+    const ks = opKeys(pl.ops);
+    if (o.keys && o.keys.length && !o.keys.some(k => ks.has(k))) continue;
+    if (o.allow && [...ks].some(k => !o.allow.has(k))) continue;
+    return { a, rows: [{ op, n: b }] };
+  }
+  return { a: 2, rows: [{ op: '+', n: 2 }] };
+}
+function genChain(o) {
+  const top = 10 ** o.rods - 1;
+  for (let t = 0; t < 900; t++) {
+    const a = rand(o.aMin ?? 1, Math.min(top, o.aMax ?? (o.bMax ?? 9))); let cur = a; const rows = [], seen = new Set(); let fail = false;
+    for (let r = 1; r < o.len && !fail; r++) {
+      let found = null;
+      for (let k = 0; k < 250 && !found; k++) {
+        const op = o.minus === false ? '+' : (Math.random() < 0.45 ? '-' : '+'), n = rand(o.bMin ?? 1, o.bMax ?? 9);
+        if (op === '-' && n > cur) continue; if (op === '+' && cur + n > top) continue;
+        const pl = plan(cur, op, n, o.rods); if (!pl.ok) continue;
+        const ks = opKeys(pl.ops); if (o.allow && [...ks].some(x => !o.allow.has(x))) continue;
+        found = { op, n, ks, res: pl.result };
+      }
+      if (!found) fail = true; else { rows.push({ op: found.op, n: found.n }); found.ks.forEach(x => seen.add(x)); cur = found.res; }
+    }
+    if (fail) continue;
+    if (o.keys && o.keys.length && !o.keys.some(k => seen.has(k))) continue;
+    return { a, rows };
+  }
+  return gen(o);
+}
+
+/* ================= the runner (Moti, the tutor) ================= */
+const CANCEL = { cancel: true };
+let RUN = 0; const pend = new Set(); let cleanups = []; let KEYH = null;
+function track(fn) {
+  const id = RUN;
+  return new Promise((res, rej) => {
+    const rec = { rej }; pend.add(rec);
+    fn(v => { if (!pend.has(rec)) return; pend.delete(rec); KEYH = null; if (id === RUN) res(v); });
+  });
+}
+function abortRun() { RUN++; for (const r of pend) r.rej(CANCEL); pend.clear(); KEYH = null; cleanups.forEach(f => { try { f(); } catch (e) {} }); cleanups = []; hush(); }
+// real time always (reduce-motion only affects animations); window.__FAST is a test-only switch
+const sleep = (ms, exact) => track(res => setTimeout(res, window.__FAST && !exact ? Math.min(ms, 40) : ms));
+document.addEventListener('keydown', e => { if (KEYH && !e.altKey && !e.ctrlKey && !e.metaKey) KEYH(e); });
+
+const bubble = $('bubble'), topEl = $('top'), abHost = $('abHost'), fbEl = $('fb'), ctrlEl = $('ctrl');
+let cur = { miss: 0, ab: null, L: null };
+const DBG = {}; // test hooks: the answer the current step expects
+let lastSay = '';
+const api = {
+  tutor(html, speak = true) { bubble.innerHTML = html; lastSay = html; if (speak) say(html); },
+  fb(html, kind = 'info') { fbEl.className = 'fb ' + kind; fbEl.innerHTML = html || ''; },
+  top(x) { topEl.replaceChildren(); if (x == null) return; if (typeof x === 'string') topEl.innerHTML = x; else topEl.append(x); },
+  abacus(n, o) { const ab = new Abacus(n, o); abHost.replaceChildren(ab.el); const w = Math.round(ab.W * ab.o.scale); abHost.style.width = w + 'px'; abHost.style.minWidth = Math.round(w * 0.7) + 'px'; cur.ab = ab; return ab; },
+  noAb() { abHost.replaceChildren(); cur.ab = null; },
+  ctrl(...nodes) { ctrlEl.replaceChildren(...nodes.filter(Boolean)); },
+  reveal() { requestAnimationFrame(() => { const r = ctrlEl.getBoundingClientRect(); if (r.top > innerHeight - 60) ctrlEl.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' }); }); },
+  miss() { cur.miss++; },
+  button(label, cls = 'primary big') {
+    return track(res => { const b = h('button', { class: 'btn ' + cls, onclick: () => res(true) }, label); ctrlEl.replaceChildren(b); KEYH = e => { if (e.key === 'Enter') { e.preventDefault(); res(true); } }; });
+  },
+  buttons(list) { return track(res => { ctrlEl.replaceChildren(...list.map(x => h('button', { class: 'btn ' + (x.cls || ''), onclick: () => res(x.v) }, x.label))); api.reveal(); }); },
+  choice(opts, dis = new Set()) {
+    return track(res => { const w = h('div', { class: 'choices' }); opts.forEach((o, i) => w.append(h('button', { class: 'choice', disabled: dis.has(i), onclick: () => res(i), html: String(o) }))); ctrlEl.replaceChildren(w); api.reveal(); });
+  },
+  numpad(max = 7) {
+    return track(res => {
+      let s = ''; const disp = h('div', { class: 'np-disp', 'aria-live': 'polite' }, '?'); const keys = h('div', { class: 'np-keys' });
+      const upd = () => { disp.textContent = s || '?'; };
+      const press = k => { if (k === '⌫') s = s.slice(0, -1); else if (k === '✓') { if (s !== '') res(Number(s)); return; } else if (s.length < max) s = (s === '0' ? '' : s) + k; SFX.tick(); upd(); };
+      ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'].forEach(k => keys.append(h('button', { class: 'np-key' + (k === '✓' ? ' ok' : ''), 'aria-label': k === '⌫' ? 'Delete' : k === '✓' ? 'Enter' : k, onclick: () => press(k) }, k)));
+      ctrlEl.replaceChildren(h('div', { class: 'numpad' }, disp, keys)); api.reveal();
+      KEYH = e => { if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); else if (e.key === 'Enter') { e.preventDefault(); press('✓'); } };
+    });
+  },
+};
+$('sayBtn').addEventListener('click', () => say(lastSay, { force: true }));
+
+function confetti() {
+  if (reduce) return; const box = $('confetti'); const cols = ['#E5483B', '#2F7BD9', '#FFC23D', '#178A5C', '#6D43C0'];
+  for (let i = 0; i < 40; i++) { const c = h('i', { style: `left:${Math.random() * 100}%;background:${pick(cols)};animation-delay:${Math.random() * 0.5}s;width:${8 + Math.random() * 8}px;height:${8 + Math.random() * 8}px` }); box.append(c); setTimeout(() => c.remove(), 2400); }
+}
+function starsHtml(n, cls = '') { return `<span class="${cls}">${[1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join('')}</span>`; }
+function good(msg) { SFX.good(); api.fb('✅ ' + (msg || pick(PRAISE)), 'good'); }
+
+/* worksheet like the ones in abacus class: numbers in a column, the row being worked on is lit */
+function sheet(a, rows, o = {}) {
+  const active = o.active ?? -1;
+  const el = h('div', { class: 'sheet', 'aria-label': 'Sum' });
+  el.append(h('div', { class: 'sh-row' + (active === -1 ? ' now' : ' done') }, h('span', { class: 'sh-op' }, ''), h('span', {}, fmt(a))));
+  rows.forEach((r, i) => el.append(h('div', { class: 'sh-row' + (i === active ? ' now' : i < active ? ' done' : '') }, h('span', { class: 'sh-op' }, sgn(r.op)), h('span', {}, fmt(r.n)))));
+  el.append(h('div', { class: 'sh-line' }), h('div', { class: 'sh-row ans' }, h('span', { class: 'sh-op' }, '='), h('span', {}, o.answer ?? '?')));
+  return el;
+}
+const rodsFor = (...nums) => Math.max(1, ...nums.map(n => digitsOf(Math.abs(n))));
+function chainResult(a, rows) { return rows.reduce((s, r) => r.op === '+' ? s + r.n : s - r.n, a); }
+
+/* --- the core tutoring moves --- */
+// one guided step: the beads to move glow; wrong rod or wrong direction is refused with a reason
+function guidedStep(ab, st) {
+  return track(res => {
+    ab.hint(st);
+    ab.guard = (p, o, nw) => {
+      if (p !== st.p) { api.miss(); api.fb(`That is the ${PLACE[p]} rod. This step is on the <b>${PLACE[st.p]} rod</b>: look for the glowing beads.`, 'bad'); return false; }
+      if (!between(nw.u, st.from.u, st.to.u) || !between(nw.l, st.from.l, st.to.l)) {
+        api.miss();
+        let why = 'Not that move.';
+        if (nw.u !== o.u && st.to.u === st.from.u) why = 'Leave the heaven bead where it is for this step.';
+        else if (nw.l !== o.l && st.to.l === st.from.l) why = 'Leave the earth beads alone: this step moves only the <b>heaven bead</b>.';
+        else if (nw.l > o.l && st.to.l <= st.from.l) why = 'That pushes earth beads <b>up</b> (adding). This step needs them to go down.';
+        else if (nw.l < o.l && st.to.l >= st.from.l) why = 'That pulls earth beads <b>down</b> (taking away). This step needs them to go up.';
+        else if (Math.abs(nw.l - st.from.l) > Math.abs(st.dl)) why = `Too many! Move just ${Math.abs(st.dl)} earth bead${Math.abs(st.dl) > 1 ? 's' : ''}.`;
+        api.fb(why + ' ' + fingerChip(st), 'bad'); return false;
+      }
+      return true;
+    };
+    ab.onChange = p => {
+      const r = ab.r[p];
+      if (p === st.p && r.u === st.to.u && r.l === st.to.l) { ab.guard = null; ab.onChange = null; ab.clearHint(); api.fb(''); res(); }
+      else { ab.hint({ p: st.p, du: st.to.u - r.u, dl: st.to.l - r.l }); api.fb('Good, keep going! Next time push those beads together in one move.', 'info'); }
+    };
+  });
+}
+async function runGuided(ab, steps, intro) {
+  for (const st of steps) {
+    api.tutor((st.first ? `<span class="why">${st.why}</span>` : '') + st.text, true);
+    if (intro && st === steps[0]) api.fb(intro, 'info');
+    await guidedStep(ab, st);
+    await sleep(160);
+  }
+}
+async function animateSteps(ab, steps, o = {}) {
+  for (const st of steps) {
+    if (o.talk) api.tutor((st.first ? `<span class="why">${st.why}</span>` : '') + st.text, true);
+    ab.hint(st); await sleep(o.ms ?? 650); ab.applyStep(st); SFX.clack(); ab.clearHint(); await sleep(220);
+  }
+}
+// set a number: auto-detect when it is right (used before guided sums)
+async function autoSet(ab, a, o = {}) {
+  DBG.expect = a;
+  if (ab.get() === a) return;
+  api.tutor(o.say || `First, set <b>${fmt(a)}</b> on the abacus${digitsOf(a) > 1 ? ', starting from the left' : ''}.`);
+  await track(res => {
+    ab.guard = null;
+    ab.onChange = () => { if (ab.get() === a) { ab.onChange = null; ab.clearHint(); res(); } };
+    api.ctrl(h('button', { class: 'btn small', onclick: () => { ab.set(0); } }, '🧹 Clear'),
+      h('button', { class: 'btn small', onclick: () => { ab.targets(a); api.fb('The little numbers above each rod show what it needs.', 'info'); } }, '💡 Help me'));
+  });
+  api.ctrl(); SFX.good(); api.fb('');
+}
+// set a number and press Check (used in practice)
+async function checkSet(ab, a, rods) {
+  DBG.expect = a;
+  api.tutor(`Set <b>${fmt(a)}</b>${digitsOf(a) > 1 ? ' (start from the left)' : ''}, then press Check.`);
+  let tries = 0;
+  for (;;) {
+    const act = await api.buttons([{ label: '🧹 Clear', v: 'clear', cls: 'small' }, { label: '✓ Check', v: 'check', cls: 'go big' }]);
+    if (act === 'clear') { ab.set(0); continue; }
+    if (ab.get() === a) { record('set', tries === 0); SFX.good(); api.fb(''); return; }
+    tries++; api.miss(); SFX.bad(); api.fb(setHint(ab, a, tries), 'bad');
+    if (tries >= 2) { await sleep(900); api.fb('Watch me set it, then it is your turn.', 'info'); ab.set(0); await animateSteps(ab, plan(0, '+', a, rods).steps, { ms: 500 }); await sleep(500); ab.set(0); api.tutor(`Your turn: set <b>${fmt(a)}</b>.`); }
+  }
+}
+function setHint(ab, v, tries) {
+  const t = toRods(v, ab.n);
+  for (let p = ab.n - 1; p >= 0; p--) {
+    const got = ab.r[p].u * 5 + ab.r[p].l, want = t[p].u * 5 + t[p].l;
+    if (got !== want) return tries === 1 ? `Not yet. Look at the <b>${PLACE[p]} rod</b> again. Heaven bead = 5, each earth bead = 1.` : `The ${PLACE[p]} rod shows ${got}, but ${fmt(v)} needs <b>${want}</b> there.`;
+  }
+  return 'Check each rod again.';
+}
+// what went wrong? Moti looks at the answer and guesses the mistake, like a teacher would
+function diagnose(val, before, op, n, right, rods) {
+  if (val === before) return 'The abacus has not changed yet. Move the beads, then press Done.';
+  if ((op === '+' && val === before - n) || (op === '-' && val === before + n)) return `Oops, that went the wrong way! We need to <b>${op === '+' ? 'add' : 'take away'}</b> ${fmt(n)}.`;
+  const diff = val - right;
+  for (const t of [10, 100, 1000, 10000]) {
+    if (Math.abs(diff) === t) {
+      const rod = PLACE[digitsOf(t) - 1];
+      if (op === '+' && diff < 0) return `So close! The ${PLACE[digitsOf(t) - 2]} rod looks right, but the <b>carry 1 on the ${rod} rod</b> is missing. After a Big Friend, always add 1 to the rod on the left.`;
+      if (op === '-' && diff > 0) return `So close! You forgot to <b>take 1 from the ${rod} rod</b>. After a Big Friend, always take 1 from the rod on the left.`;
+      return `Very close: the ${rod} rod is off by 1. Check the carry on that rod.`;
+    }
+  }
+  const t = toRods(right, rods), g = toRods(val, rods);
+  for (let p = rods - 1; p >= 0; p--) {
+    const a = g[p].u * 5 + g[p].l, b = t[p].u * 5 + t[p].l;
+    if (a !== b) {
+      if (Math.abs(a - b) === 5) return `Look at the heaven bead on the <b>${PLACE[p]} rod</b>. It is worth 5: is it in the right place?`;
+      if (Math.abs(a - b) === 1) return `Nearly! The <b>${PLACE[p]} rod</b> is off by 1. Count those earth beads again.`;
+      return `Look again at the <b>${PLACE[p]} rod</b>. Ask: can I do it directly, or do I need a friend?`;
+    }
+  }
+  return 'Not quite. Try again!';
+}
+function recordOps(ops, ok) { opKeys(ops).forEach(k => record(k, ok)); }
+// add or take away one number: guided (glowing beads) or on his own (Done, with hint, diagnosis and Show me)
+async function doOp(ab, op, n, rods, o = {}) {
+  const before = ab.get(), pl = plan(before, op, n, rods), m0 = cur.miss;
+  if (o.mode === 'guided') { await runGuided(ab, pl.steps); good(`${fmt(before)} ${sgn(op)} ${fmt(n)} = <b>${fmt(pl.result)}</b>`); return { ok: cur.miss === m0, pl }; }
+  DBG.expect = pl.result;
+  api.tutor(o.say || `Now <b>${op === '+' ? 'add' : 'take away'} ${fmt(n)}</b>. Press Done when you finish.`);
+  let tries = 0, hinted = false;
+  for (;;) {
+    const act = await api.buttons([{ label: '💡 Hint', v: 'hint', cls: 'small' }, { label: '↺ Start row again', v: 'undo', cls: 'small' }, { label: '✓ Done', v: 'done', cls: 'go big' }]);
+    if (act === 'hint') {
+      hinted = true; const whys = [...new Map(pl.steps.map(s => [s.gid, s.why])).values()];
+      api.fb('💡 ' + whys.join('<br>💡 '), 'info'); say(whys.join(' Then: ')); continue;
+    }
+    if (act === 'undo') { ab.set(before); api.fb(''); continue; }
+    const val = ab.get();
+    if (val === pl.result) { good(`${fmt(before)} ${sgn(op)} ${fmt(n)} = <b>${fmt(val)}</b>. ${pick(PRAISE)}`); return { ok: tries === 0 && !hinted, pl }; }
+    tries++; api.miss(); SFX.bad();
+    const msg = diagnose(val, before, op, n, pl.result, rods); api.fb(msg, 'bad'); api.tutor(pick(['Hmm, let me look at your beads… 🔎', 'Let us find the slip together. 🔎', 'Almost! Moti spotted something. 🔎']), false); say(msg);
+    const nx = await api.buttons([{ label: '↺ Try again', v: 'retry' }, { label: '👀 Show me', v: 'show', cls: 'primary' }]);
+    ab.set(before); api.fb('');
+    if (nx === 'show') { api.fb('Let us do it together. Follow the glowing beads.', 'info'); await runGuided(ab, pl.steps); good(`${fmt(before)} ${sgn(op)} ${fmt(n)} = <b>${fmt(pl.result)}</b>`); return { ok: false, pl }; }
+    api.tutor(`Try again: <b>${op === '+' ? 'add' : 'take away'} ${fmt(n)}</b>.`);
+  }
+}
+
+/* ================= card types ================= */
+const CARDS = {};
+CARDS.teach = async c => {
+  for (let i = 0; i < c.slides.length; i++) {
+    const s = c.slides[i]; api.fb('');
+    let ab = null;
+    if (s.ab) {
+      // with a picture: Moti says the words, the stage shows the abacus (plus any formula or pairs)
+      const tmp = h('div', { html: s.html }), vis = [...tmp.querySelectorAll('.formula,.pairs,.coins')];
+      vis.forEach(v => v.remove());
+      api.top(vis.length ? h('div', { class: 'slide' }, vis) : null);
+      ab = api.abacus(s.ab.rods, { interactive: !!s.ab.play, vals: !!s.ab.vals }); ab.set(s.ab.val || 0); if (s.ab.mark) [].concat(s.ab.mark).forEach(m => ab.mark(m));
+      api.tutor(tmp.innerHTML, false); lastSay = s.say || s.html; say(lastSay);
+    } else {
+      // words only: big on the stage, Moti reads them aloud
+      api.noAb(); api.top(h('div', { class: 'slide', html: s.html }));
+      bubble.innerHTML = pick(['Read with me! 👇', 'Listen and read 👇', 'Here is the idea 👇']); lastSay = s.say || s.html; say(lastSay);
+    }
+    if (s.ab && s.ab.seq) {
+      api.ctrl();
+      for (const [val, capn] of s.ab.seq) { ab.set(val); SFX.clack(); api.fb(capn, 'info'); await Promise.race([track(r => say(capn, { onend: r })), sleep(4000)]); await sleep(P.voice && canSpeak ? 350 : 1300); }
+    }
+    await api.button(i < c.slides.length - 1 ? 'Next ▶' : (c.last || 'Got it! ▶'));
+  }
+};
+const PART = {
+  heaven: ['the heaven bead', 'The heaven bead is the one bead above the beam. It is worth 5.'],
+  earth: ['an earth bead', 'Earth beads are the four beads below the beam. Each is worth 1.'],
+  beam: ['the beam', 'The beam is the bar across the middle: the counting line.'],
+  rod: ['a rod', 'Rods are the thin sticks the beads slide on.'],
+  frame: ['the frame', 'The frame is the wooden border all around.'],
+  dot: ['the unit dot', 'The unit dot is the little white dot on the beam. It marks the ones rod.'],
+};
+CARDS.parts = async () => {
+  const ab = api.abacus(3, { interactive: false }); ab.mode = 'parts'; ab.el.classList.add('parts'); ab.set(0); api.top(null);
+  for (const part of shuffle(Object.keys(PART))) {
+    api.tutor(`Tap <b>${PART[part][0]}</b>.`); api.ctrl();
+    let tries = 0;
+    for (;;) {
+      const got = await track(res => { ab.onPart = res; });
+      if (got === part) { ab.mark(part); good(PART[part][1]); record('parts', tries === 0); await sleep(1200); ab.clearMarks(); break; }
+      tries++; api.miss(); SFX.bad(); api.fb(`That is ${PART[got][0]}. ${PART[part][1]}`, 'bad');
+    }
+  }
+};
+CARDS.fingers = async c => {
+  const ab = api.abacus(1, { vals: true, scale: 1.3 }); api.top(null);
+  for (const t of c.tasks) {
+    ab.set(t.from); const from = toRods(t.from, 1)[0], to = toRods(t.to, 1)[0];
+    const st = { p: 0, from, to, du: to.u - from.u, dl: to.l - from.l };
+    api.tutor(t.say); api.ctrl(); api.fb('');
+    const m0 = cur.miss; await guidedStep(ab, st); record('fingers', cur.miss === m0);
+    good(t.done || pick(PRAISE)); await sleep(1000);
+  }
+};
+CARDS.set = async c => {
+  for (const v of c.vals) {
+    const ab = api.abacus(c.rods, {}); ab.set(0);
+    api.top(h('div', { class: 'bignum' }, fmt(v))); api.fb('');
+    await checkSet(ab, v, c.rods); good(); await sleep(700);
+  }
+};
+CARDS.read = async c => {
+  for (const v of c.vals) {
+    const ab = api.abacus(c.rods, { interactive: false }); ab.set(v);
+    api.top(null); api.fb(''); api.tutor(c.say || 'What number does the abacus show? Type it.'); DBG.num = v;
+    let tries = 0;
+    for (;;) {
+      const n = await api.numpad();
+      if (n === v) { record('read', tries === 0); good(`Yes, it shows ${fmt(v)}!`); await sleep(900); break; }
+      tries++; api.miss(); SFX.bad();
+      if (tries === 1) api.fb(`Not ${fmt(n)}. Count each rod from the left: heaven bead = 5, each earth bead on the beam = 1.`, 'bad');
+      else { ab.showVals(true); api.fb('Here is each rod as a digit. Read them from left to right.', 'bad'); }
+    }
+  }
+};
+CARDS.choose = async c => {
+  if (c.ab) { const ab = api.abacus(c.ab.rods, { interactive: false, vals: !!c.ab.vals }); ab.set(c.ab.val); } else api.noAb();
+  api.top(c.top ? h('div', { class: 'slide', html: c.top }) : null); api.fb('');
+  api.tutor(c.q);
+  const dis = new Set(); let tries = 0; DBG.ans = c.ans;
+  for (;;) {
+    const i = await api.choice(c.opts, dis);
+    if (i === c.ans) { if (c.skill) record(c.skill, tries === 0); SFX.good(); api.fb('✅ ' + (c.explain || pick(PRAISE)), 'good'); say(c.explain || pick(PRAISE)); await api.button('Next ▶'); return; }
+    tries++; api.miss(); SFX.bad(); dis.add(i); api.fb((c.why && c.why[i]) || c.hint || 'Not that one. Have another look!', 'bad');
+  }
+};
+CARDS.demo = async c => {
+  const ab = api.abacus(c.rods, { interactive: false, vals: true }); ab.set(0);
+  api.top(sheet(c.a, c.rows)); api.fb('');
+  api.tutor(`Watch Moti do this one. 👀 First I set <b>${fmt(c.a)}</b>.`);
+  await api.button('Show me ▶');
+  api.ctrl(); await animateSteps(ab, plan(0, '+', c.a, c.rods).steps, { ms: 420 });
+  for (let i = 0; i < c.rows.length; i++) {
+    const row = c.rows[i]; api.top(sheet(c.a, c.rows, { active: i }));
+    const before = ab.get(), pl = plan(before, row.op, row.n, c.rods);
+    for (const st of pl.steps) {
+      api.tutor((st.first ? `<span class="why">${st.why}</span>` : '') + st.text); ab.hint(st);
+      await api.button('Move it ▶', 'primary'); ab.applyStep(st); ab.clearHint(); SFX.clack(); await sleep(260);
+    }
+    api.fb(`${fmt(before)} ${sgn(row.op)} ${fmt(row.n)} = <b>${fmt(pl.result)}</b>`, 'good');
+  }
+  api.top(sheet(c.a, c.rows, { active: c.rows.length, answer: fmt(ab.get()) }));
+  api.tutor(`The answer is <b>${fmt(ab.get())}</b>! ${c.recap || 'Now you try one.'}`);
+  await api.button('My turn ▶');
+};
+CARDS.guided = async c => {
+  const ab = api.abacus(c.rods, {}); ab.set(0); api.fb('');
+  api.top(sheet(c.a, c.rows));
+  if (c.guideSet) { api.fb(`First set ${fmt(c.a)}: follow the glowing beads.`, 'info'); await runGuided(ab, plan(0, '+', c.a, c.rods).steps); }
+  else await autoSet(ab, c.a);
+  for (let i = 0; i < c.rows.length; i++) {
+    const row = c.rows[i]; api.top(sheet(c.a, c.rows, { active: i })); api.ctrl();
+    const r = await doOp(ab, row.op, row.n, c.rods, { mode: 'guided' }); recordOps(r.pl.ops, r.ok);
+    await sleep(900);
+  }
+  api.top(sheet(c.a, c.rows, { active: c.rows.length, answer: fmt(ab.get()) }));
+  api.tutor(`${pick(PRAISE)} The answer is <b>${fmt(ab.get())}</b>.`);
+  await api.button('Next ▶');
+};
+CARDS.solve = async c => {
+  const ab = api.abacus(c.rods, {}); ab.set(0); api.fb('');
+  const story = c.story ? h('p', { class: 'story' }, c.story) : null;
+  const drawTop = (active, ans) => api.top(h('div', { class: 'top' }, story, sheet(c.a, c.rows, { active, answer: ans })));
+  drawTop(-1);
+  if (c.story) { api.tutor(c.story + (c.ask ? ' ' + c.ask : '')); await api.button('Let us solve ▶'); }
+  await checkSet(ab, c.a, c.rods);
+  for (let i = 0; i < c.rows.length; i++) {
+    const row = c.rows[i]; drawTop(i);
+    const r = await doOp(ab, row.op, row.n, c.rods, { mode: 'own' }); recordOps(r.pl.ops, r.ok);
+    await sleep(700);
+  }
+  drawTop(c.rows.length, fmt(ab.get()));
+  api.tutor(`${c.answer ? c.answer(ab.get()) + ' ' : ''}Answer: <b>${fmt(ab.get())}</b>. ${pick(PRAISE)}`);
+  await api.button('Next ▶');
+};
+CARDS.memory = async c => {
+  for (const v of c.vals) {
+    api.fb(''); api.top(h('div', { class: 'timer' }, h('i', { style: `transition:width ${c.ms}ms linear` })));
+    const ab = api.abacus(c.rods, { interactive: false }); ab.set(v);
+    api.tutor('Look carefully and take a photo with your mind! 📸'); api.ctrl();
+    await sleep(60); const bar = topEl.querySelector('.timer i'); if (bar) bar.style.width = '0%';
+    await sleep(c.ms);
+    const ab2 = api.abacus(c.rods, {}); ab2.set(0); api.top(null); DBG.expect = v;
+    api.tutor('Now set the same number from your memory!');
+    await api.button('✓ Check', 'go big');
+    if (ab2.get() === v) { record('anzan', true); good('Your mind camera works! 📸'); }
+    else { record('anzan', false); api.miss(); SFX.bad(); ab2.set(v); ab2.showVals(true); api.fb(`It was <b>${fmt(v)}</b>. Your mind photos get sharper every day you practise.`, 'bad'); }
+    await api.button('Next ▶');
+  }
+};
+function genFlash(o) {
+  const lo = o.digits === 1 ? 1 : 10 ** (o.digits - 1), hi = 10 ** o.digits - 1;
+  const a = [rand(lo, hi)]; let s = a[0];
+  while (a.length < o.count) { const n = rand(lo, hi); if (o.minus !== false && Math.random() < 0.4 && s - n >= 0) { a.push(-n); s -= n; } else { a.push(n); s += n; } }
+  return a;
+}
+const flashText = nums => nums.map((n, i) => i === 0 ? fmt(n) : (n < 0 ? `${MINUS} ${fmt(-n)}` : `+ ${fmt(n)}`)).join(' ');
+async function mentalAnswer(nums, label) {
+  const total = nums.reduce((s, n) => s + n, 0);
+  api.top(h('div', { class: 'bignum' }, '= ?')); api.tutor('What is the total? Type it.'); DBG.num = total;
+  const ans = await api.numpad();
+  const ok = ans === total; record('anzan', ok);
+  if (ok) good(`${flashText(nums)} = <b>${fmt(total)}</b>`); else { api.miss(); SFX.bad(); api.fb(`The numbers were ${flashText(nums)} = <b>${fmt(total)}</b>. You said ${fmt(ans)}.`, 'bad'); }
+  api.top(h('div', { class: 'bignum' }, fmt(total), h('small', {}, label || 'total')));
+  await api.button('Next ▶');
+  return ok;
+}
+CARDS.flash = async c => {
+  api.noAb(); let right = 0;
+  for (let r = 0; r < c.rounds; r++) {
+    const nums = genFlash(c); api.fb('');
+    api.top(h('div', { class: 'bignum' }, '🧠', h('small', {}, `Round ${r + 1} of ${c.rounds}`)));
+    api.tutor(`Get ready! ${nums.length} numbers will flash. Picture the beads moving on your mind abacus.`);
+    await api.button('Start ▶', 'go big'); api.ctrl();
+    for (let i = 0; i < nums.length; i++) {
+      const n = nums[i];
+      api.top(h('div', { class: 'bignum flash' }, i === 0 ? fmt(n) : (n < 0 ? MINUS + fmt(-n) : '+' + fmt(n)))); SFX.tick();
+      await sleep(c.ms); api.top(h('div', { class: 'bignum' }, ' ')); await sleep(140);
+    }
+    if (await mentalAnswer(nums)) right++;
+  }
+  if (c.best) { const k = 'flash' + c.digits; P.best[k] = Math.max(P.best[k] || 0, right); save(); }
+};
+CARDS.listen = async c => {
+  api.noAb();
+  if (!canSpeak) { api.tutor('This device cannot talk, so Moti will flash the numbers instead.'); await api.button('OK ▶'); return CARDS.flash(Object.assign({}, c, { ms: 1400 })); }
+  for (let r = 0; r < c.rounds; r++) {
+    const nums = genFlash(c); api.fb('');
+    api.top(h('div', { class: 'bignum' }, '👂', h('small', {}, `Round ${r + 1} of ${c.rounds}`)));
+    api.tutor('Listen carefully and move the beads in your mind. Ready?');
+    await api.button('Start ▶', 'go big'); api.ctrl(); await sleep(300);
+    for (let i = 0; i < nums.length; i++) {
+      const n = nums[i], txt = i === 0 ? String(n) : (n < 0 ? 'minus ' + (-n) : 'plus ' + n);
+      api.top(h('div', { class: 'bignum flash' }, '🔊'));
+      await Promise.race([track(res => say(txt, { force: true, rate: c.rate || 0.9, onend: res })), sleep(4000)]);
+      await sleep(c.gap || 450);
+    }
+    await Promise.race([track(res => say('That is', { force: true, onend: res })), sleep(2500)]);
+    await mentalAnswer(nums);
+  }
+};
+CARDS.ghost = async c => {
+  for (const pr of c.problems) {
+    const ab = api.abacus(Math.max(2, rodsFor(pr.a, chainResult(pr.a, pr.rows))), { interactive: false }); ab.el.classList.add('ghost'); ab.set(0);
+    api.top(sheet(pr.a, pr.rows)); api.fb('');
+    api.tutor('Solve it on your <b>mind abacus</b>. Move your fingers in the air as if the beads were really there!');
+    const right = chainResult(pr.a, pr.rows); let tries = 0; DBG.num = right;
+    for (;;) {
+      const n = await api.numpad();
+      if (n === right) { record('anzan', tries === 0); good(`${pick(PRAISE)} = ${fmt(right)}`); api.top(sheet(pr.a, pr.rows, { active: pr.rows.length, answer: fmt(right) })); await sleep(1100); break; }
+      tries++; api.miss(); SFX.bad();
+      if (tries === 1) { api.fb('Not quite. Picture each rod again, one row at a time.', 'bad'); continue; }
+      ab.el.classList.remove('ghost'); api.fb('Let me show the real beads.', 'info'); ab.set(pr.a); await sleep(500);
+      for (const row of pr.rows) await animateSteps(ab, plan(ab.get(), row.op, row.n, ab.n).steps, { ms: 420 });
+      api.fb(`It is <b>${fmt(right)}</b>. Close your eyes and see it again!`, 'info'); await api.button('Next ▶'); break;
+    }
+  }
+};
+CARDS.mult = async c => {
+  const { a, b } = c, da = String(a).split('').map(Number), db = String(b).split('').map(Number), rods = Math.max(2, da.length + db.length);
+  const guided = c.mode === 'guided';
+  const ab = api.abacus(rods, { vals: guided }); ab.set(0); api.fb('');
+  const pieces = []; da.forEach((x, i) => db.forEach((y, j) => pieces.push({ x, y, place: (da.length - 1 - i) + (db.length - 1 - j) })));
+  const pieceLine = pc => `${pc.x} × ${pc.y} = ${pad2(pc.x * pc.y)} → add ${fmt(pc.x * pc.y * 10 ** pc.place)}`;
+  const drawTop = (k, rev) => api.top(h('div', { class: 'top' }, h('div', { class: 'problem' }, `${fmt(a)} × ${fmt(b)}`), h('div', { class: 'pieces' }, pieces.map((pc, i) => h('div', { class: i < k ? 'done' : i === k ? 'now' : '' }, (i < k || (i === k && rev)) ? pieceLine(pc) : `${pc.x} × ${pc.y} = ?`)))));
+  drawTop(-1);
+  api.tutor(`Let us find <b>${fmt(a)} × ${fmt(b)}</b>. We multiply one digit at a time, starting from the left, and add each answer onto the abacus.`);
+  await api.button('Start ▶');
+  const m0 = cur.miss;
+  for (let k = 0; k < pieces.length; k++) {
+    const pc = pieces[k], prod = pc.x * pc.y, val = prod * 10 ** pc.place;
+    drawTop(k, false); api.fb('');
+    api.tutor(`What is <b>${pc.x} × ${pc.y}</b>?`); DBG.num = prod;
+    let tries = 0;
+    for (;;) {
+      const n = await api.numpad(3);
+      if (n === prod) { record('tables', tries === 0); break; }
+      tries++; api.miss(); SFX.bad();
+      const jumps = Array.from({ length: Math.min(pc.x - 1, 3) }, (_, i) => (i + 1) * pc.y);
+      const nudge = pc.x === 0 || pc.y === 0 ? 'Anything times 0 is 0.' : pc.x === 1 ? `1 group of ${pc.y} is just ${pc.y}.` : `Make ${pc.x} jumps of ${pc.y}: ${jumps.join(', ')}… keep going!`;
+      api.fb(tries === 1 ? `Not ${n}. ${nudge}` : `${pc.x} × ${pc.y} = ${prod}. Type ${prod}.`, 'bad');
+    }
+    drawTop(k, true);
+    if (prod === 0) { api.tutor(`${pc.x} × ${pc.y} = 0, so there is nothing to add. Zero is the easiest!`); await api.button('OK ▶'); continue; }
+    const p2 = pad2(prod);
+    api.tutor(`${pc.x} × ${pc.y} = <b>${p2}</b>. ${pc.place ? `These digits are in the ${PLACE[pc.place]} place, so it means ${fmt(val)}. ` : ''}The <b>${p2[1]}</b> goes on the ${PLACE[pc.place]} rod and the <b>${p2[0]}</b> on the ${PLACE[pc.place + 1]} rod. Add <b>${fmt(val)}</b>!`);
+    if (guided) { await api.button('OK ▶'); }
+    const r = await doOp(ab, '+', val, rods, { mode: guided ? 'guided' : 'own', say: `Add <b>${fmt(val)}</b> (${p2} on the ${PLACE[pc.place + 1]} and ${PLACE[pc.place]} rods). Press Done when you finish.` });
+    recordOps(r.pl.ops, r.ok); await sleep(800);
+  }
+  drawTop(pieces.length); record('mult', cur.miss === m0);
+  api.tutor(`${pick(PRAISE)} <b>${fmt(a)} × ${fmt(b)} = ${fmt(a * b)}</b>. ${c.story ? c.story(a * b) : ''}`);
+  await api.button('Next ▶');
+};
+CARDS.div = async c => {
+  const { a, b } = c, n = digitsOf(a), rods = n, guided = c.mode === 'guided';
+  const ab = api.abacus(rods, { vals: guided }); ab.set(0); api.fb('');
+  const q = Array(n).fill('');
+  const drawTop = () => api.top(h('div', { class: 'top' }, h('div', { class: 'problem' }, `${fmt(a)} ÷ ${b}`),
+    h('div', { class: 'qbox' }, h('span', { class: 'lab' }, 'Answer'), q.map(d => h('span', { class: 'qcell' + (d !== '' ? ' filled' : '') }, d)))));
+  drawTop();
+  if (c.story) { api.tutor(c.story); await api.button('Let us share ▶'); }
+  await autoSet(ab, a, { say: `First, set <b>${fmt(a)}</b> on the abacus. This is what we are sharing.` });
+  const m0 = cur.miss; let started = false;
+  for (let p = n - 1; p >= 0; p--) {
+    const rem = ab.get(), lead = Math.floor(rem / 10 ** p);
+    if (!started && lead < b && p > 0) { api.tutor(`${b} does not fit into ${lead}, so we look at one more rod: the ${PLACE[p - 1]} too.`); await api.button('OK ▶'); continue; }
+    started = true;
+    const qd = Math.floor(lead / b); DBG.num = qd;
+    api.tutor(`How many <b>${b}s</b> fit into <b>${lead}</b>? (Think: ${b} × ? is ${lead} or a bit less.)`);
+    let tries = 0;
+    for (;;) {
+      const ans = await api.numpad(2);
+      if (ans === qd) { record('div', tries === 0); break; }
+      tries++; api.miss(); SFX.bad();
+      if (ans * b > lead) api.fb(`Too many! ${b} × ${ans} = ${ans * b}, which is more than ${lead}.`, 'bad');
+      else api.fb(`More can fit: ${b} × ${ans + 1} = ${(ans + 1) * b}, still not more than ${lead}.`, 'bad');
+    }
+    q[n - 1 - p] = String(qd); drawTop(); api.fb('');
+    if (qd > 0) {
+      const sub = qd * b * 10 ** p;
+      api.tutor(`${b} × ${qd} = ${qd * b}${p ? ` (${PLACE[p]})` : ''}. Now take away <b>${fmt(sub)}</b> from the abacus.`);
+      if (guided) await api.button('OK ▶');
+      const r = await doOp(ab, '-', sub, rods, { mode: guided ? 'guided' : 'own', say: `Take away <b>${fmt(sub)}</b> from the abacus. Press Done when you finish.` });
+      recordOps(r.pl.ops, r.ok); await sleep(700);
+    } else { api.tutor(`0 fits, so we write <b>0</b> in the ${PLACE[p]} place and move on.`); await api.button('OK ▶'); }
+  }
+  const quot = Math.floor(a / b), rem = ab.get();
+  record('div', cur.miss === m0);
+  api.tutor(`${pick(PRAISE)} <b>${fmt(a)} ÷ ${b} = ${fmt(quot)}${rem ? ` remainder ${rem}` : ''}</b>. ${rem ? `The ${rem} left on the abacus is the remainder: too little to share again. ` : 'Nothing is left on the abacus, so there is no remainder. '}${c.after ? c.after(quot, rem) : ''}`);
+  await api.button('Next ▶');
+};
+CARDS.sprint = async c => {
+  api.fb(''); api.noAb();
+  api.top(h('div', { class: 'bignum' }, '⚡', h('small', {}, 'Speed Sprint')));
+  api.tutor('Speed Sprint! Set as many numbers as you can in one minute. Each one clears by itself when it is right. Pick a size:');
+  const d = await api.buttons([{ label: '1 digit', v: 1, cls: 'primary' }, { label: '2 digits', v: 2, cls: 'primary' }, { label: '3 digits', v: 3, cls: 'primary' }]);
+  const ab = api.abacus(Math.max(2, d), {}); ab.set(0);
+  for (const k of [3, 2, 1]) { api.top(h('div', { class: 'bignum flash' }, k)); say(String(k)); await sleep(800); }
+  let score = 0, target = 0, left = 60;
+  const lo = d === 1 ? 1 : 10 ** (d - 1), hi = 10 ** d - 1;
+  const next = () => { let t; do { t = rand(lo, hi); } while (t === target); target = t; api.top(h('div', { class: 'top' }, h('div', { class: 'timer' }, h('i', { style: `width:${left / 60 * 100}%` })), h('div', { class: 'bignum flash' }, fmt(target)), h('div', { class: 'score' }, `Score: ${score}`))); };
+  next(); api.tutor('Go go go! 🏃'); api.ctrl(h('button', { class: 'btn small', onclick: () => ab.set(0) }, '🧹 Clear'));
+  ab.onChange = () => { if (ab.get() === target) { score++; SFX.good(); setTimeout(() => { ab.set(0); next(); }, 220); } };
+  const iv = setInterval(() => { left--; const bar = topEl.querySelector('.timer i'); if (bar) bar.style.width = `${Math.max(0, left) / 60 * 100}%`; }, 1000);
+  cleanups.push(() => clearInterval(iv));
+  await sleep(60000, true); clearInterval(iv); ab.onChange = null; ab.locked = true;
+  const k = 'sprint' + d, best = P.best[k] || 0; if (score > best) P.best[k] = score; save();
+  api.top(h('div', { class: 'bignum' }, score, h('small', {}, 'numbers in 1 minute')));
+  SFX.win(); confetti();
+  api.tutor(score > best ? `New record: <b>${score}</b>! 🏆 ${best ? `Your old best was ${best}.` : ''}` : `You set <b>${score}</b> numbers. Your best is ${best}. Keep practising!`);
+  await api.button('Done ▶');
+};
+CARDS.summary = async c => {
+  api.noAb(); api.fb('');
+  const keys = [...new Set(c.focus)];
+  const chips = keys.map(k => { const m = mastery(k); const cls = !m ? '' : m.pct >= 0.85 ? 'g' : m.pct >= 0.6 ? 'a' : 'r'; return h('span', { class: 'chip ' + cls }, `${skillName(k)} ${m ? Math.round(m.pct * 100) + '%' : ''}`); });
+  api.top(h('div', { class: 'top' }, h('h3', {}, 'Today you practised'), h('div', { class: 'chips' }, chips)));
+  const scored = keys.map(k => ({ k, m: mastery(k) })).filter(x => x.m).sort((x, y) => x.m.pct - y.m.pct);
+  const weak = scored[0], strong = scored[scored.length - 1];
+  let msg = 'Great practice today!';
+  if (strong && weak && strong.k !== weak.k) msg = `You are strong at <b>${skillName(strong.k)}</b>. 💪 Tomorrow Moti will give you more <b>${skillName(weak.k)}</b>, so it becomes easy too.`;
+  else if (strong) msg = `You are getting strong at <b>${skillName(strong.k)}</b>! 💪`;
+  api.tutor(msg);
+  await api.button('Finish ▶');
+};
+CARDS.cert = async () => {
+  api.noAb(); api.fb('');
+  const total = Object.values(P.stars).reduce((s, v) => s + v, 0);
+  api.top(h('div', { class: 'cert' }, h('div', { style: 'font-size:44px' }, '🏆🐘🧮'), h('h2', {}, 'Abacus Champion'), h('p', {}, 'This is to certify that'), h('div', { class: 'nm' }, 'Ayansh'),
+    h('p', {}, 'has finished every level of the Abacus Academy: beads, small friends, big friends, mix friends, multiplying, dividing and the mind abacus.'),
+    h('p', { class: 'note' }, `${total} stars · ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} · signed, Moti the elephant`)));
+  SFX.win(); confetti();
+  api.tutor('Congratulations, Abacus Champion Ayansh! 🎉 You can print this certificate.');
+  for (;;) { const v = await api.buttons([{ label: '🖨️ Print', v: 'print' }, { label: 'Finish ▶', v: 'done', cls: 'primary big' }]); if (v === 'print') window.print(); else break; }
+};
+
+/* ================= the course ================= */
+const S = (html, ab, sayText) => ({ html, ab, say: sayText });
+const C = {
+  teach: (...slides) => ({ t: 'teach', slides }),
+  demo: (rods, p, recap) => ({ t: 'demo', rods, a: p.a, rows: p.rows, recap }),
+  guided: (rods, p, guideSet) => ({ t: 'guided', rods, a: p.a, rows: p.rows, guideSet }),
+  solve: (rods, p, extra) => Object.assign({ t: 'solve', rods, a: p.a, rows: p.rows }, extra || {}),
+  choose: (q, opts, ans, explain, extra) => Object.assign({ t: 'choose', q, opts, ans, explain }, extra || {}),
+  set: (rods, vals) => ({ t: 'set', rods, vals }),
+  read: (rods, vals) => ({ t: 'read', rods, vals }),
+};
+const P1 = (a, op, n) => ({ a, rows: [{ op, n }] });
+const pickP = (list, op) => { const q = pick(list); return P1(q[0], op, q[1]); };
+const dv = (pair, mode, extra) => Object.assign({ t: 'div', a: pair[0], b: pair[1], mode }, extra || {});
+function remPair(lo, hi) { for (;;) { const a = rand(lo, hi), b = rand(3, 9); if (a % b) return [a, b]; } }
+const KN = { S: 'Small Friend', B: 'Big Friend', M: 'Mix Friend' };
+
+function whenText(kind, op, d) {
+  const c = 10 - d;
+  if (kind === 'S') return op === '+' ? `Use it when you must add ${d}, but there are <b>not enough free earth beads</b>, and the heaven bead is still up.` : `Use it when you must take away ${d}, but there are <b>not enough earth beads on the beam</b>, and the heaven bead is down.`;
+  if (kind === 'B') return op === '+' ? `Use it when the rod would go <b>past 9</b>. Take ${c} away here, then add 1 on the rod to the left. That 1 is worth 10!` : `Use it when the rod has <b>less than ${d}</b>. Add ${c} here, then take 1 from the rod to the left. That 1 is worth 10!`;
+  return op === '+' ? `Use it when you need the big friend (${MINUS}${c} +10), but you cannot pull ${c} earth beads down because only the heaven bead is there.` : `Use it when you need the big friend (+${c} ${MINUS}10), but there is no room to push ${c} earth beads up.`;
+}
+function storyText(kind, op, d) {
+  const c = 10 - d, m = MINUS;
+  if (kind === 'S') return op === '+'
+    ? `<div class="coins">🖐️</div>Think of one hand. To add ${d}, open the <b>whole hand (+5)</b>, then fold down <b>${5 - d} finger${5 - d > 1 ? 's' : ''} (${m}${5 - d})</b>. 5 take away ${5 - d} is ${d}, so it is the same as adding ${d}!`
+    : `<div class="coins">🪙 → 🍬</div>Buying a ₹${d} toffee with a <b>₹5 coin</b>: you give the ₹5 coin (${m}5) and the shopkeeper gives you <b>₹${5 - d} change</b> (+${5 - d}). You spent ${d}!`;
+  if (kind === 'B') return op === '+'
+    ? `<div class="coins">💵 ↔ 🪙</div>Mama wants to give you ₹${d}. She gives you a <b>₹10 note</b> (+10) and you give back <b>₹${c} change</b> (${m}${c}). You got ${d} more!`
+    : `<div class="coins">💵 → ✏️</div>Buying a ₹${d} pencil with a <b>₹10 note</b>: the shopkeeper takes the ₹10 note (${m}10) and gives you <b>₹${c} change</b> (+${c}). You spent ${d}!`;
+  return op === '+'
+    ? `The big friend says: <b>+${d} = ${m}${c} +10</b>. But to take ${c} away we need a small friend: <b>${m}${c} = +${d - 5} ${m}5</b>. Put the team together: <b>+${d} = +${d - 5} ${m}5 +10</b>. Friends helping friends! 🤝`
+    : `The big friend says: <b>${m}${d} = +${c} ${m}10</b>. But to add ${c} we need a small friend: <b>+${c} = +5 ${m}${d - 5}</b>. Put the team together: <b>${m}${d} = +5 ${m}${d - 5} ${m}10</b>. Friends helping friends! 🤝`;
+}
+function formulaQuiz(kind, op, d) {
+  const right = formulaOf(kind, op, d).split(' = ')[1];
+  const flip = s => s.replace(/[+−]/g, ch => ch === '+' ? MINUS : '+');
+  const parts = right.split(' '); const w2 = [flip(parts[0]), ...parts.slice(1)].join(' ');
+  const opts = shuffle([...new Set([right, flip(right), w2])]);
+  return C.choose(`Quick check: <b>${sgn(op)}${d}</b> with a ${KN[kind]} is…`, opts, opts.indexOf(right), `Yes! ${formulaOf(kind, op, d)}`, { skill: 'friends' });
+}
+function friendLesson(kind, op, ds) {
+  const keys = ds.map(d => kind + op + d), rods = kind === 'S' ? 1 : 2;
+  return {
+    id: `${kind}${op === '+' ? 'p' : 'm'}${ds.join('')}`, icon: { S: '🤝', B: '🫂', M: '🎭' }[kind],
+    title: `${KN[kind]} ${ds.map(d => sgn(op) + d).join(' ')}`, skills: keys,
+    cards: L => {
+      const cards = [], allow = L.allow;
+      for (const d of ds) {
+        const ex = gen({ rods, op, keys: [kind + op + d], allow });
+        cards.push(C.teach(
+          S(`<div class="formula">${formulaOf(kind, op, d)}</div><p>${whenText(kind, op, d)}</p><p>The abacus shows <b>${fmt(ex.a)}</b>. Soon we will do <b>${fmt(ex.a)} ${sgn(op)} ${d}</b> with this rule.</p>`, { rods, val: ex.a, vals: true },
+            `${KN[kind]} rule: ${formulaOf(kind, op, d)}. ${whenText(kind, op, d)} The abacus shows ${ex.a}. Soon we will do ${ex.a} ${sgn(op)} ${d} with this rule.`),
+          S(`<p>${storyText(kind, op, d)}</p>`)
+        ));
+        cards.push(formulaQuiz(kind, op, d));
+        cards.push(C.demo(rods, ex, `Remember: ${formulaOf(kind, op, d)}.`));
+      }
+      for (let i = 0; i < 2; i++) cards.push(C.guided(rods, gen({ rods, op, keys: [keys[i % keys.length]], allow })));
+      for (let i = 0; i < 3; i++) cards.push(C.solve(rods, gen({ rods, op, keys: [keys[i % keys.length]], allow })));
+      if (kind !== 'S') cards.push(C.solve(3, gen({ rods: 3, op, keys, allow, aMin: 10, bMin: 10, bMax: 99 })));
+      else cards.push(C.solve(2, gen({ rods: 2, op, keys, allow, aMin: 10, bMin: 10, bMax: 99 })));
+      return cards;
+    },
+  };
+}
+function friendsQuiz(total, ds, label) {
+  return ds.map(d => {
+    const right = total - d;
+    const pool = shuffle([...Array(total === 5 ? 4 : 9).keys()].map(x => x + 1).filter(x => x !== right)).slice(0, 3);
+    const opts = shuffle([right, ...pool]).sort((x, y) => x - y);
+    return C.choose(`What is the ${label} of <b>${d}</b>?`, opts.map(String), opts.indexOf(right), `${d} + ${right} = ${total}. They are ${label}s!`, { skill: 'friends' });
+  });
+}
+function finderQ(rule) {
+  for (let t = 0; t < 5000; t++) {
+    const op = Math.random() < 0.5 ? '+' : '-', d = rand(1, 9), v = rand(0, 9), a = 10 + v;
+    const pl = plan(a, op, d, 2); if (!pl.ok || pl.ops[0].rule !== rule) continue;
+    return C.choose(`The ones rod shows <b>${v}</b>. We must <b>${op === '+' ? 'add' : 'take away'} ${d}</b>. Which way?`,
+      ['Direct', 'Small Friend', 'Big Friend', 'Mix Friend'], ['D', 'S', 'B', 'M'].indexOf(rule), pl.steps[0].why.replace(/<[^>]+>/g, ''),
+      { ab: { rods: 2, val: a, vals: true }, skill: 'finder', hint: 'Ask in order: 1. Enough beads? (Direct)  2. Does it stay inside 0 to 9? (Small)  3. Can I move the big friend directly? (Big)  4. If not: Mix!' });
+  }
+  return C.choose('Which friend makes 10 with 3?', ['7', '2', '5'], 0, '3 + 7 = 10');
+}
+const STORIES = [
+  { op: '+', t: (a, b) => `Ayansh has ₹${a} in his piggy bank. Dadi gives him ₹${b} on his birthday.`, ask: 'How much money does he have now?', ans: x => `Ayansh now has ₹${fmt(x)}.` },
+  { op: '+', t: (a, b) => `India scored ${a} runs in the first innings and ${b} runs in the second innings.`, ask: 'How many runs in all?', ans: x => `India scored ${fmt(x)} runs.` },
+  { op: '+', t: (a, b) => `The school bus carried ${a} children in the morning and ${b} children in the afternoon.`, ask: 'How many children in all?', ans: x => `${fmt(x)} children rode the bus.` },
+  { op: '-', t: (a, b) => `A fruit shop had ${a} mangoes. It sold ${b} mangoes.`, ask: 'How many mangoes are left?', ans: x => `${fmt(x)} mangoes are left.` },
+  { op: '-', t: (a, b) => `A story book has ${a} pages. Ayansh has read ${b} pages.`, ask: 'How many pages are left to read?', ans: x => `${fmt(x)} pages are left.` },
+  { op: '-', t: (a, b) => `Papa had ₹${a}. He paid ₹${b} for vegetables.`, ask: 'How much money is left?', ans: x => `Papa has ₹${fmt(x)} left.` },
+];
+function storyCard(allow) {
+  const st = pick(STORIES), p = gen({ rods: 3, op: st.op, allow, aMin: 30, aMax: 600, bMin: 12, bMax: 99 });
+  return C.solve(3, p, { story: st.t(p.a, p.rows[0].n), ask: st.ask, answer: st.ans });
+}
+const fingerTasks = [
+  { from: 0, to: 1, say: '👍 <b>Thumb</b>: push 1 earth bead <b>up</b> to the beam.' },
+  { from: 1, to: 3, say: '👍 <b>Thumb</b>: push 2 more earth beads up, <b>together in one push</b>.', done: 'One push for both beads. That is how fast abacus kids move!' },
+  { from: 3, to: 0, say: '☝️ <b>Index finger</b>: pull all 3 earth beads <b>down</b>.' },
+  { from: 0, to: 5, say: '☝️ <b>Index finger</b>: bring the heaven bead <b>down</b> to the beam.' },
+  { from: 5, to: 0, say: '☝️ <b>Index finger</b>: push the heaven bead back <b>up</b>.' },
+  { from: 0, to: 7, say: '🤏 <b>Pinch!</b> Heaven bead down with the index finger AND 2 earth beads up with the thumb, at the same time. That makes 7.', done: 'A perfect pinch! 5 + 2 = 7.' },
+  { from: 7, to: 0, say: '☝️ <b>Index finger</b>: lift the heaven bead up and pull the 2 earth beads down. Back to zero!' },
+  { from: 0, to: 9, say: '🤏 <b>Pinch</b> for 9: heaven bead down and all 4 earth beads up.' },
+  { from: 9, to: 4, say: '☝️ <b>Index finger</b>: lift only the heaven bead. What is left?', done: '9 take away 5 leaves 4!' },
+];
+
+const LEVELS = [
+  { id: 'L1', name: 'Meet the Abacus', emoji: '🧮', color: '#FDE0DD', blurb: 'Parts, magic fingers and the numbers 0 to 9', badge: '🧮', lessons: [
+    { id: 'meet', icon: '👋', title: 'Hello, Abacus!', skills: [], cards: () => [
+      C.teach(
+        S('This is an <b>abacus</b>! People have counted with it for more than 2,000 years, long before calculators. Our kind, with 1 bead on top and 4 below, comes from Japan. It is called a <b>soroban</b>.', { rods: 3, val: 0 }),
+        S('The wooden border is the <b>frame</b>. It holds everything together, like a photo frame.', { rods: 3, val: 0, mark: 'frame' }),
+        S('The bar across the middle is the <b>beam</b>. It is the counting line. <b>A bead counts only when it touches the beam</b>, like a light that is ON only when you press the switch.', { rods: 3, val: 0, mark: 'beam' }),
+        S('The thin sticks are <b>rods</b>. Each rod is a little house for one digit.', { rods: 3, val: 0, mark: 'rod' }),
+        S('The one bead above the beam is the <b>heaven bead</b>. It is worth <b>5</b>, like a ₹5 coin. 🪙', { rods: 3, val: 0, mark: 'heaven' }),
+        S('The four beads below the beam are <b>earth beads</b>. Each one is worth <b>1</b>, like a ₹1 coin.', { rods: 3, val: 0, mark: 'earth' }),
+        S('The little white dot on the beam is the <b>unit dot</b>. It marks the <b>ones rod</b>, where the ones live. Big abacuses have a dot on every third rod.', { rods: 3, val: 0, mark: 'dot' }),
+        S('Look at the ones rod: the heaven bead (5) and two earth beads (1 + 1) touch the beam. 5 + 1 + 1 = <b>7</b>. The beads far from the beam do not count.', { rods: 3, val: 7, vals: true }),
+      ),
+      { t: 'parts' },
+      C.choose('Which bead is worth <b>5</b>?', ['Heaven bead', 'Earth bead', 'Any bead'], 0, 'The heaven bead, above the beam, is worth 5.'),
+      C.choose('When does a bead count?', ['When it touches the beam', 'When it is far from the beam', 'Always'], 0, 'Only beads touching the beam count!'),
+      C.choose('An empty abacus (no beads touching the beam) shows…', ['0', '5', '9'], 0, 'No beads on the beam means zero. Every sum starts from a clear abacus.'),
+    ] },
+    { id: 'fingers', icon: '✌️', title: 'Magic Fingers', skills: [], cards: () => [
+      C.teach(
+        S('<b>Sit like a champion</b>: back straight, abacus flat on the table, close to you. Your <b>left hand holds the left side</b> of the frame so it does not slide.'),
+        S('Only <b>two fingers</b> of your right hand do the work: the <b>thumb</b> 👍 and the <b>index finger</b> ☝️ (the pointing finger). The other fingers rest, softly curled.'),
+        S('<b>Rule 1</b>: the <b>thumb</b> pushes earth beads <b>UP</b>.<br><b>Rule 2</b>: the <b>index finger</b> pulls earth beads <b>DOWN</b>.<br><b>Rule 3</b>: the <b>index finger</b> moves the heaven bead, <b>down and up</b>.', { rods: 1, val: 0, mark: ['earth', 'heaven'] }),
+        S('<b>Move beads together</b>: if you need 3 beads, push all 3 in one move, like flicking marbles, not one at a time. Light, quick touches!'),
+        S('<b>Pinch</b> 🤏: for 6, 7, 8 and 9, the index brings the heaven bead down while the thumb pushes earth beads up, both at once.', { rods: 1, val: 8, vals: true }),
+        S('<b>Clearing</b> 🧹: before every new sum, make the abacus 0. Tilt it towards you so the earth beads slide down, lay it flat, then run your index finger along the top of the beam to push the heaven beads up. In this app, tap the Clear button.'),
+      ),
+      { t: 'fingers', tasks: fingerTasks },
+      C.choose('Which finger pushes earth beads <b>UP</b>?', ['👍 Thumb', '☝️ Index finger', 'Little finger'], 0, 'The thumb pushes earth beads up.'),
+      C.choose('Which finger moves the <b>heaven bead</b>?', ['☝️ Index finger', '👍 Thumb', 'Middle finger'], 0, 'The index finger moves the heaven bead, down and up.'),
+      C.choose('You need 3 earth beads up. How should you move them?', ['All 3 in one push', 'One at a time', 'With the palm'], 0, 'One quick push for all 3. Fast and neat!'),
+    ] },
+    { id: 'n04', icon: '☝️', title: 'Numbers 0 to 4', skills: ['read', 'set'], cards: () => [
+      C.teach(
+        S('<b>Zero</b> is easy: no beads touch the beam. An empty rod means 0.', { rods: 1, val: 0, vals: true }),
+        S('Earth beads count like fingers. Watch: one earth bead up is 1, two is 2…', { rods: 1, val: 0, vals: true, seq: [[1, 'One earth bead: 1'], [2, 'Two earth beads: 2'], [3, 'Three earth beads: 3'], [4, 'Four earth beads: 4']] }),
+      ),
+      C.set(1, [2, 4, 1, 3]),
+      C.read(1, [3, 0, 4, 1]),
+    ] },
+    { id: 'n59', icon: '🪙', title: 'Numbers 5 to 9', skills: ['read', 'set'], cards: () => [
+      C.teach(
+        S('<b>5</b> is just the heaven bead. It is like one ₹5 coin instead of five ₹1 coins. 🪙', { rods: 1, val: 5, vals: true }),
+        S('After 5, earth beads add on: ₹5 coin + ₹1 coins.', { rods: 1, val: 5, vals: true, seq: [[6, '5 and 1 make 6'], [7, '5 and 2 make 7'], [8, '5 and 3 make 8'], [9, '5 and 4 make 9']] }),
+        S('<b>9</b> is the biggest number one rod can show: the heaven bead and all four earth beads. For 10 we need the next rod. You will see that in Level 2!', { rods: 1, val: 9, vals: true }),
+      ),
+      C.set(1, [5, 7, 9, 6, 8]),
+      C.read(1, [8, 6, 9, 5, 7]),
+    ] },
+    { id: 'rod1', icon: '🏅', title: 'One-Rod Champion', skills: ['read', 'set'], cards: () => [
+      C.read(1, randVals(4, 0, 9)),
+      C.set(1, randVals(4, 0, 9)),
+      C.choose('How do you show <b>6</b>?', ['Heaven bead + 1 earth bead', '6 earth beads', 'Heaven bead + 6 earth beads'], 0, '5 + 1 = 6. There are only 4 earth beads, so 6 needs the heaven bead.'),
+    ] },
+  ] },
+  { id: 'L2', name: 'Big Numbers', emoji: '🏠', color: '#DDEBFB', blurb: 'Rod houses: ones, tens, hundreds, thousands', badge: '🏠', lessons: [
+    { id: 'place', icon: '🏘️', title: 'Rod Houses', skills: ['read'], cards: () => [
+      C.teach(
+        S('Each rod is a <b>house</b>. The rod with the dot is the <b>Ones</b> house. Next door on the left is the <b>Tens</b> house, then the <b>Hundreds</b> house.', { rods: 3, val: 0, mark: 'dot' }),
+        S('Think of money: <b>₹1 coins</b> live on the ones rod, <b>₹10 notes</b> on the tens rod, <b>₹100 notes</b> on the hundreds rod. One earth bead on the tens rod is like a ₹10 note!', { rods: 3, val: 10, vals: true }),
+        S('The same bead is worth more when it lives further left.', { rods: 3, val: 0, vals: true, seq: [[3, '3 on the ones rod is 3'], [30, '3 on the tens rod is 30'], [300, '3 on the hundreds rod is 300']] }),
+        S('10 ones make 1 ten. That is why a rod only needs to go up to 9: at 10 we move one step left. Like a car meter: 9 → 10.'),
+      ),
+      C.read(3, shuffle([30, 500, 7, 200, 60])),
+      C.choose('On the <b>tens rod</b>, the heaven bead is worth…', ['50', '5', '10'], 0, 'Heaven = 5, and on the tens rod that means 5 tens = 50.'),
+      C.choose('On the <b>hundreds rod</b>, one earth bead is worth…', ['100', '1', '10'], 0, 'One hundred, like a ₹100 note.'),
+    ] },
+    { id: 'two', icon: '🔢', title: 'Two-Digit Numbers', skills: ['read', 'set'], cards: () => [
+      C.teach(
+        S('Set big numbers from <b>LEFT to RIGHT</b>, the same way you read them. 47: first <b>4 on the tens rod</b>, then <b>7 on the ones rod</b>.', { rods: 2, val: 47, vals: true }),
+        S('Abacus champions always work from the left. Your fingers move in the same order as your words: "forty… seven".'),
+      ),
+      C.set(2, [47, ...randVals(4, 11, 99)]),
+      C.read(2, randVals(4, 11, 99)),
+    ] },
+    { id: 'three', icon: '🦸', title: 'Hundreds & Zero Heroes', skills: ['read', 'set'], cards: () => [
+      C.teach(
+        S('Three rods: hundreds, tens, ones. <b>256</b> is 2 hundreds, 5 tens, 6 ones.', { rods: 3, val: 256, vals: true }),
+        S('<b>Zero is a hero</b>: it holds a place! In <b>305</b> the tens rod stays EMPTY. If you skip it, 305 turns into 35. Big mistake!', { rods: 3, val: 305, vals: true }),
+      ),
+      C.set(3, shuffle([305, 470, rand(111, 999), 906, 999])),
+      C.read(3, shuffle([250, 708, rand(111, 999), 600])),
+    ] },
+    { id: 'four', icon: '🚲', title: 'Thousands', skills: ['read', 'set'], cards: () => [
+      C.teach(
+        S('Four rods: <b>thousands</b>, hundreds, tens, ones. A new bicycle might cost <b>₹4,520</b>: 4 thousands, 5 hundreds, 2 tens, 0 ones.', { rods: 4, val: 4520, vals: true }),
+        S('In India we say the next places are <b>ten-thousands</b> and then <b>lakhs</b>. A real soroban has 13 or more rods, enough for crores!'),
+      ),
+      C.set(4, shuffle([1234, 4520, 3006, rand(1001, 9999)])),
+      C.read(4, shuffle([2468, 5005, rand(1001, 9999)])),
+    ] },
+  ] },
+  { id: 'L3', name: 'Direct Add & Take Away', emoji: '➕', color: '#D6F3E6', blurb: 'When there are enough beads, just move them', badge: '➕', lessons: [
+    { id: 'dadd', icon: '👍', title: 'Just Push! (adding)', skills: ['D+'], cards: L => [
+      C.teach(
+        S('Adding means <b>moving beads to the beam</b>. First ask: <b>are there enough free beads?</b> If yes, just push them. That is called <b>direct</b>.'),
+        S('<b>2 + 2</b>: two earth beads are up, two more are free. Thumb pushes 2 up → <b>4</b>.', { rods: 1, val: 2, vals: true }),
+        S('<b>1 + 5</b>: the heaven bead is free. Index brings it down → <b>6</b>. <b>3 + 6</b>? 6 is heaven + 1: there is 1 free earth bead, so pinch → 9.', { rods: 1, val: 1, vals: true }),
+      ),
+      C.demo(1, P1(2, '+', 2)),
+      C.guided(1, gen({ rods: 1, op: '+', keys: ['D+'], allow: L.allow }), true),
+      C.guided(1, gen({ rods: 1, op: '+', keys: ['D+'], allow: L.allow, bMin: 5 })),
+      ...[0, 1, 2].map(() => C.solve(1, gen({ rods: 1, op: '+', keys: ['D+'], allow: L.allow }))),
+    ] },
+    { id: 'dsub', icon: '☝️', title: 'Just Pull! (taking away)', skills: ['D-'], cards: L => [
+      C.teach(
+        S('Taking away means <b>moving beads away from the beam</b>. Ask: <b>are those beads on the beam?</b> If yes, move them away directly.'),
+        S('<b>4 − 3</b>: index pulls 3 earth beads down → <b>1</b>.', { rods: 1, val: 4, vals: true }),
+        S('<b>8 − 6</b>: 6 is heaven + 1. Index lifts the heaven bead up and pulls 1 earth bead down → <b>2</b>.', { rods: 1, val: 8, vals: true }),
+      ),
+      C.demo(1, P1(9, '-', 7)),
+      C.guided(1, gen({ rods: 1, op: '-', keys: ['D-'], allow: L.allow })),
+      C.guided(1, gen({ rods: 1, op: '-', keys: ['D-'], allow: L.allow, bMin: 5 })),
+      ...[0, 1, 2].map(() => C.solve(1, gen({ rods: 1, op: '-', keys: ['D-'], allow: L.allow }))),
+    ] },
+    { id: 'lr', icon: '⬅️', title: 'Left to Right', skills: ['D+', 'D-'], cards: L => [
+      C.teach(
+        S('On an abacus we always work from the <b>LEFT</b> (the biggest place) to the right. <b>32 + 51</b>: tens first, 3 + 5 = 8 (index brings the heaven bead down). Then ones, 2 + 1 = 3. Answer <b>83</b>.', { rods: 2, val: 32, vals: true }),
+        S('Why left first? We say numbers from the left ("thirty… two"), so hands and words move together. That is how abacus kids become super fast. (On paper we start from the right. On the abacus, from the left!)'),
+      ),
+      C.demo(2, P1(32, '+', 51)),
+      C.guided(2, gen({ rods: 2, op: '+', keys: ['D+'], allow: L.allow, aMin: 10, bMin: 10, bMax: 99 })),
+      C.guided(2, gen({ rods: 2, op: '-', keys: ['D-'], allow: L.allow, aMin: 10, bMin: 10, bMax: 99 })),
+      ...[0, 1, 2].map(() => C.solve(2, gen({ rods: 2, op: '±', allow: L.allow, aMin: 10, bMin: 10, bMax: 99 }))),
+    ] },
+    { id: 'chain1', icon: '🛒', title: 'Shopping List Sums', skills: ['D+', 'D-'], cards: L => [
+      C.teach(
+        S('A <b>chain sum</b> has many rows, like a shopping list: 12, then + 5, then − 3. Do <b>one row at a time</b>, and never clear in the middle! The abacus keeps the running total for you.'),
+        S('In abacus class these columns are called "sums". Champions do 10 rows in seconds. We start with 3 rows.'),
+      ),
+      ...[0, 1, 2].map(i => C.solve(2, genChain({ rods: 2, len: 3 + (i > 1 ? 1 : 0), allow: L.allow, bMax: i ? 30 : 9 }))),
+    ] },
+  ] },
+  { id: 'L4', name: 'Small Friends', emoji: '🤝', color: '#FFF1C9', blurb: 'Pairs that make 5: 1 & 4, 2 & 3', badge: '🤝', lessons: [
+    { id: 'sfmeet', icon: '🖐️', title: 'Meet the Small Friends', skills: ['friends'], cards: () => [
+      C.teach(
+        S('Hold up one hand: 5 fingers! <b>Small friends</b> are two numbers that make <b>5</b> together.<div class="pairs"><span>1 + 4</span><span>2 + 3</span></div>'),
+        S('So the small friend of 1 is 4, of 4 is 1, of 2 is 3, and of 3 is 2. Hold up 1 finger: the folded fingers are its friend, 4!'),
+        S('Why do we need them? This rod shows <b>3</b>. To add 4 we need four free earth beads, but only <b>1</b> is free! The heaven bead (5) will help, and the small friend fixes the extra. Coming up next!', { rods: 1, val: 3, vals: true }),
+      ),
+      ...friendsQuiz(5, shuffle([1, 2, 3, 4]), 'small friend'),
+    ] },
+    friendLesson('S', '+', [4, 3]),
+    friendLesson('S', '+', [2, 1]),
+    friendLesson('S', '-', [4, 3]),
+    friendLesson('S', '-', [2, 1]),
+    { id: 'sfparty', icon: '🎉', title: 'Small Friends Party', skills: [], cards: L => [
+      C.teach(S('Now all four small friends are mixed up! For each row ask: <b>Enough beads? Move them directly. Not enough? Call the small friend.</b>')),
+      ...[0, 1, 2].map(() => C.solve(1, genChain({ rods: 1, len: 4, allow: L.allow, keys: ['S+1', 'S+2', 'S+3', 'S+4', 'S-1', 'S-2', 'S-3', 'S-4'] }))),
+      ...[0, 1].map(() => C.solve(2, gen({ rods: 2, op: '±', allow: L.allow, keys: ['S+1', 'S+2', 'S+3', 'S+4', 'S-1', 'S-2', 'S-3', 'S-4'], aMin: 10, bMin: 10, bMax: 99 }))),
+    ] },
+  ] },
+  { id: 'L5', name: 'Big Friends', emoji: '🫂', color: '#EDE5FA', blurb: 'Pairs that make 10, carrying and borrowing', badge: '🫂', lessons: [
+    { id: 'bfmeet', icon: '🙌', title: 'Meet the Big Friends', skills: ['friends'], cards: () => [
+      C.teach(
+        S('Hold up both hands: 10 fingers! <b>Big friends</b> make <b>10</b> together.<div class="pairs"><span>1 + 9</span><span>2 + 8</span><span>3 + 7</span><span>4 + 6</span><span>5 + 5</span></div>'),
+        S('One rod can only hold up to <b>9</b>. When a sum goes past 9, we <b>carry 1 to the rod on the left</b> (that 1 is worth 10!) and <b>take away the big friend</b> here.', { rods: 2, val: 9, vals: true }),
+        S('It is like money: ten ₹1 coins are too many to carry, so you swap them for one <b>₹10 note</b>. 🪙🪙🪙… → 💵'),
+      ),
+      ...friendsQuiz(10, shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5), 'big friend'),
+    ] },
+    friendLesson('B', '+', [9, 8]),
+    friendLesson('B', '+', [7, 6]),
+    friendLesson('B', '+', [5, 4]),
+    friendLesson('B', '+', [3, 2, 1]),
+    friendLesson('B', '-', [9, 8]),
+    friendLesson('B', '-', [7, 6]),
+    friendLesson('B', '-', [5, 4]),
+    friendLesson('B', '-', [3, 2, 1]),
+    { id: 'carry', icon: '🚂', title: 'Carry Train', skills: [], cards: () => [
+      C.teach(
+        S('Sometimes the next rod is <b>already 9</b>. Then the carry rolls on to the next rod too, like the meter in Papa\'s car going from 0999 to <b>1000</b>. 🚗', { rods: 4, val: 999, vals: true }),
+        S('Borrowing can roll on too: <b>100 − 1</b>. The ones rod borrows from tens, but tens is 0, so tens borrows from hundreds. Answer: 99.', { rods: 3, val: 100, vals: true }),
+      ),
+      C.demo(3, P1(99, '+', 1)),
+      C.guided(3, P1(pick([96, 97, 98]), '+', pick([4, 5]))),
+      C.demo(3, P1(100, '-', 1)),
+      C.guided(3, P1(pick([200, 300, 400]), '-', pick([3, 4, 5]))),
+      C.solve(3, pickP([[195, 5], [399, 3], [296, 4], [497, 8], [298, 7]], '+')),
+      C.solve(3, P1(pick([105, 301, 501]), '-', pick([7, 8, 9]))),
+      C.solve(4, P1(999, '+', 1)),
+    ] },
+    { id: 'bfparty', icon: '🎊', title: 'Big Friends Party', skills: [], cards: L => [
+      C.teach(S('Now small friends and big friends are both at the party! For each rod ask: <b>Enough beads? → Direct. Stays between 0 and 9? → Small friend. Goes past 9 or below 0? → Big friend.</b>')),
+      ...[0, 1, 2].map(() => C.solve(2, genChain({ rods: 2, len: 4, allow: L.allow, keys: B_ALL }))),
+      ...[0, 1].map(() => C.solve(3, gen({ rods: 3, op: '±', allow: L.allow, keys: B_ALL, aMin: 20, bMin: 10, bMax: 99 }))),
+    ] },
+  ] },
+  { id: 'L6', name: 'Mix Friends', emoji: '🎭', color: '#FFE3D0', blurb: 'When the big friend needs a small friend', badge: '🎭', lessons: [
+    friendLesson('M', '+', [6, 7]),
+    friendLesson('M', '+', [8, 9]),
+    friendLesson('M', '-', [6, 7]),
+    friendLesson('M', '-', [8, 9]),
+    { id: 'finder', icon: '🔎', title: 'Friend Finder', skills: ['finder'], cards: () => [
+      C.teach(S('<b>Moti\'s 4 questions</b> for every rod:<ul><li>1️⃣ Are the beads there? → <b>Direct</b></li><li>2️⃣ Not enough beads, but the answer stays from 0 to 9? → <b>Small Friend</b></li><li>3️⃣ Goes past 9 (or below 0)? → <b>Big Friend</b>, and carry or borrow 1</li><li>4️⃣ Big friend, but its part cannot be done directly? → <b>Mix Friend</b></li></ul>')),
+      ...shuffle(['D', 'S', 'B', 'M', 'D', 'S', 'B', 'M']).map(finderQ),
+    ] },
+    { id: 'allparty', icon: '🥳', title: 'All Friends Party', skills: [], cards: L => [
+      C.teach(S('Every friend you know is invited. Use Moti\'s 4 questions on each rod, from the left.')),
+      ...[0, 1, 2].map(() => C.solve(2, genChain({ rods: 2, len: 4, allow: L.allow, keys: M_ALL }))),
+      ...[0, 1].map(() => C.solve(3, gen({ rods: 3, op: '±', allow: L.allow, keys: M_ALL, aMin: 20, bMin: 10, bMax: 99 }))),
+    ] },
+  ] },
+  { id: 'L7', name: 'Abacus Sums', emoji: '📝', color: '#E3F4FB', blurb: 'Bigger sums, 5-row sheets and story sums', badge: '📝', lessons: [
+    { id: 'add2', icon: '➕', title: 'Two-Digit Adding', skills: [], cards: L => [
+      C.teach(S('Two-digit adding uses everything you know. <b>Tens rod first, then ones.</b> Each rod chooses its own way: direct, small, big or mix friend.')),
+      C.demo(3, gen({ rods: 3, op: '+', allow: L.allow, keys: B_ALL.concat(M_ALL), aMin: 20, aMax: 99, bMin: 12, bMax: 99 })),
+      ...[0, 1, 2, 3].map(() => C.solve(3, gen({ rods: 3, op: '+', allow: L.allow, aMin: 15, aMax: 99, bMin: 12, bMax: 99 }))),
+    ] },
+    { id: 'sub2', icon: '➖', title: 'Two-Digit Taking Away', skills: [], cards: L => [
+      C.teach(S('Taking away also goes <b>tens first, then ones</b>. If the ones need to borrow, they take 1 from the tens rod: "friend first, neighbour next".')),
+      C.demo(2, gen({ rods: 2, op: '-', allow: L.allow, keys: B_ALL.concat(M_ALL), aMin: 40, bMin: 12, bMax: 60 })),
+      ...[0, 1, 2, 3].map(() => C.solve(2, gen({ rods: 2, op: '-', allow: L.allow, aMin: 30, bMin: 11, bMax: 89 }))),
+    ] },
+    { id: 'big3', icon: '💯', title: 'Three-Digit Sums', skills: [], cards: L => [
+      C.teach(S('Hundreds, then tens, then ones. Same friends, just more rods!')),
+      ...[0, 1, 2, 3].map(i => C.solve(4, gen({ rods: 4, op: i % 2 ? '-' : '+', allow: L.allow, aMin: 120, aMax: 1999, bMin: 101, bMax: 999 }))),
+    ] },
+    { id: 'chain5', icon: '📋', title: '5-Row Speed Sheet', skills: [], cards: L => [
+      C.teach(S('Abacus class worksheets have long columns. Here are <b>5 rows</b>. Stay calm, one row at a time, and keep your eyes on the numbers.')),
+      ...[0, 1, 2].map(i => C.solve(3, genChain({ rods: 3, len: 5, allow: L.allow, bMin: i ? 10 : 1, bMax: i ? 99 : 9, aMax: i ? 99 : 9 }))),
+    ] },
+    { id: 'story', icon: '📖', title: 'Story Sums', skills: [], cards: L => [
+      C.teach(S('Real life is full of sums: money, cricket scores, pages in a book. Read the story, find the numbers, then let the abacus do the work.')),
+      ...[0, 1, 2, 3, 4].map(() => storyCard(L.allow)),
+    ] },
+  ] },
+  { id: 'L8', name: 'Multiplication', emoji: '✖️', color: '#FDE7F3', blurb: 'Multiply digit by digit and add on the abacus', badge: '✖️', lessons: [
+    { id: 'mult1', icon: '🍬', title: 'Times on the Abacus', skills: ['mult', 'tables'], cards: () => [
+      C.teach(
+        S('Multiplying is <b>quick adding of equal groups</b>. 3 boxes with 4 laddoos each: 4 + 4 + 4 = 12, or <b>3 × 4 = 12</b>. 🍬🍬🍬🍬'),
+        S('On the abacus, every times-table answer is put as a <b>2-digit number</b>. 7 × 8 = <b>56</b>: 5 on the tens rod, 6 on the ones rod. 3 × 2 = <b>06</b>: 0 on the tens rod, 6 on the ones rod.', { rods: 2, val: 56, vals: true }),
+      ),
+      { t: 'mult', a: 7, b: 8, mode: 'guided' },
+      { t: 'mult', a: 3, b: 2, mode: 'guided' },
+      { t: 'mult', a: rand(4, 9), b: rand(4, 9), mode: 'own' },
+      { t: 'mult', a: rand(2, 9), b: rand(6, 9), mode: 'own' },
+    ] },
+    { id: 'mult21', icon: '📦', title: '2-Digit × 1-Digit', skills: ['mult', 'tables'], cards: () => [
+      C.teach(
+        S('<b>23 × 4</b>: 4 boxes with 23 laddoos each. Split 23 into <b>2 tens</b> and <b>3 ones</b>.'),
+        S('Left first! <b>2 tens × 4 = 8 tens = 80</b>: add 80. Then <b>3 × 4 = 12</b>: add 12 (that needs a friend!). 80 + 12 = <b>92</b>.', { rods: 3, val: 92, vals: true }),
+      ),
+      { t: 'mult', a: 23, b: 4, mode: 'guided' },
+      { t: 'mult', a: rand(12, 49), b: rand(2, 5), mode: 'guided' },
+      { t: 'mult', a: rand(21, 99), b: rand(2, 9), mode: 'own' },
+      { t: 'mult', a: rand(21, 99), b: rand(3, 9), mode: 'own' },
+    ] },
+    { id: 'mult31', icon: '🏭', title: '3-Digit × 1-Digit', skills: ['mult', 'tables'], cards: () => [
+      C.teach(S('<b>123 × 3</b>: hundreds first (1 × 3 = 3 → add 300), then tens (2 × 3 = 6 → add 60), then ones (3 × 3 = 9 → add 9). Answer: <b>369</b>.')),
+      { t: 'mult', a: rand(112, 299), b: rand(2, 4), mode: 'guided' },
+      { t: 'mult', a: rand(120, 999), b: rand(2, 9), mode: 'own' },
+      { t: 'mult', a: rand(120, 999), b: rand(3, 9), mode: 'own' },
+    ] },
+    { id: 'mult22', icon: '🧱', title: '2-Digit × 2-Digit', skills: ['mult', 'tables'], cards: () => [
+      C.teach(S('<b>23 × 14</b>: multiply <b>every digit by every digit</b>, left first:<ul><li>2 × 1 = 02 → hundreds (add 200)</li><li>2 × 4 = 08 → tens (add 80)</li><li>3 × 1 = 03 → tens (add 30)</li><li>3 × 4 = 12 → ones (add 12)</li></ul>200 + 80 + 30 + 12 = <b>322</b>.')),
+      { t: 'mult', a: 23, b: 14, mode: 'guided' },
+      { t: 'mult', a: rand(11, 49), b: rand(11, 29), mode: 'own' },
+      { t: 'mult', a: rand(21, 99), b: rand(11, 99), mode: 'own' },
+    ] },
+  ] },
+  { id: 'L9', name: 'Division', emoji: '➗', color: '#E6F7EA', blurb: 'Fair sharing, digit by digit, with remainders', badge: '➗', lessons: [
+    { id: 'div1', icon: '🍭', title: 'Sharing on the Abacus', skills: ['div'], cards: () => [
+      C.teach(
+        S('<b>84 sweets shared by 4 friends</b>. Put 84 on the abacus: that is the pile of sweets. 🍭', { rods: 2, val: 84, vals: true }),
+        S('Tens first: how many 4s fit into 8? <b>2</b>. Each friend gets 2 tens. Take away 4 × 2 = 8 tens (80). Ones: how many 4s fit into 4? <b>1</b>. Take away 4. The answer box shows <b>21</b>, and the abacus is empty: all shared!'),
+      ),
+      dv([84, 4], 'guided', { after: q => `Each friend gets ${q} sweets.` }),
+      dv([69, 3], 'guided'),
+      dv(pick([[96, 3], [63, 3], [88, 2], [48, 4], [66, 2]]), 'own'),
+      dv(pick([[55, 5], [84, 4], [99, 3], [77, 7]]), 'own'),
+    ] },
+    { id: 'div2', icon: '🍕', title: 'Carry-Over Sharing', skills: ['div'], cards: () => [
+      C.teach(S('<b>72 ÷ 4</b>: 4 fits into 7 <b>once</b>. Take away 40. Now the abacus shows 32: the 3 tens that were left join the ones. 4 fits into 32 <b>8 times</b>. Answer: <b>18</b>.')),
+      dv([72, 4], 'guided'),
+      dv(pick([[96, 4], [84, 6], [91, 7], [75, 5]]), 'own'),
+      dv(pick([[52, 4], [78, 6], [95, 5], [87, 3]]), 'own'),
+    ] },
+    { id: 'div3', icon: '🧁', title: 'Remainders', skills: ['div'], cards: () => [
+      C.teach(S('<b>47 cupcakes for 5 friends</b>: each gets 9 (5 × 9 = 45), and <b>2 are left over</b>. 47 ÷ 5 = 9 <b>remainder 2</b>. The remainder is what stays on the abacus at the end. It is always smaller than the number we share by.')),
+      { t: 'div', a: 47, b: 5, mode: 'guided', after: (q, r) => `Each friend gets ${q} cupcakes and ${r} are left over.` },
+      dv(remPair(20, 99), 'own'),
+      dv(remPair(20, 99), 'own'),
+    ] },
+    { id: 'div4', icon: '🏏', title: 'Big Sharing', skills: ['div'], cards: () => [
+      C.teach(S('Three digits work the same way: hundreds, tens, ones. <b>156 ÷ 4</b>: 4 does not fit into 1, so we look at 15. 4 fits into 15 three times… Keep going rod by rod!')),
+      { t: 'div', a: 156, b: 4, mode: 'guided' },
+      { t: 'div', a: rand(120, 999), b: rand(2, 9), mode: 'own' },
+    ] },
+  ] },
+  { id: 'L10', name: 'Mind Abacus', emoji: '🧠', color: '#E9E4FB', blurb: 'Anzan: see the beads in your mind', badge: '🧠', lessons: [
+    { id: 'photo', icon: '📸', title: 'Photo Memory', skills: ['anzan'], cards: () => [
+      C.teach(
+        S('Close your eyes and picture your school bag. You can "see" it without looking! Abacus champions do the same with beads. This is called <b>Anzan</b>, the mind abacus. 🧠'),
+        S('First we train your <b>mind camera</b>: look at the beads for a few seconds, then set them from memory.'),
+      ),
+      { t: 'memory', rods: 1, vals: randVals(2, 1, 9), ms: 3000 },
+      { t: 'memory', rods: 2, vals: randVals(2, 11, 99), ms: 3500 },
+      { t: 'memory', rods: 3, vals: randVals(1, 101, 999), ms: 4000 },
+    ] },
+    { id: 'ghost', icon: '👻', title: 'Ghost Abacus', skills: ['anzan'], cards: L => [
+      C.teach(S('Now the abacus is a <b>ghost</b>: you can hardly see it. Picture the beads, <b>move your thumb and index finger in the air</b>, and type the answer.')),
+      { t: 'ghost', problems: [0, 1, 2, 3, 4, 5].map(i => i < 3 ? gen({ rods: 1, op: '±', allow: L.allow }) : genChain({ rods: 2, len: 3, allow: L.allow })) },
+    ] },
+    { id: 'flash', icon: '⚡', title: 'Flash Numbers', skills: ['anzan'], cards: () => [
+      C.teach(S('<b>Flash Anzan</b>: numbers appear one by one, quickly. Add them on your mind abacus as they flash. Don\'t try to remember the numbers, just keep moving the beads in your mind!')),
+      { t: 'flash', digits: 1, count: 3, ms: 1600, rounds: 2, minus: false },
+      { t: 'flash', digits: 1, count: 5, ms: 1400, rounds: 2 },
+    ] },
+    { id: 'listen', icon: '👂', title: 'Listen & Solve', skills: ['anzan'], cards: () => [
+      C.teach(S('In abacus class, the teacher reads sums aloud: "5, plus 3, minus 2… that is?" Listen, picture the beads, and answer. 👂')),
+      { t: 'listen', digits: 1, count: 3, rounds: 2, minus: false },
+      { t: 'listen', digits: 1, count: 4, rounds: 2 },
+    ] },
+  ] },
+  { id: 'L11', name: 'Champion Test', emoji: '🏆', color: '#FFE9A8', blurb: 'One of everything, then your certificate', badge: '🏆', lessons: [
+    { id: 'final', icon: '🏆', title: 'Grand Champion Test', skills: [], cards: L => [
+      C.teach(S('This is the <b>Grand Champion Test</b>: one of everything you learned. Take your time, sit like a champion, and use Moti\'s 4 questions. You can do it! 💪')),
+      C.read(4, [rand(1001, 9999)]),
+      C.set(3, [rand(101, 999)]),
+      C.solve(2, gen({ rods: 2, op: '±', allow: L.allow, keys: S_ALL, aMin: 10, bMin: 10, bMax: 99 })),
+      C.solve(3, gen({ rods: 3, op: '±', allow: L.allow, keys: B_ALL, aMin: 20, bMin: 10, bMax: 99 })),
+      C.solve(3, gen({ rods: 3, op: '±', allow: L.allow, keys: M_ALL, aMin: 20, bMin: 10, bMax: 99 })),
+      C.solve(3, genChain({ rods: 3, len: 5, allow: L.allow, bMin: 5, bMax: 60 })),
+      { t: 'mult', a: rand(21, 99), b: rand(3, 9), mode: 'own' },
+      { t: 'div', a: rand(40, 99), b: rand(3, 7), mode: 'own' },
+      { t: 'flash', digits: 1, count: 5, ms: 1300, rounds: 1 },
+      { t: 'cert' },
+    ] },
+  ] },
+];
+const S_ALL = [1, 2, 3, 4].flatMap(d => ['S+' + d, 'S-' + d]);
+const B_ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(d => ['B+' + d, 'B-' + d]);
+const M_ALL = [6, 7, 8, 9].flatMap(d => ['M+' + d, 'M-' + d]);
+const LESSONS = [];
+{
+  const cum = new Set();
+  LEVELS.forEach((lv, li) => lv.lessons.forEach(L => { L.level = lv; L.lv = li; (L.skills || []).forEach(k => cum.add(k)); L.allow = new Set(cum); L.idx = LESSONS.length; LESSONS.push(L); }));
+}
+
+/* ================= screens ================= */
+function show(view) {
+  ['homeView', 'lessonView', 'pageView'].forEach(v => { $(v).hidden = v !== view; });
+  window.scrollTo(0, 0);
+}
+const isUnlocked = i => P.unlockAll || i === 0 || (P.stars[LESSONS[i - 1].id] || 0) > 0;
+const nextLesson = () => LESSONS.find((L, i) => isUnlocked(i) && !P.stars[L.id]) || null;
+const totalStars = () => LESSONS.reduce((s, L) => s + (P.stars[L.id] || 0), 0);
+const levelDone = lv => lv.lessons.every(L => P.stars[L.id]);
+function learnedSkills() { const s = new Set(); LESSONS.forEach(L => { if (P.stars[L.id]) (L.skills || []).forEach(k => s.add(k)); }); return s; }
+
+async function runLesson(L, o = {}) {
+  abortRun(); show('lessonView');
+  cur = { miss: 0, ab: null, L };
+  $('lEyebrow').textContent = o.eyebrow || (L.level ? `Level ${L.lv + 1} · ${L.level.name}` : 'Practice');
+  $('lTitle').textContent = `${L.icon || ''} ${L.title}`;
+  api.fb(''); api.top(null); api.noAb(); api.ctrl();
+  let cards;
+  try { cards = L.cards(L); } catch (e) { console.error(e); cards = []; }
+  const dots = $('lDots'); dots.replaceChildren(...cards.map(() => h('i')));
+  const myRun = RUN;
+  try {
+    for (let i = 0; i < cards.length; i++) {
+      [...dots.children].forEach((d, k) => { d.className = k < i ? 'done' : k === i ? 'now' : ''; });
+      api.fb(''); api.ctrl();
+      const fn = CARDS[cards[i].t]; if (fn) await fn(cards[i]);
+    }
+    [...dots.children].forEach(d => { d.className = 'done'; });
+    markToday(); save();
+    if (o.onFinish) await o.onFinish(); else await finishLesson(L);
+  } catch (e) {
+    if (e !== CANCEL) { console.error(e); if (myRun === RUN) { api.tutor('Oops! Something went wrong. Let us go back home.'); await api.button('Home ▶').catch(() => {}); goHome(); } }
+  }
+}
+async function finishLesson(L) {
+  const stars = cur.miss <= 1 ? 3 : cur.miss <= 4 ? 2 : 1;
+  const before = P.stars[L.id] || 0; P.stars[L.id] = Math.max(before, stars); save();
+  api.noAb(); api.fb('');
+  api.top(h('div', { class: 'result' }, h('div', { class: 'bigstars', html: starsHtml(stars) }), h('h3', {}, `${L.title}: done!`),
+    levelDone(L.level) && L.level.lessons[L.level.lessons.length - 1] === L ? h('p', { class: 'story' }, `${L.level.badge} You earned the "${L.level.name}" badge!`) : null));
+  SFX.win(); confetti();
+  const nxt = LESSONS[L.idx + 1];
+  api.tutor(stars === 3 ? `${pick(PRAISE)} Three stars! ⭐⭐⭐` : stars === 2 ? `Well done! Two stars. Play again any time to get three.` : `You finished it! Practice makes the beads fly. Try again for more stars.`);
+  const v = await api.buttons([{ label: '🏠 Home', v: 'home' }, { label: '↺ Again', v: 'again' }, nxt ? { label: `Next: ${nxt.title} ▶`, v: 'next', cls: 'primary big' } : null].filter(Boolean));
+  if (v === 'again') runLesson(L); else if (v === 'next' && nxt) runLesson(nxt); else goHome();
+}
+function goHome() { abortRun(); renderHome(); show('homeView'); }
+$('lBack').addEventListener('click', goHome);
+$('pBack').addEventListener('click', goHome);
+
+/* ---------- adaptive daily practice ---------- */
+function buildDaily() {
+  const learned = learnedSkills(); learned.add('D+');
+  const ops = [...learned].filter(k => /^[DSBM][+-]/.test(k));
+  const maxD = P.stars.four ? 3 : P.stars.three ? 3 : P.stars.two ? 2 : 1;
+  const scored = ops.map(k => { const m = mastery(k); return { k, s: m ? m.pct + Math.min(m.n, 12) / 60 : -1 + Math.random() * 0.2 }; }).sort((a, b) => a.s - b.s);
+  const focus = []; while (focus.length < 6 && scored.length) focus.push(scored[focus.length % Math.min(scored.length, 4)].k);
+  const cards = [
+    C.read(maxD, randVals(1, 10 ** (maxD - 1), 10 ** maxD - 1)),
+    C.set(maxD, randVals(1, 10 ** (maxD - 1), 10 ** maxD - 1)),
+    ...focus.map(k => C.solve(3, gen({ rods: 3, op: k[1] === '+' ? '+' : '-', keys: [k], allow: learned, aMin: 1, aMax: 10 ** maxD - 1, bMax: 9 }))),
+    C.solve(3, genChain({ rods: 3, len: 4, allow: learned, bMax: maxD > 1 ? 30 : 9 })),
+  ];
+  if (P.stars.flash) cards.push({ t: 'flash', digits: 1, count: 5, ms: 1300, rounds: 1 });
+  if (P.stars.mult21) cards.push({ t: 'mult', a: rand(12, 99), b: rand(2, 9), mode: 'own' });
+  cards.push({ t: 'summary', focus });
+  return { id: 'daily', icon: '🎯', title: "Moti's Daily Practice", cards: () => cards };
+}
+async function startDaily() {
+  const L = buildDaily();
+  runLesson(L, { eyebrow: 'Practice made just for you', onFinish: async () => { P.best.daily = (P.best.daily || 0) + 1; save(); SFX.win(); confetti(); goHome(); } });
+}
+function practiseSkill(k) {
+  const learned = learnedSkills(); learned.add(k); learned.add('D+'); learned.add('D-');
+  const rods = k[0] === 'S' ? 1 : 2;
+  const L = { id: 'skill', icon: '🎯', title: `Practise ${skillName(k)}`, cards: () => {
+    const kind = k[0], op = k[1], d = Number(k.slice(2));
+    const cs = [];
+    if (kind !== 'D') cs.push(C.teach(S(`<div class="formula">${formulaOf(kind, op, d)}</div><p>${whenText(kind, op, d)}</p><p>${storyText(kind, op, d)}</p>`)));
+    cs.push(C.demo(rods, gen({ rods, op, keys: [k], allow: learned })));
+    for (let i = 0; i < 4; i++) cs.push(C.solve(rods, gen({ rods, op, keys: [k], allow: learned })));
+    return cs;
+  } };
+  runLesson(L, { eyebrow: 'Friends Chart practice', onFinish: async () => { SFX.win(); renderChart(); } });
+}
+
+/* ---------- home ---------- */
+function renderHome() {
+  $('starPill').textContent = `⭐ ${totalStars()}`;
+  $('streakPill').textContent = `🔥 ${streak()}`;
+  syncVoice();
+  const hr = new Date().getHours();
+  $('helloTitle').textContent = `${hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'}, Ayansh!`;
+  const nx = nextLesson(), done = LESSONS.filter(L => P.stars[L.id]).length;
+  $('helloText').innerHTML = done === 0
+    ? "I am <b>Moti</b> 🐘, your abacus tutor. Moti means <i>pearl</i>, and abacus beads are my pearls! Let us learn the abacus step by step, from the very first bead to the mind abacus."
+    : nx ? `You have finished <b>${done}</b> of ${LESSONS.length} lessons. Next up: <b>${nx.title}</b>. Ten minutes a day makes an abacus champion!`
+      : 'You have finished the whole course! Keep your beads busy with Daily Practice, Flash Anzan and Speed Sprint.';
+  const hb = $('heroBtns'); hb.replaceChildren();
+  if (nx) hb.append(h('button', { class: 'btn primary big', onclick: () => runLesson(nx) }, done ? `▶ Continue: ${nx.title}` : '▶ Start the first lesson'));
+  if (P.stars.dadd) hb.append(h('button', { class: 'btn go big', onclick: startDaily }, "🎯 Daily practice"));
+  $('badges').replaceChildren(...LEVELS.map(lv => h('span', { class: 'badge' + (levelDone(lv) ? '' : ' off'), title: lv.name + (levelDone(lv) ? ' (done!)' : '') }, lv.badge)));
+
+  const tools = [
+    ['🧮', 'Free Play', 'Your own abacus, plus "Moti, show me" for homework sums', openFree],
+    ['⚡', 'Speed Sprint', 'Set numbers as fast as you can in 1 minute', () => runLesson({ id: 'sprint', icon: '⚡', title: 'Speed Sprint', cards: () => [{ t: 'sprint' }] }, { eyebrow: 'Toolbox', onFinish: async () => goHome() })],
+    ['🧠', 'Flash Anzan', 'Numbers flash, you add them in your mind', openFlash],
+    ['👂', 'Listen & Solve', 'Moti reads a sum aloud, you solve it in your mind', openListen],
+    ['🤝', 'Friends Chart', 'Every friend rule, and how well you know each', renderChart],
+    ['❓', 'Ask Moti', 'Answers to "why?" questions about the abacus', renderFaq],
+    ['👪', 'For grown-ups', 'How the course works, tips, settings', renderParents],
+  ];
+  $('toolGrid').replaceChildren(...tools.map(([e, t, s, fn]) => h('button', { class: 'tool', onclick: fn }, h('span', { class: 'e' }, e), h('b', {}, t), h('small', {}, s))));
+
+  const list = $('levelList'); list.replaceChildren();
+  const nxIdx = nx ? nx.idx : -1;
+  LEVELS.forEach((lv, li) => {
+    const got = lv.lessons.filter(L => P.stars[L.id]).length;
+    const open = nx ? nx.level === lv : li === 0;
+    const det = h('details', { class: 'card level', open: open || null, style: `--lc:${lv.color}` },
+      h('summary', {}, h('span', { class: 'lvicon' }, lv.emoji), h('span', { class: 'lvtext' }, h('span', { class: 'eyebrow' }, `Level ${li + 1}`), h('h3', {}, lv.name), h('small', {}, lv.blurb)), h('span', { class: 'lvprog' }, `${got}/${lv.lessons.length}`)),
+      h('div', { class: 'lessons' }, lv.lessons.map(L => {
+        const ok = isUnlocked(L.idx), st = P.stars[L.id] || 0;
+        return h('button', { class: 'lesson', disabled: !ok, onclick: () => runLesson(L), 'aria-label': `${L.title}${ok ? '' : ' (locked)'}, ${st} stars` },
+          h('span', { class: 'li' }, ok ? L.icon : '🔒'), h('span', {}, h('div', { class: 'lt' }, L.title), h('div', { class: 'ls', html: starsHtml(st) })),
+          L.idx === nxIdx ? h('span', { class: 'tag' }, 'Next!') : null);
+      })));
+    list.append(det);
+  });
+}
+function syncVoice() { const b = $('voiceBtn'); b.textContent = P.voice ? '🗣️ Voice on' : '🔇 Voice off'; b.setAttribute('aria-pressed', P.voice ? 'true' : 'false'); }
+$('voiceBtn').addEventListener('click', () => { P.voice = !P.voice; save(); syncVoice(); if (!P.voice) hush(); else say('Voice is on. Hello Ayansh!'); });
+
+/* ---------- pages ---------- */
+function openPage(eyebrow, title) { abortRun(); $('pEyebrow').textContent = eyebrow; $('pTitle').textContent = title; const b = $('pageBody'); b.replaceChildren(); show('pageView'); return b; }
+function seg(options, value, onPick) {
+  const w = h('div', { class: 'seg', role: 'group' });
+  const draw = v => [...w.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(v) ? 'true' : 'false'));
+  options.forEach(([v, label]) => w.append(h('button', { 'data-v': String(v), onclick: () => { draw(v); onPick(v); } }, label)));
+  draw(value); return w;
+}
+let freeRods = 5, freeVals = true;
+function openFree() {
+  const b = openPage('Toolbox', '🧮 Free Play');
+  const host = h('div', { style: 'display:flex;justify-content:center;width:100%' });
+  const val = h('div', { class: 'freeval', 'aria-live': 'polite' });
+  let ab;
+  const build = () => {
+    const keep = ab ? ab.get() : 0;
+    ab = new Abacus(freeRods, { vals: freeVals, scale: freeRods <= 3 ? 1.3 : 1.15 });
+    if (keep < 10 ** freeRods) ab.set(keep);
+    ab.onChange = () => { val.textContent = fmt(ab.get()); };
+    host.replaceChildren(ab.el); val.textContent = fmt(ab.get());
+  };
+  build();
+  const aIn = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: '34', 'aria-label': 'First number' });
+  const opIn = h('select', { 'aria-label': 'Operation' }, h('option', { value: '+' }, '+'), h('option', { value: '-' }, MINUS), h('option', { value: 'x' }, '×'), h('option', { value: '/' }, '÷'));
+  const bIn = h('input', { type: 'number', min: '0', inputmode: 'numeric', value: '28', 'aria-label': 'Second number' });
+  const msg = h('p', { class: 'note', 'aria-live': 'polite' });
+  const go = mode => {
+    const a = Math.floor(Number(aIn.value)), n = Math.floor(Number(bIn.value)), op = opIn.value;
+    if (!Number.isFinite(a) || !Number.isFinite(n) || a < 0 || n < 0) { msg.textContent = 'Type two whole numbers first.'; return; }
+    if (op === '-' && n > a) { msg.textContent = 'The second number must not be bigger than the first for taking away.'; return; }
+    if ((op === 'x' || op === '/') && (n < 1 || n > (op === '/' ? 9 : 99) || a > 9999)) { msg.textContent = op === '/' ? 'For dividing, share by a number from 1 to 9 (first number up to 9999).' : 'For multiplying, use a second number from 1 to 99 (first up to 9999).'; return; }
+    const res = op === '+' ? a + n : op === '-' ? a - n : op === 'x' ? a * n : a;
+    if (res > 9999999 || a > 9999999) { msg.textContent = 'That is too big for this abacus. Try smaller numbers.'; return; }
+    const sym = { '+': '+', '-': MINUS, x: '×', '/': '÷' }[op];
+    const L = { id: 'helper', icon: '🐘', title: `Moti shows ${fmt(a)} ${sym} ${fmt(n)}`, cards: () => {
+      if (op === 'x') return [{ t: 'mult', a, b: n, mode: 'guided' }];
+      if (op === '/') return [{ t: 'div', a, b: n, mode: 'guided' }];
+      const rods = Math.max(2, rodsFor(a, n, res) + 1), p = P1(a, op, n);
+      return mode === 'watch' ? [C.demo(rods, p, 'Now try it yourself with Guide me!')] : [C.guided(rods, p)];
+    } };
+    runLesson(L, { eyebrow: 'Homework helper', onFinish: async () => openFree() });
+  };
+  b.append(
+    h('div', { class: 'helper' }, h('span', { class: 'note' }, 'Rods:'), seg([[3, '3'], [5, '5'], [7, '7'], [9, '9'], [13, '13']], freeRods, v => { freeRods = v; build(); }),
+      h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: freeVals || null, onchange: e => { freeVals = e.target.checked; ab.showVals(freeVals); val.style.visibility = freeVals ? 'visible' : 'hidden'; } }), 'Show numbers'),
+      h('button', { class: 'btn small', onclick: () => { ab.set(0); val.textContent = '0'; } }, '🧹 Clear')),
+    val, host,
+    h('h3', {}, '🐘 Moti, show me how!'),
+    h('p', { class: 'note' }, 'Type any sum (for example from homework). Moti will show every bead move and explain which friend to use.'),
+    h('div', { class: 'helper' }, aIn, opIn, bIn, h('button', { class: 'btn primary', onclick: () => go('watch') }, '👀 Watch'), h('button', { class: 'btn go', onclick: () => go('guide') }, '👆 Guide me')),
+    msg);
+  val.style.visibility = freeVals ? 'visible' : 'hidden';
+}
+function openFlash() {
+  const b = openPage('Toolbox', '🧠 Flash Anzan');
+  let digits = 1, count = 5, ms = 1300, minus = true;
+  b.append(
+    h('p', { class: 'note' }, 'Numbers flash one at a time. Add them on your mind abacus, then type the total. 5 rounds.'),
+    h('h3', {}, 'Digits'), seg([[1, '1 digit'], [2, '2 digits']], digits, v => { digits = v; }),
+    h('h3', {}, 'How many numbers'), seg([[3, '3'], [5, '5'], [7, '7'], [10, '10']], count, v => { count = v; }),
+    h('h3', {}, 'Speed'), seg([[2000, '🐢 Slow'], [1300, '🚲 Medium'], [800, '🚀 Fast'], [500, '⚡ Champion']], ms, v => { ms = v; }),
+    h('h3', {}, 'Taking away'), seg([[1, 'Plus and minus'], [0, 'Plus only']], 1, v => { minus = !!v; }),
+    h('div', {}, h('button', { class: 'btn go big', onclick: () => runLesson({ id: 'flashtool', icon: '🧠', title: 'Flash Anzan', cards: () => [{ t: 'flash', digits, count, ms, minus, rounds: 5, best: true }] }, { eyebrow: 'Toolbox', onFinish: async () => openFlash() }) }, '▶ Start')),
+    h('p', { class: 'note' }, `Best scores (out of 5): 1 digit ${P.best.flash1 || 0}, 2 digits ${P.best.flash2 || 0}.`));
+}
+function openListen() {
+  const b = openPage('Toolbox', '👂 Listen & Solve');
+  let digits = 1, count = 4, minus = true, rate = 0.9;
+  b.append(
+    h('p', { class: 'note' }, canSpeak ? 'Moti reads numbers aloud, like the teacher in abacus class. Solve on your mind abacus.' : 'This device cannot speak, so the numbers will flash instead.'),
+    h('h3', {}, 'Digits'), seg([[1, '1 digit'], [2, '2 digits']], digits, v => { digits = v; }),
+    h('h3', {}, 'How many numbers'), seg([[3, '3'], [4, '4'], [6, '6'], [8, '8']], count, v => { count = v; }),
+    h('h3', {}, 'Speaking speed'), seg([[0.8, '🐢 Slow'], [0.9, '🚲 Medium'], [1.1, '🚀 Fast']], rate, v => { rate = v; }),
+    h('h3', {}, 'Taking away'), seg([[1, 'Plus and minus'], [0, 'Plus only']], 1, v => { minus = !!v; }),
+    h('div', {}, h('button', { class: 'btn go big', onclick: () => runLesson({ id: 'listentool', icon: '👂', title: 'Listen & Solve', cards: () => [{ t: 'listen', digits, count, minus, rate, rounds: 5 }] }, { eyebrow: 'Toolbox', onFinish: async () => openListen() }) }, '▶ Start')));
+}
+function renderChart() {
+  const b = openPage('Toolbox', '🤝 Friends Chart');
+  const learned = learnedSkills();
+  b.append(h('p', { class: 'note' }, 'Every bead rule in one place. The bar shows how many of the last 12 tries were right. Tap Practise to train any rule you have learned.'));
+  const row = k => {
+    const m = mastery(k), kind = k[0], op = k[1], d = Number(k.slice(2));
+    const col = !m ? '#D8CBBB' : m.pct >= 0.85 ? 'var(--green)' : m.pct >= 0.6 ? 'var(--gold)' : 'var(--red)';
+    const can = learned.has(k) || P.unlockAll || kind === 'D';
+    return h('div', { class: 'crow' }, h('span', { class: 'nm' }, kind === 'D' ? sgn(op) : skillName(k).replace(/^(Small|Big|Mix) Friend /, '')), h('span', { class: 'fm' }, kind === 'D' ? 'direct' : formulaOf(kind, op, d).split(' = ')[1]),
+      h('span', { class: 'mbar', title: m ? `${Math.round(m.pct * 100)}% of ${m.n}` : 'not tried yet', 'aria-label': m ? `${Math.round(m.pct * 100)} percent right` : 'not tried yet' }, h('i', { style: `width:${m ? Math.round(m.pct * 100) : 0}%;background:${col}` })),
+      h('button', { class: 'btn small', disabled: !can || null, onclick: () => practiseSkill(k) }, can ? 'Practise' : '🔒'));
+  };
+  const groups = [
+    ['Direct', ['D+', 'D-']],
+    ['🤝 Small Friends (make 5)', [4, 3, 2, 1].map(d => 'S+' + d).concat([4, 3, 2, 1].map(d => 'S-' + d))],
+    ['🫂 Big Friends (make 10)', [9, 8, 7, 6, 5, 4, 3, 2, 1].map(d => 'B+' + d).concat([9, 8, 7, 6, 5, 4, 3, 2, 1].map(d => 'B-' + d))],
+    ['🎭 Mix Friends', [6, 7, 8, 9].map(d => 'M+' + d).concat([6, 7, 8, 9].map(d => 'M-' + d))],
+  ];
+  groups.forEach(([name, keys]) => b.append(h('div', { class: 'chartgroup' }, name), h('div', { class: 'chart' }, keys.map(row))));
+}
+const FAQ = [
+  ['Why does the heaven bead count 5?', 'So one rod can show every number from 0 to 9 with only 5 beads. 4 earth beads give 0 to 4, and adding the heaven bead gives 5 to 9. It is like using a ₹5 coin instead of carrying five ₹1 coins.'],
+  ['Why do we start from the left?', 'Because we read and say numbers from the left. Your hands move in the same order as your words, which makes you faster. It also gets you ready for the mind abacus.'],
+  ['Why only the thumb and the index finger?', 'Each finger has one job, so your hand never has to think. Thumb: earth beads up. Index: earth beads down and the heaven bead. With practice your fingers move by themselves!'],
+  ['What is a "friend"?', 'A friend is the number that completes 5 (small friend) or 10 (big friend). Friends help when there are not enough beads: instead of moving beads you don\'t have, you move a 5 or a 10 and give back the friend. Just like paying with a ₹10 note and getting change.'],
+  ['How do I know which friend to use?', 'Ask Moti\'s 4 questions: 1. Are the beads there? Direct. 2. Not enough, but the answer stays from 0 to 9? Small friend. 3. Goes past 9 or below 0? Big friend. 4. Big friend, but you can\'t move its part directly? Mix friend.'],
+  ['What does "friend first, neighbour next" mean?', 'With a big friend, first do the friend on your own rod, then visit the neighbour rod on the left to carry or borrow 1.'],
+  ['Why does carrying 1 make 10?', 'Every rod to the left is worth 10 times more. One bead on the tens rod is ten ones, just like one ₹10 note is ten ₹1 coins.'],
+  ['What is the unit dot for?', 'It marks the ones rod, so you know where the number ends. A big abacus has a dot every 3 rods, so you can pick any dotted rod as the ones rod.'],
+  ['What is Anzan?', 'Anzan (a Japanese word) means calculating in your mind. After lots of practice, you can picture the abacus and move imaginary beads. That is the mind abacus.'],
+  ['Why should I clear the abacus first?', 'Old beads left on a rod would get added into your new sum. A clear abacus always starts at 0.'],
+  ['Is it OK to be slow?', 'Yes! First be correct, then be fast. Speed comes on its own when your fingers know the moves.'],
+  ['How much should I practise?', 'About 10 to 15 minutes every day is better than one long hour on Sunday. Your fingers and brain learn best a little at a time.'],
+];
+function renderFaq() {
+  const b = openPage('Toolbox', '❓ Ask Moti');
+  b.append(h('p', { class: 'note' }, 'Tap a question. Tap 🔊 to hear Moti answer.'),
+    h('div', { class: 'faq' }, FAQ.map(([q, a]) => h('details', {}, h('summary', {}, q), h('p', {}, a, ' ', h('button', { class: 'btn small ghost', 'aria-label': 'Read aloud', onclick: () => say(a, { force: true }) }, '🔊'))))));
+}
+function renderParents() {
+  const b = openPage('For grown-ups', '👪 For grown-ups');
+  b.append(h('div', { class: 'parent-body', html: `
+    <h3>What this course covers</h3>
+    <p>A full soroban (1 + 4 bead abacus) course in 11 levels and ${LESSONS.length} lessons, in the order abacus classes teach it: parts and finger technique, numbers and place value, direct moves, the 8 small-friend rules (5-complements), the 18 big-friend rules (10-complements with carrying and borrowing), the 8 mix-friend rules, multi-digit and chain sums, multiplication, division, and Anzan (mental abacus: memory, ghost abacus, flash and listening sums).</p>
+    <h3>How Moti teaches</h3>
+    <ul>
+      <li><b>Explain, watch, guide, then alone.</b> Each rule starts with a short explanation and a real-life example (₹5 coins, ₹10 notes, fingers), then Moti demonstrates, then guides bead by bead (the beads to move glow, with the finger to use), and finally Ayansh solves on his own.</li>
+      <li><b>Mistakes are explained, not just marked.</b> In guided mode a wrong bead is refused with a reason (wrong rod, wrong direction, too many beads). When solving alone, Moti looks at the wrong answer and names the likely mistake, for example a missing carry on the tens rod, then offers "Try again" or "Show me".</li>
+      <li><b>Adaptive daily practice.</b> Every answer is recorded per rule. Daily Practice picks the rules he finds hardest, and the Friends Chart shows how well each rule is known.</li>
+      <li><b>Read aloud</b> is on by default; the 🔊 button repeats any instruction.</li>
+    </ul>
+    <h3>Abacus conventions used</h3>
+    <ul>
+      <li>Thumb moves earth beads up; index finger moves earth beads down and the heaven bead both ways. 6–9 are set with a "pinch".</li>
+      <li>Work left to right (biggest place first). For big friends: "friend first, neighbour next", i.e. do the complement on this rod, then carry or borrow 1 on the left rod. Some classes do the carry first; both give the same answer.</li>
+      <li>Multiplication adds each digit-by-digit product (written as two digits, e.g. 3 × 2 = 06) onto the right rods. Division is long division done rod by rod: the quotient goes in the answer box, the abacus does the subtraction.</li>
+    </ul>
+    <h3>Tips</h3>
+    <ul>
+      <li>10–15 minutes a day works far better than a long session once a week. Daily Practice is designed for exactly that.</li>
+      <li>A real 13- or 17-rod soroban next to the tablet helps a lot: let him copy Moti's moves on it.</li>
+      <li>Accuracy first, speed later. Use Speed Sprint and Flash Anzan only once a level feels easy.</li>
+      <li>Ask him to explain a rule back to you ("Why is +4 the same as +5 −1?"). Teaching it is the best test.</li>
+      <li>Homework helper: in Free Play, type any sum under "Moti, show me how" and Moti will demonstrate it bead by bead.</li>
+    </ul>` }));
+  const tg = (label, key, after) => h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: P[key] || null, onchange: e => { P[key] = e.target.checked; save(); if (after) after(); } }), label);
+  b.append(h('h3', {}, 'Settings'),
+    tg('Read aloud (voice)', 'voice', () => { if (!P.voice) hush(); }),
+    tg('Sound effects', 'sound'),
+    tg('Unlock all lessons (for children who already know the basics)', 'unlockAll'),
+    h('div', { class: 'helper', style: 'justify-content:flex-start' }, h('button', { class: 'btn small', onclick: () => {
+      if (confirm('Reset all stars and practice records on this device?')) { P.stars = {}; P.sk = {}; P.best = {}; P.days = []; save(); renderParents(); }
+    } }, '🗑️ Reset progress')),
+    h('p', { class: 'note' }, `Stars: ${totalStars()} of ${LESSONS.length * 3}. Lessons done: ${LESSONS.filter(L => P.stars[L.id]).length} of ${LESSONS.length}. Days practised: ${P.days.length}.`));
+}
+
+/* ---------- start ---------- */
+load();
+renderHome();
+window.__abacus = { DBG, get cur() { return cur; }, plan, toRods, rodsVal, gen, genChain, opKeys, LESSONS, LEVELS, P, CARDS, runLesson, formulaOf };
+})();
+</script>
+</body>
+</html>
